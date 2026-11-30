@@ -1,0 +1,265 @@
+import { useState } from 'react'
+
+import { useToast } from '@/components/providers'
+import { Button, Field, Input, Select, Textarea } from '@/components/ui'
+import type { Gender, Program, Santri } from '@/lib/types'
+import { createSantri, updateSantri } from '@/server/santri'
+
+type FormState = {
+  program: Program
+  nama: string
+  nik: string
+  tempat_lahir: string
+  tanggal_lahir: string
+  jenis_kelamin: '' | Gender
+  ayah_nama: string
+  ayah_status: string
+  ibu_nama: string
+  ibu_status: string
+  no_hp: string
+  tahun_masuk: string
+  aktif: boolean
+  catatan: string
+}
+
+function initialState(santri: Santri | null): FormState {
+  return {
+    program: santri?.program ?? 'pptq',
+    nama: santri?.nama ?? '',
+    nik: santri?.nik ?? '',
+    tempat_lahir: santri?.tempatLahir ?? '',
+    tanggal_lahir: santri?.tanggalLahir ?? '',
+    jenis_kelamin: santri?.jenisKelamin ?? '',
+    ayah_nama: santri?.ayahNama ?? '',
+    ayah_status: santri?.ayahStatus || 'kepala_keluarga',
+    ibu_nama: santri?.ibuNama ?? '',
+    ibu_status: santri?.ibuStatus || 'istri',
+    no_hp: santri?.noHp ?? '',
+    tahun_masuk: santri?.tahunMasuk != null ? String(santri.tahunMasuk) : '',
+    aktif: santri?.aktif ?? true,
+    catatan: santri?.catatan ?? '',
+  }
+}
+
+export function SantriForm({
+  santri,
+  onDone,
+  onCancel,
+}: {
+  santri: Santri | null
+  onDone: () => void
+  onCancel: () => void
+}) {
+  const { push } = useToast()
+  const [values, setValues] = useState<FormState>(() => initialState(santri))
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  function set<K extends keyof FormState>(key: K, value: FormState[K]) {
+    setValues((prev) => ({ ...prev, [key]: value }))
+  }
+
+  async function handleSubmit(event: React.FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    setError(null)
+    try {
+      const payload = {
+        program: values.program,
+        nama: values.nama,
+        nik: values.nik || undefined,
+        tempat_lahir: values.tempat_lahir,
+        tanggal_lahir: values.tanggal_lahir || undefined,
+        jenis_kelamin: values.jenis_kelamin || null,
+        ayah_nama: values.ayah_nama,
+        ayah_status: values.ayah_status,
+        ibu_nama: values.ibu_nama,
+        ibu_status: values.ibu_status,
+        no_hp: values.no_hp,
+        tahun_masuk: values.tahun_masuk ? Number(values.tahun_masuk) : null,
+        aktif: values.aktif,
+        catatan: values.catatan,
+      }
+
+      if (santri) {
+        await updateSantri({ data: { id: santri.id, ...payload } })
+        push('Data santri diperbarui', 'success')
+      } else {
+        await createSantri({ data: payload })
+        push('Santri ditambahkan', 'success')
+      }
+      onDone()
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Gagal menyimpan'
+      setError(message.replace(/^Error:\s*/, ''))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Program" htmlFor="program">
+          <Select
+            id="program"
+            value={values.program}
+            onChange={(event) => set('program', event.target.value as Program)}
+          >
+            <option value="pptq">PPTQ (mondok)</option>
+            <option value="tpq">TPQ (belajar)</option>
+          </Select>
+        </Field>
+        <Field label="Status" htmlFor="aktif">
+          <Select
+            id="aktif"
+            value={values.aktif ? 'true' : 'false'}
+            onChange={(event) => set('aktif', event.target.value === 'true')}
+          >
+            <option value="true">Aktif</option>
+            <option value="false">Tidak aktif / alumni</option>
+          </Select>
+        </Field>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Nama lengkap" htmlFor="nama">
+          <Input
+            id="nama"
+            value={values.nama}
+            onChange={(event) => set('nama', event.target.value)}
+            required
+          />
+        </Field>
+        <Field label="NIK" htmlFor="nik" hint="16 digit. Boleh dikosongkan bila belum ada.">
+          <Input
+            id="nik"
+            inputMode="numeric"
+            value={values.nik}
+            onChange={(event) => set('nik', event.target.value)}
+            placeholder="3518xxxxxxxxxxxx"
+          />
+        </Field>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label="Tempat lahir" htmlFor="tempat_lahir">
+          <Input
+            id="tempat_lahir"
+            value={values.tempat_lahir}
+            onChange={(event) => set('tempat_lahir', event.target.value)}
+          />
+        </Field>
+        <Field label="Tanggal lahir" htmlFor="tanggal_lahir">
+          <Input
+            id="tanggal_lahir"
+            type="date"
+            value={values.tanggal_lahir}
+            onChange={(event) => set('tanggal_lahir', event.target.value)}
+          />
+        </Field>
+        <Field label="Jenis kelamin" htmlFor="jenis_kelamin">
+          <Select
+            id="jenis_kelamin"
+            value={values.jenis_kelamin}
+            onChange={(event) => set('jenis_kelamin', event.target.value as FormState['jenis_kelamin'])}
+          >
+            <option value="">Belum diisi</option>
+            <option value="L">Laki-laki</option>
+            <option value="P">Perempuan</option>
+          </Select>
+        </Field>
+      </div>
+
+      <fieldset className="rounded-xl border border-line bg-paper p-4">
+        <legend className="px-1 text-xs font-semibold text-stone-700">Orang tua</legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Nama ayah" htmlFor="ayah_nama">
+            <Input
+              id="ayah_nama"
+              value={values.ayah_nama}
+              onChange={(event) => set('ayah_nama', event.target.value)}
+            />
+          </Field>
+          <Field label="Status ayah" htmlFor="ayah_status">
+            <Select
+              id="ayah_status"
+              value={values.ayah_status}
+              onChange={(event) => set('ayah_status', event.target.value)}
+            >
+              <option value="kepala_keluarga">Kepala keluarga</option>
+              <option value="istri">Istri</option>
+              <option value="wafat">Wafat</option>
+              <option value="">Belum diisi</option>
+            </Select>
+          </Field>
+          <Field label="Nama ibu" htmlFor="ibu_nama">
+            <Input
+              id="ibu_nama"
+              value={values.ibu_nama}
+              onChange={(event) => set('ibu_nama', event.target.value)}
+            />
+          </Field>
+          <Field label="Status ibu" htmlFor="ibu_status">
+            <Select
+              id="ibu_status"
+              value={values.ibu_status}
+              onChange={(event) => set('ibu_status', event.target.value)}
+            >
+              <option value="istri">Istri</option>
+              <option value="kepala_keluarga">Kepala keluarga</option>
+              <option value="wafat">Wafat</option>
+              <option value="">Belum diisi</option>
+            </Select>
+          </Field>
+        </div>
+      </fieldset>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label="No. HP" htmlFor="no_hp" hint="Ditampilkan sebagai 08xx-xxxx-xxxx.">
+          <Input
+            id="no_hp"
+            inputMode="tel"
+            value={values.no_hp}
+            onChange={(event) => set('no_hp', event.target.value)}
+            placeholder="0812-3456-7890"
+          />
+        </Field>
+        <Field label="Mulai mondok / belajar" htmlFor="tahun_masuk">
+          <Input
+            id="tahun_masuk"
+            type="number"
+            min={1990}
+            max={2100}
+            value={values.tahun_masuk}
+            onChange={(event) => set('tahun_masuk', event.target.value)}
+            placeholder="2023"
+          />
+        </Field>
+      </div>
+
+      <Field label="Catatan" htmlFor="catatan">
+        <Textarea
+          id="catatan"
+          rows={3}
+          value={values.catatan}
+          onChange={(event) => set('catatan', event.target.value)}
+          placeholder="Data yang masih perlu dikonfirmasi, dsb."
+        />
+      </Field>
+
+      {error ? (
+        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>
+      ) : null}
+
+      <div className="flex justify-end gap-2 border-t border-line pt-4">
+        <Button variant="secondary" onClick={onCancel} disabled={busy}>
+          Batal
+        </Button>
+        <Button type="submit" disabled={busy}>
+          {busy ? 'Menyimpan…' : santri ? 'Simpan perubahan' : 'Tambah santri'}
+        </Button>
+      </div>
+    </form>
+  )
+}

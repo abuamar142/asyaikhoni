@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.github
+.env
+.env.*
+!.env.example
+uploads
+docs
+seed/santri.json
+seed/santri*.csv
+tests
+*.md
+Dockerfile
+docker-compose*.yml

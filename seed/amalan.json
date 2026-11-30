@@ -1,0 +1,3885 @@
+{
+  "kategori": [
+    {
+      "id": "7ac65e729851972ca94d0c79",
+      "nama": "Lirik",
+      "slug": "lirik",
+      "deskripsi": "",
+      "created_at": "2026-09-30T07:10:25.042004Z",
+      "updated_at": "2026-09-30T07:10:25.042004Z"
+    },
+    {
+      "id": "6a92aa6e65c0c9136f64b6d8",
+      "nama": "Sholawat",
+      "slug": "sholawat",
+      "deskripsi": "Kumpulan sholawat dan lirik",
+      "created_at": "2026-08-29T09:46:22.604Z",
+      "updated_at": "2026-08-29T09:46:22.604Z"
+    }
+  ],
+  "amalan": [
+    {
+      "id": "6a92aa6e65c0c9136f64b6d9",
+      "judul": "Nurul Huda Wal Haqq",
+      "slug": "nurul-huda-wal-haqq",
+      "ringkasan": "Sholawat Nurul Huda Wal Haqq — cahaya petunjuk dan kebenaran yang nampak dari Sayyidur Rusul",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 1,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a92cf6864932dcd42a8f6d7",
+          "arab": "نُورُ الْهُدَى وَالْحَقِّ لَاحْ",
+          "latin": "Nuurul huda wal haqqi laah"
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6d8",
+          "arab": "مِنْ سَيِّدِ الرُّسُلِ الْمِلَاحْ",
+          "latin": "Min sayyidir rusulil milaah"
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6d9",
+          "arab": "الْمُصْطَفَى بَحْرِ السَّمَاحْ",
+          "latin": "Al-Musthafa bahris samaah"
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6da",
+          "arab": "وَصَاحِبِ الْخُلُقِ الْحَسَنْ",
+          "latin": "Wa shaahibil khuluqil hasan"
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6db",
+          "arab": "طه رَسُولُ الْعَالَمِينْ",
+          "latin": "Thaha Rasulul 'alamin"
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6dc",
+          "arab": "الصَّادِقُ الْوَعْدِ الْأَمِينْ",
+          "latin": "Ash-shadiqul wa'dil amiin"
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6dd",
+          "arab": "مَنْ فَضْلُهُ فِينَا مُبِينْ",
+          "latin": "Man fadhluhu fiina mubiin"
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6de",
+          "arab": "يَجْلُو بِهِ عَنَّا الْحَزَنْ",
+          "latin": "Yajlu bihi 'annal hazan"
+        }
+      ]
+    },
+    {
+      "id": "6a92c171e105614ecb28b764",
+      "judul": "حَبِيْبِي يَا رَسُوْلَ الله",
+      "slug": "habibii-ya-rasulallah",
+      "ringkasan": "Sholawat Habibii Ya Rasulallah — Muhammad bin Abdillah, syafaat Ahl al-Bait",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 2,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a92cf6864932dcd42a8f6df",
+          "arab": "حَبِيبِي يَا رَسُولَ الله • مُحَمَّدْ اِبْنِ عَبْدِ الله",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6e0",
+          "arab": "عَلَيْكَ الصَّلَاة • عَلَيْكَ السَّلَام",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6e1",
+          "arab": "هَلَّمَّا انْشُدْ يَا حَادِينَا • بِمَنْ أَهْوَاهُ غَنِّينَا",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6e2",
+          "arab": "بِمَنْ أَهْوَاهُ يَا حَادِي • أَعِدْ مَدْحَكَ بِإِنْشَادِي",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6e3",
+          "arab": "وَلَوْلَا جِيرَةُ الْوَادِي • لَمَا رُحْنَا وَلَا جِئْنَا",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6e4",
+          "arab": "وَلَوْلَا هُمْ لَمَا سِرْنَا • لِطَيْبَةِ بِرُوحِنَا طِرْنَا",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6e5",
+          "arab": "دَخِيلٌ يَا أَبَا الزَّهْرَاءِ • فَأَنْتَ بِحَالِنَا أَدْرَى",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6e6",
+          "arab": "بِحَقِّ الْآلِ وَالْعَشْرَةِ • تَشَفَّعْ فِينَا وَاحْمِينَا",
+          "latin": null
+        }
+      ]
+    },
+    {
+      "id": "6a92c171e105614ecb28b765",
+      "judul": "حَلَّ الرَّبِيع",
+      "slug": "hal-ar-rabi",
+      "ringkasan": "Sholawat Hal Ar-Rabi' — kehadiran Rabiul Awal, kelahiran Al-Habib",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 3,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a92cf6864932dcd42a8f6e7",
+          "arab": "حَلَّ الرَّبِيعُ فَمَرْحَبًا • لِلصَّادِقِ الْوَعْدِ الْأَمِينْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6e8",
+          "arab": "وُلِدَ الْحَبِيبُ مُوَهَّبًا • بِأَمْرِ رَبِّ الْعَالَمِينْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6e9",
+          "arab": "وُلِدَ الْهُدَى نُورٌ بَدَا • مِنَ الْعُلَا لِأَحْمَدَا",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6ea",
+          "arab": "أَتَى الْخَلَائِقَ مُرْشِدًا • فَهُوَ لَنَا خَيْرُ أَمِينْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6eb",
+          "arab": "سُرَّتْ بِمَوْلِدِهِ الْأُمَمْ • عُرْبٌ وَفُرْسٌ وَعَجَمْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6ec",
+          "arab": "مُحَمَّدٌ بَاهِي الشِّيَمْ • أَنْسَبَا عُقُولَ الْعَاشِقِينْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6ed",
+          "arab": "بُشْرَى لَنَا جَادَ الزَّمَنْ • وُلِدَ الْحَبِيبُ الْمُؤْتَمَنْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6ee",
+          "arab": "يَا رَبِّ صَلِّ وَارْضَ عَنْ • أَصْحَابِهِ وَالتَّابِعِينْ",
+          "latin": null
+        }
+      ]
+    },
+    {
+      "id": "6a92c171e105614ecb28b766",
+      "judul": "نُورُ الْمُصْطَفَى",
+      "slug": "nurul-musthofa",
+      "ringkasan": "Sholawat Nurul Musthofa — cahaya Al-Musthofa penuhi alam",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 4,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a92cf6864932dcd42a8f6ef",
+          "arab": "نُورُ الْمُصْطَفَى نُورُ الْمُصْطَفَى • مَلَأَ الْأَكْوَانُ مَلَأَ الْأَكْوَانْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6f0",
+          "arab": "حَبِيبِي مُحَمَّدْ مُحَمَّدْ خَيْرُ الْمُرْسَلِينْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6f1",
+          "arab": "اللهُ الْجَلَالُ أَعْطَاكَ الْجَمَالْ • يَا شَمْسَ الْكَمَالُ يَا نُورَ الْعَيْنْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6f2",
+          "arab": "نُورُكَ الْوَضَّاحُ مَالِكُ الْأَرْوَاحْ • كَمْ مُحِبٍّ رَاحَ إِلَى الْحَرَمَيْنْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6f3",
+          "arab": "كَفَاكَ فَضْلًا بِالْعُلَى الْأَعْلَى • دَنَا فَتَدَلَّى قَابَ قَوْسَيْنْ",
+          "latin": null
+        },
+        {
+          "id": "6a92cf6864932dcd42a8f6f4",
+          "arab": "يَا اللهُ يَا بَدِيعُ بَلِّغْنَا جَمِيعُ • حَضْرَةَ الشَّفِيعُ خَيْرَ الثَّقَلَيْنْ",
+          "latin": null
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf7092",
+      "judul": "Thola'al Badru Alaina",
+      "slug": "tholal-badru-alaina",
+      "ringkasan": "Lirik sholawat Thola'al Badru Alaina lengkap tulisan Arab dan latin. Syair talbiyah yang dilantunkan penduduk Madinah saat menyambut kedatangan Rasulullah ﷺ ketika hijrah, berisi pujian atas kehadiran Nabi sebagai pembawa perintah yang ditaati.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 5,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf708e",
+          "arab": "طَلَعَ الْبَدْرُ عَلَيْنَا مِنْ ثَنِيَّاتِ الْوَدَاعِ",
+          "latin": "Thola'al badru 'alaina, min tsaniyyatil wada'"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf708f",
+          "arab": "وَجَبَ الشُّكْرُ عَلَيْنَا مَا دَعَا لِلّٰهِ دَاعِ",
+          "latin": "Wajabas syukru 'alaina, ma da'a lillahi da'"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf7090",
+          "arab": "أَيُّهَا الْمَبْعُوْثُ فِيْنَا جِئْتَ بِالْأَمْرِ الْمُطَاعِ",
+          "latin": "Ayyuhal mab'utsu fina, ji'ta bil amril mutha'"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf7091",
+          "arab": "جِئْتَ شَرَّفْتَ الْمَدِيْنَةَ مَرْحَبًا يَا خَيْرَ دَاعِ",
+          "latin": "Ji'ta syarroftal madinah, marhaban ya khoiro da'"
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf7096",
+      "judul": "Sholawat Nariyah",
+      "slug": "sholawat-nariyah",
+      "ringkasan": "Lirik Sholawat Nariyah lengkap tulisan Arab dan latin. Sholawat kamilah yang masyhur diamalkan sebagai wasilah pembuka segala kesulitan, pelancar rezeki, dan pengabul hajat, dengan redaksi yang sangat panjang dan agung.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 6,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf7093",
+          "arab": "اَللّٰهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ الَّذِيْ تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ",
+          "latin": "Allahumma sholli sholatan kamilah, wa sallim salaman tamma, 'ala sayyidina Muhammadin, alladzi tanhallu bihil 'uqodu wa tanfariju bihil kurabu"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf7094",
+          "arab": "وَتُقْضَى بِهِ الْحَوَائِجُ وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِمِ وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيْمِ",
+          "latin": "Wa tuqdho bihil hawa'iju, wa tunalu bihir rogho'ibu wa husnul khawatimi, wa yustasqol ghomamu biwajhihil karimi"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf7095",
+          "arab": "وَعَلَى آلِهِ وَصَحْبِهِ فِيْ كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُوْمٍ لَكَ",
+          "latin": "Wa 'ala alihi wa shohbihi, fi kulli lamhatin wa nafasin, bi'adadi kulli ma'lumin lak"
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf709e",
+      "judul": "Sholawat Badar",
+      "slug": "sholawat-badar",
+      "ringkasan": "Lirik Sholawat Badar lengkap tulisan Arab dan latin. Qosidah karya KH Ali Manshur yang memuji Nabi Muhammad ﷺ serta mengenang keutamaan para sahabat pejuang Perang Badar, populer dilantunkan di berbagai acara keagamaan.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 7,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf7097",
+          "arab": "صَلَاةُ اللهْ سَلَامُ اللهْ عَلَى طٰهٰ رَسُوْلِ اللهْ",
+          "latin": "Sholatullah salamullah, 'ala Thoha rasulillah"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf7098",
+          "arab": "صَلَاةُ اللهْ سَلَامُ اللهْ عَلَى يٰسِيْنْ حَبِيْبِ اللهْ",
+          "latin": "Sholatullah salamullah, 'ala Yasin habibillah"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf7099",
+          "arab": "تَوَسَّلْنَا بِبِسْمِ اللهْ وَبِالْهَادِيْ رَسُوْلِ اللهْ",
+          "latin": "Tawassalna bismillah, wa bil hadi rasulillah"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf709a",
+          "arab": "وَكُلِّ مُجَاهِدٍ لِلّٰهِ بِأَهْلِ الْبَدْرِ يَا اَللهْ",
+          "latin": "Wa kulli mujahidin lillah, bi ahlil badri ya Allah"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf709b",
+          "arab": "اِلٰهِيْ سَلِّمِ الْأُمَّةْ مِنَ الْآفَاتِ وَالنِّقْمَةْ",
+          "latin": "Ilahi sallimil ummah, minal afati wan niqmah"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf709c",
+          "arab": "وَمِنْ هَمٍّ وَمِنْ غُمَّةْ بِأَكْرَمْ مَنْ عَلَا اَللهْ",
+          "latin": "Wa min hammin wa min ghummat, bi akromi man 'ala Allah"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf709d",
+          "arab": "بِأَكْرَمْ مَنْ عَلَا مِنْ أَحْمَدْ عَلَا اَللهْ",
+          "latin": "Bi akromi man 'ala min Ahmad, 'ala Allah"
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf70a3",
+      "judul": "Sholawat Thibbil Qulub",
+      "slug": "sholawat-thibbil-qulub",
+      "ringkasan": "Lirik Sholawat Thibbil Qulub lengkap tulisan Arab dan latin. Sholawat yang berisi permohonan kesembuhan hati, kesehatan badan, serta cahaya penglihatan melalui wasilah Nabi Muhammad ﷺ, sering diamalkan sebagai doa kesembuhan.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 8,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf709f",
+          "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ طِبِّ الْقُلُوْبِ وَدَوَائِهَا",
+          "latin": "Allahumma sholli 'ala sayyidina Muhammadin, thibbil qulubi wa dawa'iha"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70a0",
+          "arab": "وَعَافِيَةِ الْأَبْدَانِ وَشِفَائِهَا",
+          "latin": "Wa 'afiyatil abdani wa syifa'iha"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70a1",
+          "arab": "وَنُوْرِ الْأَبْصَارِ وَضِيَائِهَا",
+          "latin": "Wa nuril abshori wa dhiya'iha"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70a2",
+          "arab": "وَعَلَى آلِهِ وَصَحْبِهِ وَسَلِّمْ",
+          "latin": "Wa 'ala alihi wa shohbihi wa sallim"
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf70ab",
+      "judul": "Qomarun",
+      "slug": "qomarun",
+      "ringkasan": "Lirik qosidah Qomarun lengkap tulisan Arab dan latin. Qosidah pujian kepada Nabi Muhammad ﷺ yang melukiskan beliau bagaikan rembulan yang bersinar di dalam hati, populer dibawakan oleh grup qosidah modern.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 9,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf70a4",
+          "arab": "سَيِّدِيْ قَمَرُنْ فِي الْقُلُوْبِ تَجَلَّى",
+          "latin": "Sayyidi qamarun fil qulubi tajalla"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70a5",
+          "arab": "مَالِكِيْ شَمْسُنْ فِي الْغُيُوْبِ تَعَلَّى",
+          "latin": "Maliki syamsun fil ghuyubi ta'alla"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70a6",
+          "arab": "صَلُّوْا عَلَى الْهَادِيْ جَمَالَ الْأَنْبِيَاءْ",
+          "latin": "Shollu 'alal hadi jamalal anbiya'"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70a7",
+          "arab": "رَبِّيْ صَلِّ وَسَلِّمْ عَلَيْهِ دَائِمًا",
+          "latin": "Robbi sholli wa sallim 'alaihi da'iman"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70a8",
+          "arab": "أَنْتَ بَحْرُ الْجُوْدِ وَالْكَرَمِ يَا رَسُوْلَ اللهْ",
+          "latin": "Anta bahrul judi wal karami, ya rasulallah"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70a9",
+          "arab": "يَا شَفِيْعَ الْأُمَّةِ يَا حَبِيْبَ اللهْ",
+          "latin": "Ya syafi'al ummati, ya habiballah"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70aa",
+          "arab": "يَا نَبِيَّ الرَّحْمَةِ يَا شَفِيْعَ الْأُمَّةِ",
+          "latin": "Ya nabiyyar rohmah, ya syafi'al ummah"
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf70b0",
+      "judul": "Ya Nabi Salam Alaika",
+      "slug": "ya-nabi-salam-alaika",
+      "ringkasan": "Lirik sholawat Ya Nabi Salam 'Alaika lengkap tulisan Arab dan latin. Syair salam dan kerinduan kepada Nabi Muhammad ﷺ yang menggambarkan keindahan wajah beliau melebihi bulan purnama, sering dinyanyikan dalam majelis sholawat.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 10,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf70ac",
+          "arab": "يَا نَبِيْ سَلَامْ عَلَيْكَ يَا رَسُوْلْ سَلَامْ عَلَيْكَ يَا حَبِيْبْ سَلَامْ عَلَيْكَ صَلَوَاتُ اللهْ عَلَيْكَ",
+          "latin": "Ya nabi salam 'alaika, ya rasul salam 'alaika, ya habib salam 'alaika, sholawatullah 'alaika"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70ad",
+          "arab": "أَشْرَقَ الْبَدْرُ عَلَيْنَا فَاخْتَفَتْ مِنْهُ الْبُدُوْرْ مِثْلَ حُسْنِكَ مَا رَأَيْنَا قَطُّ يَا وَجْهَ السُّرُوْرْ",
+          "latin": "Asyroqol badru 'alaina, fakhtafat minhul budur, mitsla husnika ma ro'aina, qoththu ya wajhas surur"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70ae",
+          "arab": "أَنْتَ شَمْسٌ أَنْتَ بَدْرٌ أَنْتَ نُوْرٌ فَوْقَ نُوْرْ أَنْتَ إِكْسِيْرٌ وَغَالِي أَنْتَ مِصْبَاحُ الصُّدُوْرْ",
+          "latin": "Anta syamsun anta badrun, anta nurun fauqo nur, anta iksirun wa ghali, anta mishbahus shudur"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70af",
+          "arab": "يَا نَبِيْ سَلَامْ عَلَيْكَ يَا رَسُوْلْ سَلَامْ عَلَيْكَ يَا حَبِيْبْ سَلَامْ عَلَيْكَ صَلَوَاتُ اللهْ عَلَيْكَ",
+          "latin": "Ya nabi salam 'alaika, ya rasul salam 'alaika, ya habib salam 'alaika, sholawatullah 'alaika"
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf70b3",
+      "judul": "Allahumma Sholli Ala Muhammad",
+      "slug": "allahumma-sholli-ala-muhammad",
+      "ringkasan": "Lirik sholawat Allahumma Sholli 'Ala Muhammad lengkap tulisan Arab dan latin. Sholawat pendek yang mudah dihafal, berisi permohonan shalawat dan salam kepada Nabi Muhammad ﷺ, cocok dibaca kapan saja.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 11,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf70b1",
+          "arab": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّد",
+          "latin": "Allahumma sholli 'ala Muhammad"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70b2",
+          "arab": "يَا رَبِّ صَلِّ عَلَيْهِ وَسَلِّمْ",
+          "latin": "Ya robbi sholli 'alaihi wa sallim"
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf70b6",
+      "judul": "Ya Rasulallah Salamun Alaik",
+      "slug": "ya-rasulallah-salamun-alaik",
+      "ringkasan": "Lirik sholawat Ya Rasulallah Salamun 'Alaik lengkap tulisan Arab dan latin. Sholawat berbahasa Arab yang berisi salam serta pujian kepada Rasulullah ﷺ, populer dilantunkan pada peringatan Maulid Nabi dan majelis sholawat.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 12,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf70b4",
+          "arab": "يَا رَسُوْلَ اللهْ سَلَامٌ عَلَيْكَ يَا رَفِيْعَ الشَّأْنِ وَالدَّرَجْ",
+          "latin": "Ya rasulallah salamun 'alaik, ya rafi'asy sya'ni wad daraj"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70b5",
+          "arab": "عَطْفَةً يَا جِيْرَةَ الْقَلْبِ بَدَّلَتْ بِالْوَجْدِ لَهَبْ",
+          "latin": "'Athfatan ya jiratal qalbi, badalat bil wajdi lahab"
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf70ba",
+      "judul": "Sholawat Munjiyat",
+      "slug": "sholawat-munjiyat",
+      "ringkasan": "Lirik Sholawat Munjiyat lengkap tulisan Arab dan latin. Sholawat penyelamat yang diamalkan untuk memohon perlindungan dari segala marabahaya, terkabulnya hajat, serta derajat yang tinggi di sisi Allah.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 13,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf70b7",
+          "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِيْنَا بِهَا مِنْ جَمِيْعِ الْأَهْوَالِ وَالْآفَاتِ",
+          "latin": "Allahumma sholli 'ala sayyidina Muhammadin, sholatan tunjina biha min jami'il ahwali wal afat"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70b8",
+          "arab": "وَتَقْضِيْ لَنَا بِهَا جَمِيْعَ الْحَاجَاتِ وَتُطَهِّرُنَا بِهَا مِنْ جَمِيْعِ السَّيِّئَاتِ",
+          "latin": "Wa taqdhi lana biha jami'al hajat, wa tuthohhiruna biha min jami'is sayyi'at"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70b9",
+          "arab": "وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيْعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ",
+          "latin": "Wa tarfa'una biha 'indaka a'lad darojat, wa tuballighuna biha aqshol ghoyat, min jami'il khoirot fil hayati wa ba'dal mamat"
+        }
+      ]
+    },
+    {
+      "id": "6a9a73188e66faeb37bf70bd",
+      "judul": "Sholawat Ibrahimiyah",
+      "slug": "sholawat-ibrahimiyah",
+      "ringkasan": "Lirik Sholawat Ibrahimiyah lengkap tulisan Arab dan latin. Sholawat yang dibaca dalam tasyahud akhir setiap sholat, berisi permohonan shalawat dan keberkahan kepada Nabi Muhammad ﷺ sebagaimana diberikan kepada Nabi Ibrahim 'alaihissalam.",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 14,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6a9a73188e66faeb37bf70bb",
+          "arab": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيْمَ وَعَلَى آلِ إِبْرَاهِيْمَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+          "latin": "Allahumma sholli 'ala Muhammadin wa 'ala ali Muhammad, kama shollaita 'ala Ibrahim wa 'ala ali Ibrahim, innaka hamidun majid"
+        },
+        {
+          "id": "6a9a73188e66faeb37bf70bc",
+          "arab": "اَللّٰهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيْمَ وَعَلَى آلِ إِبْرَاهِيْمَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+          "latin": "Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahim wa 'ala ali Ibrahim, innaka hamidun majid"
+        }
+      ]
+    },
+    {
+      "id": "7906958be7208a6943b6b78f",
+      "judul": "Anal Faqiru",
+      "slug": "anal-faqiru",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 15,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "74db2fafe4b5585fb775d7f4",
+          "arab": "اَنَا الْفَقِيْرُ اِلَيْكَ يٰا رَبَّ وَاَنْتَ عَنِّى غَنِىّ",
+          "latin": "Anal faqiiru ilaika yaa Robb wa Anta 'annii ghoniyyun"
+        },
+        {
+          "id": "0c708f1168fd293d57b6bf9e",
+          "arab": "وَالضَعْفُ فِىَ اَصِيْلٌ وَاَنْتَ رَبٌّ قَوِىُّ",
+          "latin": "Wadl-dlo'fu fiyya ashiilun wa Anta Robbun qowiyyun"
+        },
+        {
+          "id": "57489ac1723826753c5e4388",
+          "arab": "الكُلُّ يَفْنَى وَيَبْلىٰ وَاَنْتَ وَحْدَكَ حَىُّ",
+          "latin": "Alkullu yafnaa wa yablaa wa anta wahdaka wahdaka hayyun"
+        },
+        {
+          "id": "554e8a7515ee1ed2f5b2cf62",
+          "arab": "مَعَايِبِى لَيْسَ تَخْفىٰ لَكِنَّ عَفْوَكَ اَوْفىٰ",
+          "latin": "Ma'aayibii laisa takhfaa laakinna 'afwaka aufaa"
+        },
+        {
+          "id": "0b1e6f77089e4170bde5d57d",
+          "arab": "وَاِنَّنِى رَغْمَ ضَعْفِى اَرَى الْكَبَائِرَ حَفَى",
+          "latin": "Wa innanii roghma dlo'fii arool kabaa-iro hafaa"
+        },
+        {
+          "id": "c85061574caeb02010ed154b",
+          "arab": "اَحْيَا بِرُوْحٍ طَمُوْحْ مَلْئَ رَجَاءْ وَخَوْفًا",
+          "latin": "Ahyaa biruuhin thomuuhin mal-aa rojaa-an wa khoufan"
+        },
+        {
+          "id": "b8786a08d1ebaac0d9d04eae",
+          "arab": "تَطِيْرُ تَسْجُدْ تَسْمُوْ وَتَحْتَسِ النُّوْرَ صرْفًا",
+          "latin": "Tathiiru tasjudu tasjudu tasmuu wa tahtasin annuuro shirfaa"
+        },
+        {
+          "id": "27c56cdaa574f257b7051df7",
+          "arab": "لَوْلَاكَ کُنْتُ هَبَاءً يَا رَب أَوْ فَاسِقاً أَوْ شَقِيًّا",
+          "latin": "Laulaaka kuntu habaa-an Yaa Robb awfaasiqon aw syaqiyyan"
+        },
+        {
+          "id": "b5b23835261b61eb3ea94768",
+          "arab": "وَالمَرْءُ مِنْ غَيْرٍ دِينٍ يَا رَبّ لَمْ يَسْوِ فِي الكَوْنِ شَيْئاً",
+          "latin": "Wal mar-u min ghoiri diinin Yaa Robb lam yaswa fiil kauni syai-an"
+        },
+        {
+          "id": "e7c0d04618feb933fca76b27",
+          "arab": "قَدْ کُنْتُ مَيْتاً وَلَکِنْ أَصْبَحْتُ بِالدِّينِ حَيًّا",
+          "latin": "Qod kuntu mayyitan wa laakin ashbahtu biddiin hayyan"
+        },
+        {
+          "id": "77e0608013196ee9fc813a04",
+          "arab": "وَقُلْتُ شَتَّانَ شَتَّانَ حَقًّا بَيْنَ الثَّرَی وَالثُّرَيَّا",
+          "latin": "Wa qultu syattaan syattaana haqqon bainats-tsaroo wats-tsuroyyaa"
+        }
+      ]
+    },
+    {
+      "id": "d6a76170f088b1e4044fbc98",
+      "judul": "(Suluk) Yaa Robbi Yaa 'Alimal Hal",
+      "slug": "suluk-yaa-robbi-yaa-alimal-hal",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 16,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "52a3fc849ff8c42c0493a238",
+          "arab": "يَا رَبِّ يَا عَالِمَ الْحَالِ ۝ إِلَيْكَ وَجَّهْتُ الْآمَالِ",
+          "latin": "Ya Robbi ya 'alimal hal, ilaika wajjahtul amal"
+        },
+        {
+          "id": "06825da199aa04b83cda914f",
+          "arab": "فَامْنُنْ عَلَيْنَا بِالْإِقْبَالِ ۝ وَكُنْ لَنَا وَاصْلِحِ الْبَالِ",
+          "latin": "Famnun 'alaina bil iqbal, wa kun lana washlihil bal"
+        },
+        {
+          "id": "b7de88e37d823d5c44f7f6bb",
+          "arab": "يَا رَبِّ يَا خَيْرَ كَافِي ۝ أُحْلُلْ عَلَيْنَا الْعَوَافِي",
+          "latin": "Ya Robbi ya khoiro kafi, uhlul 'alainal 'awafi"
+        },
+        {
+          "id": "52ad0a56386daac45232b906",
+          "arab": "فَلَيْسَ شَيْءٌ ثَمَّ خَافِي ۝ عَلَيْكَ تَفْصِيلٌ وَإِجْمَالُ",
+          "latin": "Falaisa syai-un thamma khafi, 'alaika tafshilun wajmal"
+        },
+        {
+          "id": "724b5af0091578780b06b06f",
+          "arab": "وَقَدْ أَتَاكَ بِعُذْرِهِ ۝ وَبِانْكِسَارِهِ وَفَقْرِهِ",
+          "latin": "Wa qod ataka bi'udzrih, wa binkisarihi wa faqrih"
+        },
+        {
+          "id": "0c4d771185cd53fbab6e01cd",
+          "arab": "فَاهْزِمْ بِيُسْرِكَ عُسْرَهُ ۝ بِمَحْضِ جُودِكَ وَالْإِفْضَالِ",
+          "latin": "Fahzim biyusrika 'usroh, bimahdhi judika wal ifdhal"
+        },
+        {
+          "id": "0702feb301eac5d1b4e0387c",
+          "arab": "وَامْنُنْ عَلَيْهِ بِتَوْبَة ۝ تَغْسِلُهُ مِنْ كُلِّ حَوْبَة",
+          "latin": "Wamnun 'alaihi bitaubah, taghsiluhu min kulli haubah"
+        },
+        {
+          "id": "2929af3a9b7ff0f2b1e26b06",
+          "arab": "وَاعْصِمْهُ مِنْ شَرِّ أَوْبَة ۝ لِكُلِّ مَا عَنْهُ قَدْ حَالُ",
+          "latin": "Wa'shimhu min syarri aubah, likulli ma 'anhu qod hal"
+        },
+        {
+          "id": "ed734ca36385d2abf67c5cb2",
+          "arab": "فَأَنْتَ مَوْلَى الْمَوَالِي ۝ الْمُنْفَرِدُ بِالْكَمَالِ",
+          "latin": "Fa anta maulal mawali, al-munfaridu bil kamal"
+        },
+        {
+          "id": "1997eb049636c1f023c372ca",
+          "arab": "وَبِالْعُلَى وَالتَّعَالِي ۝ عَلَوْتَ عَنْ ضَرْبِ الْأَمْثَالِ",
+          "latin": "Wa bil 'ula watta'ali, 'alauta 'an dhorbil amtsal"
+        },
+        {
+          "id": "aedd2eebec3d304f6745467a",
+          "arab": "جُودُكَ وَفَضْلُكَ وَبِرُّكَ ۝ يُرْجَى وَبَطْشُكَ وَقَهْرُكَ",
+          "latin": "Juduka wa fadhluka wa birruk, yurja wa bathsyuka wa qohruk"
+        },
+        {
+          "id": "5a1a62e3487da6fab6d93e5e",
+          "arab": "يُخْشَى وَذِكْرُكَ وَشُكْرُكَ ۝ لَازِمٌ وَحَمْدُكَ وَالْإِجْلَالُ",
+          "latin": "Yukhsha wa dzikruka wa syukruk, lazimun wa hamduka wal ijlal"
+        },
+        {
+          "id": "1456bca363f28ab90d13ec64",
+          "arab": "وَصَلِّ فِي كُلِّ حَالَة ۝ عَلَى مُزِيْلِ الضَّلَالَة",
+          "latin": "Wa sholli fi kulli halah, 'ala muzilidh-dholalah"
+        },
+        {
+          "id": "fc0d2f2688fbaf2d24087615",
+          "arab": "مَنْ كَلَّمَتْهُ الْغَزَالَة ۝ مُحَمَّدٍ الْهَادِي الدَّالُ",
+          "latin": "Man kallamat-hul ghozalah, Muhammadinil hadi d-dal"
+        },
+        {
+          "id": "bc9ed0f07416f98b40955cf8",
+          "arab": "وَالْحَمْدُ لِلّٰهِ شُكْرًا ۝ عَلَى نِعَمْ مِنْهُ تَتْرَى",
+          "latin": "Walhamdu lillahi syukron, 'ala ni'amin minhu tatra"
+        },
+        {
+          "id": "7ccafbf8eb45068cec12e8a5",
+          "arab": "نَحْمَدُهُ سِرًّا وَجَهْرًا ۝ وَبِالْغُدُوِّ وَالْآصَالِ",
+          "latin": "Nahmaduhu sirron wa jahron, wa bil ghuduwwi wal ashal"
+        }
+      ]
+    },
+    {
+      "id": "7287dd7ada14375ad03a2776",
+      "judul": "'Alaika Shollalloh",
+      "slug": "alaika-shollalloh",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 17,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "1aab32e6c599420b80e105e8",
+          "arab": "عَلَيْكَ صَلَّى الله يَا خَيْرَ خَلْقِ الله",
+          "latin": "Alaika shollallah Ya khoiro kholqillah"
+        },
+        {
+          "id": "b5a6cecea03ca5fc13a81462",
+          "arab": "وَالْاَلِ وَالْاَصْحَابْ وَالْقَوْمِ أَهْلِ الله",
+          "latin": "Wal ali wal ashhab Wal qoumi ali llah"
+        },
+        {
+          "id": "21045077c94e904dcc4a8548",
+          "arab": "جِئْنَا اِلَى دَارِكْ نَنْعُمْ بِأسْرَارِكْ",
+          "latin": "Ji'na ila darik tanum bi asrorik"
+        },
+        {
+          "id": "ddc1a12d2ef6e47a74c48bba",
+          "arab": "مَا خَابَ مَنْ زَارَكْ وَالله اَيْ وَالله",
+          "latin": "Makho baman zarok Walli ai wallah"
+        },
+        {
+          "id": "8c79c95e8b66d84c46e4a0cb",
+          "arab": "فِدَاؤُكَ الْاَرْوَاحْ وَمِثْلُهَا الْأَسْبَاحْ",
+          "latin": "Fidaukal arwah Wa misluhal asbah"
+        },
+        {
+          "id": "41fcb60f2b56dbb1fb32d48a",
+          "arab": "يَا خَيْرَةَ الْفَتَّاحْ مِنْ اَنْبِيَاءِ الله",
+          "latin": "Ya khoirotal fattah min anbiyaillah"
+        },
+        {
+          "id": "d95a0bbaa9e17d84a06b5b87",
+          "arab": "يَا كَعْبَةَ الْاَسْرَارْ يَا مَنْبَعَ الْاَنْوَارْ",
+          "latin": "Ya ka'batal asror ya mamba'al anwar"
+        },
+        {
+          "id": "f291d5360ea8e16c44cb8f59",
+          "arab": "بِالْعُرْمِ يَا مُخْتَارْ اَيَّدْتَ دِيْنِ الله",
+          "latin": "Bil azmi ya mukhtar ayyadta dinillah"
+        },
+        {
+          "id": "95d5b28cbb2514bc427461d3",
+          "arab": "يَا مَنْ لَهُ البُرْهَان وُخُلْقُهُ القُرْآن",
+          "latin": "Ya man lahul burhan wa khulquhul quran"
+        },
+        {
+          "id": "96010a009451aec247ec30fc",
+          "arab": "مَا كَانَتِ الأَكْوَان وَحَقِّهُ لَوْلَاه",
+          "latin": "ma kanatil akwan wa haqqihi laulah"
+        },
+        {
+          "id": "0bb3b9c5c8304497da44fa8d",
+          "arab": "لِوَاؤُكَ المَرْفُوع وَقَوْلُكَ المَسْمُوع",
+          "latin": "liwaukal marfu wa qoulukal masmu'"
+        },
+        {
+          "id": "73db86578e238a79cd32bdc1",
+          "arab": "وَحُبُّكَ المَطْبُوع فِي مُهْجَةِ الأَوَّاه",
+          "latin": "wa hubbukal matbu' fi muhjatil awwah"
+        },
+        {
+          "id": "d14396bb5a6d65101043b65d",
+          "arab": "نَدْعُوكَ بِالسِّبْطِين لِكَشْفِ هَذَا الغَيْم",
+          "latin": "naduka bis sibtin li kasyfi hadzal ghoib"
+        },
+        {
+          "id": "b51d89ead24fa6c607c212f0",
+          "arab": "يَا مَلْجَأَ الكَوْنَين بِالخَطْبِ بَعْدَ الله",
+          "latin": "ya malja'al kaunain bil khotbi ba'da Allah"
+        },
+        {
+          "id": "e44db647d69db76f5d3cfa06",
+          "arab": "هَا أَنْتَ فِي المَحْشَر مُؤَيَّد المَظهَر",
+          "latin": "ha anta fil mahsyar muayyad madzhar"
+        },
+        {
+          "id": "859abd0edb4021a9892ac242",
+          "arab": "فَكُلَّمَا تُذْكَر عَلَيْكَ صَلَّى الله",
+          "latin": "fakullafa tudzkar alaika sollaallah"
+        }
+      ]
+    },
+    {
+      "id": "5dd9676c95e96b62d5796eae",
+      "judul": "Abal Qosim",
+      "slug": "abal-qosim",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 18,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "bb2f4e8001cf859c4583f072",
+          "arab": "لُذْ فِيْ حِمَى طَهَ أَبِي الْقَاسِمِ مُحَمَّدٍ نَبِيِّنَا الرَّاحِمِ",
+          "latin": "Ludz fi hima thoha abil qosimi muhammadin nabiyyinar rohimi"
+        },
+        {
+          "id": "40f21c3633d054027fdd06a0",
+          "arab": "خَيْرِ الْوَرَى مَنْ جَاءَنَا هَادِيًا فَخْرَ الْوُجُوْدِ الْفَاتِحِ الْخَاتَمِ",
+          "latin": "Khoiril wara man ja'ana hadiyan fakhrol wujudil fatihil khotami"
+        },
+        {
+          "id": "2f73a2a2a1c96cd6ef3b28d1",
+          "arab": "يَا أَكْرَمَ الْخَلْقِ عَلَى رَبِّهِ وَخَيْرَ مَبْعُوْثٍ إِلَى حِزْبِهِ",
+          "latin": "Ya akramal kholqi 'ala robbihi wa khoiro mab'utsin ila hizbihi"
+        },
+        {
+          "id": "155c9213fd88a1d0cb5655ce",
+          "arab": "إِلَهُنَا اِصْطَفَاكْ فِيْ غَيْبِهِ وَلَيْسَ فِيْ كَوْنِهِ وَلَا آدَمِيْ",
+          "latin": "Ilahunasthofaka fi ghoibihi wa laisa fi kaunihi wa la adami"
+        },
+        {
+          "id": "433337b14cfc0f6c73a8aa02",
+          "arab": "يَا مُرْسَلًا بِالْحَقِّ إِلَى خَلْقِهِ وَخَيْرَ مَبْعُوْثٍ وَأَكْرَمَ رُسْلِهِ",
+          "latin": "Ya mursalan bil haqqi ila kholqihi wa khoiro mab'utsin wa akrama ruslihi"
+        },
+        {
+          "id": "37840b271e31a64ba4375242",
+          "arab": "أَنْتَ الَّذِيْ فُضِّلْتَ فِيْ أَسْمَائِهِ قُرْآنُهُ شَرَائِعُ الْعَالَمِ",
+          "latin": "Antal ladzi fudhdilta fi asma'ihi qur'anuhu syarai'ul 'alami"
+        }
+      ]
+    },
+    {
+      "id": "d7eddbe6e30e8f9a2b095cfa",
+      "judul": "Assalamualaik",
+      "slug": "assalamualaik",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 19,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "6be8371f198f5703dc60fe1b",
+          "arab": "اَلسَّلَامُ عَلَيْكَ زَيْنَ الْأَنْبِيَاء",
+          "latin": "Assalamu 'alaika Zainal Anbiyâ'"
+        },
+        {
+          "id": "606188a59d2497452f915aa5",
+          "arab": "اَلسَّلَامُ عَلَيْكَ أَتْقَى الْأَتْقِيَاء",
+          "latin": "Assalamu 'alaika Atqol Atqiyâ'"
+        },
+        {
+          "id": "bea296d8e70bba2d33bd3578",
+          "arab": "اَلسَّلَامُ عَلَيْكَ أَصْفَى الْأَصْفِيَاء",
+          "latin": "Assalamu 'alaika Ashfal Ashfiyâ'"
+        },
+        {
+          "id": "ffe11c1c90008c31d03057d7",
+          "arab": "اَلسَّلَامُ عَلَيْكَ أَزْكَى الْأَزْكِيَاء",
+          "latin": "Assalamu 'alaika Azkal Azkiyâ'"
+        },
+        {
+          "id": "037ea5d0851b01ff33f03e95",
+          "arab": "اَلسَّلَامُ عَلَيْكَ مِنْ رَبِّ السَّمَاء",
+          "latin": "Assalamu 'alaika Min Robbis-Samâ'"
+        },
+        {
+          "id": "e6428e97a35ccf742c59d79a",
+          "arab": "اَلسَّلَامُ عَلَيْكَ دَائِمًا بِلَا انْقِضَاء",
+          "latin": "Assalamu 'alaika Dâ-imam bilâ-nqidlô'"
+        },
+        {
+          "id": "30857f4a1380475590881bdc",
+          "arab": "اَلسَّلَامُ عَلَيْكَ أَحْمَدُ يَا حَبِيْبِيْ",
+          "latin": "Assalamu 'alaika Ahmad Yâ Habîbî"
+        },
+        {
+          "id": "cf7e6ccf4f8d3d510e944f99",
+          "arab": "اَلسَّلَامُ عَلَيْكَ طهَ يَا طَبِيْبِيْ",
+          "latin": "Assalamu 'alaika Thôhâ Yâ Thôbîbî"
+        },
+        {
+          "id": "67eb7e1c4a18d5afa5e5f6d7",
+          "arab": "اَلسَّلَامُ عَلَى الْمُشَفَّعِ فِى الْقِيَامَة",
+          "latin": "Assalâmu 'alâl musyaffa' fil qiyâmah"
+        },
+        {
+          "id": "a36c2cbdc759555e0c87f9e4",
+          "arab": "اَلسَّلَامُ عَلَى الْمُظَلَّلِ بِالْغَمَامَة",
+          "latin": "Assalâmu 'alal mudhollali bil ghomâmah"
+        },
+        {
+          "id": "538a35476d1ea07946d1ffb4",
+          "arab": "اَلسَّلَامُ عَلَى الْمُتَوَّجِ بِالْكَرَامَة",
+          "latin": "Assalâmu 'alal mutawwaji bil karômah"
+        }
+      ]
+    },
+    {
+      "id": "bc6a3829d336f7b172d825be",
+      "judul": "Al Hijrotu",
+      "slug": "al-hijrotu",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 20,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "ce793f0038ac2a79d9049a51",
+          "arab": "اَلْهِجْرَةُ رِحْلَةُ هَادِيْنَا",
+          "latin": "Alhijrotu rihlatu Hâdînâ"
+        },
+        {
+          "id": "22cac386d985cc1023e709a7",
+          "arab": "حَمَلَ الْإِسْلَامَ لَنَا دِيْنَا",
+          "latin": "Hamalal islâma lanâ dînâ"
+        },
+        {
+          "id": "e19e8bb7957d622329383cca",
+          "arab": "اَلْهِِجْرَةُرِحْلَتُ هَادِيْنَا",
+          "latin": "Alhijrotu rihlatu Hâdînâ"
+        },
+        {
+          "id": "86b56598c0448e5d76904523",
+          "arab": "فَسَلَامُ اللّٰهِ عَلَی الْهَادِيْ",
+          "latin": "Fasalâmullâhi 'alâl Hâdî"
+        },
+        {
+          "id": "00938428dd4eba769d2940ee",
+          "arab": "وَالْكَوْنُ يُرَدِّدُ آمِيْنَا",
+          "latin": "Wal kaunu yuroddidu ãmînâ"
+        },
+        {
+          "id": "432908c54e2361f3bde35667",
+          "arab": "رَحَلَ الصِّدِّيقَ عَنِ الدَّارِ",
+          "latin": "Rohalash-shiddîqu 'anid-dâri"
+        },
+        {
+          "id": "4e5a30ab7f71e0c55df7b37a",
+          "arab": "فِی صَحْبَةِ خَيْرِ الْأَبْرَارِ",
+          "latin": "Fî shuhbati khoiril abrôri"
+        },
+        {
+          "id": "8b71d50ae444a5a79730da32",
+          "arab": "صَلَوَاتُ اللّٓهِ تُبَارِکُهُ",
+          "latin": "Sholawâtullâhi tubârikuhu"
+        },
+        {
+          "id": "31fcad03d2753b4bcd49ebd7",
+          "arab": "مَلَأَ الدُّنْيَا بِالْأَنْوَارِ",
+          "latin": "Mala-ad-dunyâ bil anwâri"
+        },
+        {
+          "id": "162b96ef5c342e9e04c892e7",
+          "arab": "اَللّٰهُ تَكَفَّلَ يَحْمِيْهِ",
+          "latin": "Allâhu takaffala yahmîhi"
+        },
+        {
+          "id": "c57ed4103b391af8ce9061eb",
+          "arab": "وَعَلِيٌّ أَصْبَحَ يَفْدِيْهِ",
+          "latin": "Wa 'Aliyyun ashbaha yafdîhi"
+        },
+        {
+          "id": "94501edcd3aa572ca03ab81a",
+          "arab": "وَبِسِرِّ الْقَوْمِ الْأَشْرَارِ",
+          "latin": "Wa bisirrilqoumil asyrôri"
+        },
+        {
+          "id": "89f99028ba86f5199f4f743f",
+          "arab": "بِنْتُ الصِّدِّيْقِ تُوَافِيْهِ",
+          "latin": "Bintus-shiddîqi tuwâfîhi"
+        }
+      ]
+    },
+    {
+      "id": "740f72c8bde7041075a4bda2",
+      "judul": "Ala Yaa Rosulalloh",
+      "slug": "ala-yaa-rosulalloh",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 21,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "efce3c2bff28ad43baa68287",
+          "arab": "اَلَا يَا رَسُوْلَ اللهِ كُنْتُ رَجَاءُ نَا",
+          "latin": "Ala ya rasulallah kuntu rajāunā"
+        },
+        {
+          "id": "b141dd86da5e20e7a8419ede",
+          "arab": "وَكُنْتَ بِنَا بَرًّا وَلَمْ تَكُ جَافِيًا",
+          "latin": "Wa kunta binā barrān wa lam taku jāfiyān"
+        },
+        {
+          "id": "9ea396a7df579452a569ca07",
+          "arab": "وَكُنْتَ رَحِيْمًا هَادِيًا وَمُعَلَّمًا",
+          "latin": "Wa kunta raḥīman hādiyan wa mu'allimā"
+        },
+        {
+          "id": "086ca4a88c55cb1cb95746c1",
+          "arab": "لَيَبْكِى عَلَيْكَ الْيَوْمَ مَنْ كَانَ بَاكِيًا",
+          "latin": "Layabkī 'alaikal-yauma man kāna bākiyān"
+        },
+        {
+          "id": "d8964562c379ef4290d7740f",
+          "arab": "لَعَمْرُكَ مَا اَبْكِى النَّبِيَّ لِفَقْدِهِ",
+          "latin": "La'amruka mā abkīn-nabiyya li-faqdihi"
+        },
+        {
+          "id": "cce1dfd50a91baccbfdc8020",
+          "arab": "وَلَكِنَّنِى أَخْشَى مِنَ الْهَجْرِاٰتِيَا",
+          "latin": "Wa lakinnanī akhsyā minal-hajri ātiyā"
+        },
+        {
+          "id": "39c0bb076593ce9c1eb8fe4e",
+          "arab": "فَذِيْ لِرَسُوْلِ اللهِ أُمِّى وَخَالَتِيْ",
+          "latin": "Fa dzī li-rasūlillāh ummi wa khālati"
+        },
+        {
+          "id": "1a5ab6d0860d52ef3cca35fd",
+          "arab": "وَعَمِّىْ وَخَالِىْ ثُمَّ نَفْسِيْ وَمَالِيَا",
+          "latin": "Wa 'ammī wa khālī tsumma nafsī wa māliyā"
+        },
+        {
+          "id": "0c286aa9209c4c826e283cfc",
+          "arab": "فَلَوْ اَنَّ رَبَّ النَّاسِ اَبْقَى نَبِيِّنَا",
+          "latin": "Falau anna rabban-nāsi abqā nabiyyinā"
+        },
+        {
+          "id": "10a37dfc169247f44b2ada6e",
+          "arab": "سَعِدْنَاوَلٰکِنْ اَمْرُهُ کَانَ مَضِیًا",
+          "latin": "Sa'idnā wa lākin amruhu kāna maḍhiyā"
+        },
+        {
+          "id": "ac424039d1279ddfff5b7ed2",
+          "arab": "اَرٰى حَسَنًا اَيْتَمَتَهُ وَتَرَکْتَهُ",
+          "latin": "Arā ḥasanan aytamatahu wa taraktahu"
+        },
+        {
+          "id": "ceb86d6e875a358812cbade0",
+          "arab": "يَبْکِی وَيَدْعُو جَدَّهُ الْيَوْمَ ثَانِيًا",
+          "latin": "Yabkī wa yad'ū jaddahul-yauma tsāniyān"
+        }
+      ]
+    },
+    {
+      "id": "df046faef8554f75123525ac",
+      "judul": "Ahwal Habib",
+      "slug": "ahwal-habib",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 22,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "e792c4e3869d1a5ffc461fc1",
+          "arab": "يٰا حَبِيْبَ الْقَلْبِ (اللهُ) يَا خَيْرَ الْبَرِيَّةِ",
+          "latin": "Yā ḥabībl-qalbi (Allāhu) yā khairal-bariyyah"
+        },
+        {
+          "id": "fb7e16d7465a8d0af07a7f74",
+          "arab": "يَا لَيْتَ جِئْتَ بِالْحَقِّ (اللهُ) رَسُوْلَ الْهِدَايَةِ",
+          "latin": "Yā layta jī-ta bil-ḥaqqi (Allāhu) rasūlal-hidāyah"
+        },
+        {
+          "id": "b6439f27683820c27eae0b6f",
+          "arab": "يَا رَسُوْلَ اللهِ يَا حَبِيْبَ اللهِ",
+          "latin": "Yā rasūlallāhi yā ḥabīballāhi"
+        },
+        {
+          "id": "9483e7639087680e68803262",
+          "arab": "يَوْمَ الْوِلَادَةِ كَالْبِدَايَةِ لِلْهِدَايَةِ كَالْبِدَايَةِ",
+          "latin": "Yawmal-wilādah kāl-bidāyah lil-hidāyah kāl-bidāyah"
+        },
+        {
+          "id": "89c46dbdc582d314c5eba62a",
+          "arab": "إِنْ تَجِدْ يَا طٰهَ بِالنُّوْرِ الْهِدَايَةَ يَا رَسُوْلَ اللهِ",
+          "latin": "In tajid yā Ṭhāhā bin-nūril-hidāyah yā rasūlallāhi"
+        },
+        {
+          "id": "85d6f9586d96690d4cf7cb1b",
+          "arab": "جِئْتَ بِدِيْنِ اللهِ جِئْتَ كُلَّ الْبَرِيَّةِ يَا حَبِيْبَ اللهِ",
+          "latin": "Jī-ta bi dīnillāhi jī-ta kullal-bariyyah yā ḥabīballāhi"
+        },
+        {
+          "id": "798edb29fcf3442ca89ad7e4",
+          "arab": "يَا بَشِيْرَ الْخَيْرِ يَا رَسُوْلَ اللهِ",
+          "latin": "Yā basyīral-khairi yā rasūlallāhi"
+        },
+        {
+          "id": "13b775f3fd565248b404148a",
+          "arab": "يَا دَلِيْلَ النُّوْرِ يَا حَبِيْبَ اللهِ",
+          "latin": "Yā dalīlan-nūri yā ḥabīballāhi"
+        },
+        {
+          "id": "377a726eac4926011b2801d5",
+          "arab": "يَا يَا يَا بَشِيْرَ الْخَيْرِ يَا يَا دَلِيْلَ النُّوْرِ",
+          "latin": "Yā yā yā basyīral-khairi yā yā dalīlan-nūri"
+        },
+        {
+          "id": "c54816d4aa7adc7c2d50508b",
+          "arab": "يَوْمَ الْوِلَادَةِ كَالْبِدَايَةِ لِلْهِدَايَةِ كَالْبِدَايَةِ",
+          "latin": "Yawmal-wilādah kāl-bidāyah lil-hidāyah kāl-bidāyah"
+        }
+      ]
+    },
+    {
+      "id": "267f2088bd208c79c83c8134",
+      "judul": "Al Qolbu Mutayyam",
+      "slug": "al-qolbu-mutayyam",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 23,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "fc3d5ae48140e0b39f9009c6",
+          "arab": "القلب متيم بطه النبي وصلى وسلم على طه النبي",
+          "latin": "Alqolbu mutayyam bithôhannabî Wa shollâ wasallam 'alâ Thôhân-nabî"
+        },
+        {
+          "id": "aaec567d681038c7a787b4b6",
+          "arab": "نبينا المكرم نبينا المشرف طه العربي طه العربي",
+          "latin": "Nabînal mukarrom nabînal musyarrof Thôhal 'arobî Thôhâl 'arobî"
+        },
+        {
+          "id": "39524da69f2e6466319f2dbe",
+          "arab": "أحمد هدانا والمولى قد شاء بالخير اتانا وبالحق جاء",
+          "latin": "Ahmadun hadânâ walmaulâ qod syâ' Bil khoiri atânâ wa bilhaqqi jâ'"
+        },
+        {
+          "id": "0680cea69b1ee7e76be8b87a",
+          "arab": "للتقوى دعانا لدرب الرجاء والمولى اغنانا بطه النبي",
+          "latin": "Littaqwâ da'ânâ lidarbirrojâ' Wal maulâ aghnânâ biThôhan-nabî"
+        },
+        {
+          "id": "3c398c9e7e8bdf0f6a609545",
+          "arab": "يا رسول الله جئت بالقرآن من وحي الله مولانا الرحمن",
+          "latin": "Yâ Rosûlallâh ji'ta bil-Qur'ãn Min wahyil ilâh maulânâr-rohmân"
+        },
+        {
+          "id": "2b3c19d05363158603f08465",
+          "arab": "وبعون الله نشرت الإيمان يا حبيب الله يا طه النبي",
+          "latin": "Wa bi'aunillâh nasyartal imân Yâ habîballâh Yâ Thôhân-nabî"
+        },
+        {
+          "id": "465003b58e40262cd578164e",
+          "arab": "كم يخطو فؤادي لتلك الديار وبشوق ينادي شافعي المختار",
+          "latin": "Kam yakhthû fu'âdî litilkad-diyâr Wa bisyauqin yunâdî syâfi'il mukhtâr"
+        },
+        {
+          "id": "8b34c9304b64cd0f87a1fee9",
+          "arab": "قد طال ابتهادي عن أغلى مقام والحج مرادي وديار النبي",
+          "latin": "Qod thôlabtihâdî 'an aghlâ maqôm Wal hajju murôdî wa diyârun-nabî"
+        }
+      ]
+    },
+    {
+      "id": "b480368902e31484fef9faf8",
+      "judul": "Al 'Aqlu",
+      "slug": "al-aqlu",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 24,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "80594d59cc0ca452bd7c8c63",
+          "arab": "اَلْعَقْلُ وَمَا وَمَا لِمَا يُرِيْدْ , وَالنَّفْسُ قَالَتْ هَلْ مِنْ مَزِيْدْ",
+          "latin": "Al-'aqlu wama-wama lima yuriid, Wan-nafsu qoolat hal mim-maziid"
+        },
+        {
+          "id": "85c426118019518f9f187bce",
+          "arab": "وَالْفِكْرُ بَيْنَ عَقْلٍ وَنَفْسٍ , حَالَةَ الشَّقِيّ وَسَعِيْدْ",
+          "latin": "Wal-fikru baina 'aqliw-wanafsii, Kha-latas syaqii wa-sa'iid"
+        },
+        {
+          "id": "8d3bce3ba45791af73cd0af6",
+          "arab": "اَلْعَقْلُ لِلْجَنَّةِ وَم , وَالنَّفْسُ مِثْلُ جَهَنَّمَ",
+          "latin": "Al-'aqlu lil-jannati wamaa, Wan-nafsu mistlu jahan-namaa"
+        },
+        {
+          "id": "b871bd6397b6cb0756427b8a",
+          "arab": "كُلَّمَا سَادَتْ تَنَعُّمَا , قَالَتْ لَهُ هَلْ مِنْ مَزِيْدْ",
+          "latin": "Kullama saadat tana-'umaa, Qolat tihaal hal mim-maziid"
+        }
+      ]
+    },
+    {
+      "id": "83ea8c85d218436067f83698",
+      "judul": "Al Misku Fah",
+      "slug": "al-misku-fah",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 25,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "b7a3eba4a7337e9ba96370b1",
+          "arab": "اَلْمِسْكُ فَاحِ الْمِسْكُ فَاحْ ، لَمَّا ذَكَرْنَا رَسُوْلَ اللّٰهْ",
+          "latin": "Al misku fahil misku fah, lamma dzakarna rasulallah"
+        },
+        {
+          "id": "a3035d67ab7928938c728177",
+          "arab": "وَ النُّوْرُ لَاحِ النُّوْرُ لَاحْ ، لَمَّا حَضَرْنَا أبا الزهرا",
+          "latin": "Wan nuru lahin nuru lah, lamma hadharna abaz zahra"
+        },
+        {
+          "id": "7749a77b96c3e4ed835d2e2e",
+          "arab": "أَشْکِیْ لِمِيْن وَجْدِیْ وَ حَالِیْ ، وَ أَقُوْل لِمِيْنِ النَّبِىْ غَالِىْ",
+          "latin": "Asyki limin wajdi wa haali, wa qulu liminin nabiyi gholi"
+        }
+      ]
+    },
+    {
+      "id": "079ac46be11b3e2326da86e2",
+      "judul": "(Suluk) Najaka Qolbi",
+      "slug": "suluk-najaka-qolbi",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 26,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "5425939bb03eea22e875ae9b",
+          "arab": "نَاجَاکَ قَلْبِیْ خَاشِعًا وَلِسَانِ يَاعَالِمًا بِالسِّرِّ وَالْاِعْلَانِ",
+          "latin": "Najaka qolbi khosyi'an wa lisani ya'aliman bisirri wal i'lani"
+        },
+        {
+          "id": "d974d48c3e76cf61fbe28150",
+          "arab": "يَامَنْ حَفِظْتَ مُحَمَّدًا وَحَبِيْبَهُ فِی الْغَارِ يَاذَا الْمَنِّ وَالْاِحْسَانِ",
+          "latin": "Ya man khafidzta Muhammadan wa habibahu fil ghori ya dzalmanni wal ihsani"
+        },
+        {
+          "id": "dd09680ac761c0511d68f870",
+          "arab": "فَرِّجْ کُرُوْبَ الْمُسْلِمِيْنَ جَمِيْعِهِمْ يَارَبِّ وَاحْفَظْ عَلَيْنَا نِعْمَةَ الْاِيْمَانِ",
+          "latin": "Farrij kurubal muslimina jami'ihim ya rob wakhfadh 'alaina ni'matal imani"
+        }
+      ]
+    },
+    {
+      "id": "aa1ba476e29e62eb3df86c03",
+      "judul": "(Suluk) Dzaka Kubabun",
+      "slug": "suluk-dzaka-kubabun",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 27,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "9c4b3f37867a6d26ea5fc2af",
+          "arab": "ذَاكَ قُبَابٌ طَيْبَةٌ مَدِيْنَةٌ نَبِيْنَا",
+          "latin": "Dzaka qubabun thoyyibatun madinatun nabina"
+        },
+        {
+          "id": "5cfb7c23a36fb05f722b6fce",
+          "arab": "طَابَتْ تَرَاهَا بِرَسُولِ مُحَمَّدٍ عَلَيْهِ سَلَامُنَا",
+          "latin": "Thobat taroha birosuli muhammadin 'alaihi salamuna"
+        },
+        {
+          "id": "6969abd9c5de3adf777066db",
+          "arab": "يَارَسُولَ اللّٰهِ مِنَ الْبُعْدِ وَصَلْنَا",
+          "latin": "Ya Rasulullah minal bu'di washolna"
+        },
+        {
+          "id": "ab9795edad0ecb0049ce5e0c",
+          "arab": "يَارَسُولَ اللّٰهِ لَا لِغَيْرِكَ مَقْصَدْنَا",
+          "latin": "Ya Rasulullah la lighoirika maqsodna"
+        },
+        {
+          "id": "26d9b467441a62ba0cbdfd2b",
+          "arab": "يَارَسُولَ اللّٰهِ عِنْدَ بَابِكَ وَقَفْنَا",
+          "latin": "Ya Rasulullah 'inda babika waqofna"
+        },
+        {
+          "id": "a28af8a4cd36c99018e6ee41",
+          "arab": "يَارَسُولَ اللّٰهِ اِفْتَحْ بَابَكَ لَنَا",
+          "latin": "Ya Rasulullah iftah babaka lana"
+        },
+        {
+          "id": "14feb0c5f847c0ba7923860a",
+          "arab": "يَارَسُولَ اللّٰهِ إِنِّي أُحِبُّكَ فَقْبَلْنَا",
+          "latin": "Ya Rasulullah inni uhibbuka faqbalna"
+        },
+        {
+          "id": "b4ef14516e3e73c47f2ce48e",
+          "arab": "يَارَسُولَ اللّٰهِ ذِكْرُكَ شِفَاءٌ لَنَا",
+          "latin": "Ya Rasulullah dzikruka syifa'un lana"
+        },
+        {
+          "id": "f7fb358456babfb4cd651f3b",
+          "arab": "يَارَسُولَ اللّٰهِ إِسْمُكَ نُورُ لَنَا",
+          "latin": "Ya Rasulullah ismuka nurun lana"
+        },
+        {
+          "id": "8237ce3720d0041e09d77e57",
+          "arab": "يَارَسُولَ اللّٰهِ حَيْثُمَا كُنَّا وَأَوْلَادَنَا",
+          "latin": "Ya Rasulullah haitsuma kunna wa awladana"
+        },
+        {
+          "id": "f8c4982921c0ddfbe6beab5c",
+          "arab": "يَارَسُولَ اللّٰهِ إِسْتَجِبْ دُعَاءَنَا وَنِدَاءَنَا",
+          "latin": "Ya Rasulullah istajib du'aana wa nida'ana"
+        },
+        {
+          "id": "a6ab74de7db8979397cf1023",
+          "arab": "يَارَسُولَ اللّٰهِ مِنْ خَيْرِ جُودِكَ جُدْلَنَا",
+          "latin": "Ya Rasulullah min khoiri judika judlana"
+        },
+        {
+          "id": "268e3fc9c90a232a1e7b1c42",
+          "arab": "يَارَسُولَ اللّٰهِ وَلِقَاءُكَ هُوَ مُنَانَا",
+          "latin": "Ya Rasulullah wa liqouka huwa munana"
+        },
+        {
+          "id": "23208bb29e9f3075ebac9a83",
+          "arab": "يَارَسُولَ اللّٰهِ مِنْ بَرَكَاتِكَ هَبْ لَنَا",
+          "latin": "Ya Rasulullah min barokatika hab lana"
+        },
+        {
+          "id": "b9e1adeebd240f84855f3e29",
+          "arab": "يَارَسُولَ اللّٰهِ فِي دُنْيَانَا وَأُخْرَانَا",
+          "latin": "Ya Rasulullah fi dunyana wa ukhrana"
+        },
+        {
+          "id": "616be80b01b3c26ad52a5667",
+          "arab": "يَارَسُولَ اللّٰهِ أَنْتَ الشَّفِيعُ لَنَا",
+          "latin": "Ya Rasulullah antasy syafi'u lana"
+        },
+        {
+          "id": "df13cfb4a8a4f9a39d8de72e",
+          "arab": "يَارَسُولَ اللّٰهِ بِهُدَى كَ اِهْتَدَيْنَا",
+          "latin": "Ya Rasulullah bihudaka ihtadaina"
+        },
+        {
+          "id": "91cd6a17b23b64d47529f0d6",
+          "arab": "يَارَسُولَ اللّٰهِ مِنْ أَحْبَابِكَ فَجْعَلْنَا",
+          "latin": "Ya Rasulullah min ahbabika faj'alna"
+        },
+        {
+          "id": "7dfec389e67f7863660022a3",
+          "arab": "يَارَسُولَ اللّٰهِ عَلَى اللّٰهِ رَبِّنَا تَوَكَّلْنَا",
+          "latin": "Ya Rasulullah 'alallahi robbina tawakkalna"
+        },
+        {
+          "id": "df5875230734637e6bca995a",
+          "arab": "يَارَسُولَ اللّٰهِ نَسْأَلُهُ الْعَفْوَى وَالرِّضَاءَنَا",
+          "latin": "Ya Rasulullah nas'aluhul 'afwa war ridho'ana"
+        },
+        {
+          "id": "e3bf5ca30b63603e0b4c2cfc",
+          "arab": "يَارَسُولَ اللّٰهِ مَدَدْنَا أَيْدِينَا لِمَوْلَانَا",
+          "latin": "Ya Rasulullah madadna aidina limawlana"
+        },
+        {
+          "id": "89e6764104b47a2260754e2e",
+          "arab": "يَارَسُولَ اللّٰهِ بِجَاهِكَ يَقْبَلُ دُعَاءَنَا",
+          "latin": "Ya Rasulullah bijahika yaqbalu du'a'ana"
+        }
+      ]
+    },
+    {
+      "id": "5c7f096a0f084790bd24d5f0",
+      "judul": "(Suluk) Yaa Hujrotan",
+      "slug": "suluk-yaa-hujrotan",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 28,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "4ecf87ec05b447ae9fe18946",
+          "arab": "يَا حُجْرَةً ضَمَّتْ جَمَالَ مُحَمَّدٍ ۝ حَوَيْتِ كَرِيْمًا سَيِّدًا كَامِلًا بَدْرًا",
+          "latin": "Ya hujrotan dhommat jamala Muhammadin, hawaiti kariman sayyidan kamilan badron"
+        },
+        {
+          "id": "d4fb4e185c70dadcdc3fd749",
+          "arab": "مَضَى الْعُمْرُ مِنِّي يَا مُحَمَّدُ وَانْقَضَى ۝ وَلَمْ تَسْمَحْ لِيَ الْأَيَّامُ أَنْ أَنْظُرَ الْحُجْرَةَ",
+          "latin": "Madlol 'umru minni ya Muhammadu wanqodlo, wa lam tasmakh liyal ayyamu an andhurul hujrotan"
+        },
+        {
+          "id": "5d8de614fbcdc255a0539a96",
+          "arab": "مَقَامُكَ مَحْمُوْدٌ وَأَنْتَ مُحَمَّدٌ ۝ وَرَبُّ السَّمَاءِ أَعْطَاكَ حَوْضًا وَكَوْثَرًا",
+          "latin": "Maqomuka mahmudun wa anta Muhammadun, wa robbus-sama-i a'thoka haudlon wa kautsaro"
+        },
+        {
+          "id": "79fa3222358681edaad00d18",
+          "arab": "يَا سَيِّدِي اشْفَعْ لَنَا عِنْدَ رَبِّنَا ۝ فَمَنْ لِذِي النُّقْصَانِ إِلَّاكَ يُرْتَجَى",
+          "latin": "Ya sayyidi isyfa' lana 'inda robbina, faman lidzin-nuqshoni illaka yurtaja"
+        }
+      ]
+    },
+    {
+      "id": "75eccb4f8d4163e55df84e94",
+      "judul": "Ajmala Dzikro",
+      "slug": "ajmala-dzikro",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 29,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "e572c865ddbc1218aab8206f",
+          "arab": "أَجْمَلْ ذِکْرَی عَزِيزَة عَلَينا * نِلْنَا فِيهَا کُلَّ أَمَانِينَا",
+          "latin": "Ajmal dzikro azizah 'alaina nilna fiha kul amanina"
+        },
+        {
+          "id": "00f961dbb784100d380f2538",
+          "arab": "ذِکْرَی مِيلَادِ الهَادِی أَحْمَد * طَهَ رَسُول الله نَبِينَا",
+          "latin": "Dzikro miladil hadi Ahmad Thoha Rosulullahi nabina"
+        },
+        {
+          "id": "3ded6227cd19c60364e54cce",
+          "arab": "شَهْرُ رَبِيعِ الخَيْرِ مُنَانَا * بِخَيرِ خَلْقِ اللهِ أَتَانَا",
+          "latin": "Syahru robi'il khoiri munana bikhoiri kholqillahi atana"
+        },
+        {
+          "id": "a9854ea9c8ae626233c3df61",
+          "arab": "نُورْ حَيَاتْنَا سِرِّ هَنَانَا * مِنْ کُلِّ خَطْبٍ يُنْجِينَا",
+          "latin": "Nuru hayatina sirri hanana min kulli khothbin yunjina"
+        },
+        {
+          "id": "a0b48b6dd0336fc8e0d27f18",
+          "arab": "نَدْعُوكَ يَا رَبَّ الأَنَام * بِالمُصْطَفَی مَاحِی الظَّلَام",
+          "latin": "Nad'uka ya Robbal anam bil Musthofa mahidh-dholam"
+        },
+        {
+          "id": "1423c0507608bc03e855b57b",
+          "arab": "وَالآلِ وَالصَّحْبِ الکِرَام * مِنْ کُلِّ خَيْرٍ يُعْطِينَا",
+          "latin": "Wal ali wash-shohbil kirom min kulli khoirin yu'thina"
+        },
+        {
+          "id": "30149de358f75033ba2c0afb",
+          "arab": "صَلِّ وَسَلِّم رَبَّنَا * عَلَی التِّهَامِی نَبِينَا",
+          "latin": "Sholli wa sallim robbana 'alat-tihami nabiyyina"
+        },
+        {
+          "id": "1d34a07f49b3c776d971ae62",
+          "arab": "وَاغْفِر لَنَا أَوْزَارَنَا * وَعَنْ سِوَاكَ فَأَغْنِنَا",
+          "latin": "Waghfir lana awzarona wa 'an siwaka fa-aghnina"
+        }
+      ]
+    },
+    {
+      "id": "e45a85b23e551b251c8be919",
+      "judul": "Adhfaita",
+      "slug": "adhfaita",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 30,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "1a5f0dd07e3834ee6e69e8b5",
+          "arab": "اَضْفَيْتَ عَلَى الْحُسْنِ الْعَبْقَا",
+          "latin": "Adhfaita `alal khusnil `abqa"
+        },
+        {
+          "id": "138c70905dc598f40577755b",
+          "arab": "فَالْوَرْدُ تَضَوَّعَ واعْتَنَقَا",
+          "latin": "Falwardu tadhawwa `awa a`tanaqa"
+        },
+        {
+          "id": "3a430740b19ae9d34c6573ff",
+          "arab": "حَسِّنْ يَارَبُّ لَنَا الخُلُقَا",
+          "latin": "Hasin ya rabbulana khulqa"
+        },
+        {
+          "id": "0aec5bbb8d3f907c04a4863e",
+          "arab": "طَهِرْهُ فَلَايَحْوَى نَزَقَا",
+          "latin": "Thahirhu falaa yahwy nazaqa"
+        },
+        {
+          "id": "60bceb8b592b89ec71f28502",
+          "arab": "وَاجْعَلْهُ يُقَلِّدُ فِى حَبْرٍ",
+          "latin": "Waj`alhu yuqallidu fii habri"
+        },
+        {
+          "id": "6d1c60e98d1bc6a5e4aaa6cf",
+          "arab": "لِلْهَادِ فِى حُسْنِ لالخُلُقَا",
+          "latin": "Lilhaadi fii husnil khuluqaa"
+        },
+        {
+          "id": "8477de0b0eb35cbf1360bf1f",
+          "arab": "فَالْعَبْدُ بِاَخُلَاقٍ سَبَقَا",
+          "latin": "Fal`abdu biakhulaqin sabaqaa"
+        },
+        {
+          "id": "324000d7b104f34ef0259f0d",
+          "arab": "هُوَرَحْمَةُاُمَّتِهِ اَبَدًا",
+          "latin": "Huwa rahmatu ummatihi abadan"
+        },
+        {
+          "id": "83cddb6bc067fdf133e6695e",
+          "arab": "وَسِرَاجُ انُّوْرِ قَدِئتَلَقَا",
+          "latin": "Wasiraa junnuuri qad italaqa"
+        }
+      ]
+    },
+    {
+      "id": "218ecfe5e573b6fda4a18583",
+      "judul": "Anta Lii Nurun",
+      "slug": "anta-lii-nurun",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 32,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "9cb93ccc6a6f3984c209c6a4",
+          "arab": "يَا رَسُوْلَ اللهِ يَا حَبِيْبَ اللهِ",
+          "latin": "Yaa Rasulallah yaa habiiballah"
+        },
+        {
+          "id": "327e116a21003dc2ed103f57",
+          "arab": "يَا رَسُوْلَ اللهِ أَنْتَ نُوْرٌ نُوْرٌ نُوْرُ الْأَنَامِ",
+          "latin": "Yaa Rasulallah anta nuurun nuurun nuurul anam"
+        },
+        {
+          "id": "a1e9a603b24f7ca71344906f",
+          "arab": "أَحْوَاجٌ فِي سُبُوِلِ الْأَشْوَاقِ • وَقَطَارٌ مِنْ عَشِيْقِ لَدَى الْمَشَاقِ",
+          "latin": "Ahwaaju fii subuulil asywaqi • wa qhoththoorun min 'asyiiqi lidal-masyaaqi"
+        },
+        {
+          "id": "cd725b0b6a7c7b0f0850f740",
+          "arab": "تَلُوْتُ نَفْسٍ لِقَلْبٍ حَبِيْبٍ حَبِيْبٍ • فَحِينٌ مِنْ قُرْبِ الْأَنْيَاقِ",
+          "latin": "Taluutu nafsin liqolbin habiibin habiibin • fahiinun min qorbil an-yaqi"
+        },
+        {
+          "id": "a32967eb0c0f361df70502cf",
+          "arab": "يَا حَبِيْبٌ مِنْ وَطْنِ الْبِرِيَّةِ الْأَنَامِ • وَتَرَكْتُ مِنْ خَبَائِلِ الْأَطْوَاقِ",
+          "latin": "Yaa habiibun min wathnil barriyati l-anami • wa taraktu min khobaa-ilil athwaqi"
+        },
+        {
+          "id": "51c9ea5676c53cfc3e4f75fe",
+          "arab": "أَنَا أَبْدَى أَشْرَقْتُ فِي مَا قَدْ مَضَى • وَالْأَنْدَى أَشْرَقْتُ لَسْتُ الْأَطْوَاقِ",
+          "latin": "Ana abda asyraqtu fii maa qod madhaa • wal-an-daa asyraqtu lastul athwaqi"
+        },
+        {
+          "id": "c053507fb5310bd2d13fd442",
+          "arab": "مَدَدْتُ رُوْحِي بِهِ تَمْكِيْنُ هَمًّا • وَلَكِنْ دَامَ تَهَجُّكَ التَّرْبَاجِ",
+          "latin": "Maddadtu ruuhii bihi tamkiina hamman • wa laakin daama tahajjukatt tarbaaj"
+        },
+        {
+          "id": "dd339453e55169f8ea21c75a",
+          "arab": "يَا رَسُوْلَ اللهِ",
+          "latin": "Yaa Rasulallah"
+        }
+      ]
+    },
+    {
+      "id": "fcd623325a3af8908c0063c0",
+      "judul": "Aktsir Ukhoyya",
+      "slug": "aktsir-ukhoyya",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 33,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "12b193bbccd0fd6ac90b62fa",
+          "arab": "أکثر أخي من الصلوة علی الحبيب",
+          "latin": "Aktsir ukhoyya minashsholaati 'alal habiib"
+        },
+        {
+          "id": "2e7f3ac6cc34f272c841e76f",
+          "arab": "فإنها نور – نور يضيئ بنوره",
+          "latin": "Fa-innahaa nuurun – nuurun yudlii-u binuurihi"
+        },
+        {
+          "id": "557a03a81b54388afe3223d0",
+          "arab": "وادم صلاتك فی خشوع علاها",
+          "latin": "Wa adim sholaataka fii khusyuu'in 'allaahaa"
+        },
+        {
+          "id": "2a7dae75b6f9265a299ee1be",
+          "arab": "تکن الوسيلة گي تفوز بقربه",
+          "latin": "Takunil wasiilata kay tafuuza biqurbihi"
+        },
+        {
+          "id": "da3982931ac694cba37ffa37",
+          "arab": "واضب بإخلاص وطوليت شوقی",
+          "latin": "Waadlib bi ikhlaashin wa thuuliita syauqii"
+        },
+        {
+          "id": "3dd31b4c32e14f9b9ca39119",
+          "arab": "لتکون أقرب ما يکون لقلبه",
+          "latin": "Litakuuna aqroba maa yakuunu liqolbihi"
+        },
+        {
+          "id": "75436b09c0539c48d6cdce3a",
+          "arab": "إن رمت ان تحيا وقلبك آمر",
+          "latin": "In rumta an tahyaa wa qolbuka aaamirun"
+        },
+        {
+          "id": "2686f9190b805a7cb9a54091",
+          "arab": "بالنور صل علی النبی واله",
+          "latin": "Binnuuri sholli 'alaan-nabii wa aalihi"
+        },
+        {
+          "id": "0cd5b36254dffa8a6892e5d7",
+          "arab": "أو شئت يغمرك الزمان بصفوه",
+          "latin": "Au syi,ta yaghmurukaz-zamaanu bishofwihi"
+        },
+        {
+          "id": "c469a5d786351fb073ded874",
+          "arab": "فاجعل من الصلوات غرة يومه",
+          "latin": "Faj'al minash-sholawaati ghurrota yaumihi"
+        }
+      ]
+    },
+    {
+      "id": "b0070d3a7a8c83408e6243ab",
+      "judul": "Ashikhi Lii",
+      "slug": "ashikhi-lii",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 34,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "1225f9fb0d93a8ab43bd8892",
+          "arab": "أَصْيْخِي لِي أَيَّا دُنْيَا فَقَدْ قَاسَيْتَ آلَامِي",
+          "latin": "Asyikhi lii ayyaa dunyaa faqod qoosyaita aalaamii"
+        },
+        {
+          "id": "00156479761a40b03c3a5e3b",
+          "arab": "سَلَامٌ لَيْسَ بِالْإِسْلَامِ مُرْتَبِطٌ بِإِحْكَام",
+          "latin": "Salaamun laysa bil-islaami murtabithun bi-ihkaam"
+        },
+        {
+          "id": "eabb43d8b0819c0d970dc473",
+          "arab": "قَصِيرُ الْعَهْدِ مُقَرِنٌ بِغَدْرٍ بَعْدَ أَيَّام",
+          "latin": "Qoshiirul 'ahdi muqorrinun bighodri ba'da ayyaam"
+        },
+        {
+          "id": "db203506d43e68331dcbac03",
+          "arab": "يَهُودُ الْغَدْرِ لَا يَهْنَا لَهُمْ بَالٌ بِإِيمَانِي",
+          "latin": "Yahuudul ghodri laa yahnaa lahum baalun bi-iimaanii"
+        },
+        {
+          "id": "b5889a5a4b27d3b774e6f212",
+          "arab": "فَلَا يَرْضَوْنَ لِلْإِسْلَامِ قَائِمَةً بِأَوْطَانِي",
+          "latin": "Falaa yardhawna lil-islaami qoimatan bi-awthaanii"
+        },
+        {
+          "id": "812d215dfaca4f2be54a71fe",
+          "arab": "خُصُوصًا إِنْ أَبَتْ سَلْمًا يَطْأَطِئُهَا بِخِذْلَان",
+          "latin": "Khooshosan in abat salman yatho-tho-i-uhaa bi-khodzlaan"
+        },
+        {
+          "id": "537b516251ea3db8f4ec0795",
+          "arab": "فَمَا يَرْتَاحُ فِي أَرْضٍ قَدِ افْتَخَرَتْ بِقُرْآن",
+          "latin": "Famaa yartooḥu fii ardhin qod iftakhrot bi-qur'aan"
+        },
+        {
+          "id": "f93f39e323309c3833ba62a7",
+          "arab": "سَلَامٌ كُلُّهُ هَمٌّ وَكَسْبُ الْوَقْتِ لِلْغَادِر",
+          "latin": "Salaamun kulluhu hammmun wa kasbul waqti lil-ghoodzir"
+        },
+        {
+          "id": "a870393a90f95685829ffa95",
+          "arab": "لِيَتْقُوَى بِغَيْبَتِنَا وَيُلْهِي شَعْبَنَا الطَّاهِر",
+          "latin": "Liyatquwa bighoibatinaa wa yulhii sya'bana th-thoohir"
+        },
+        {
+          "id": "0d69a94a863974420e0855da",
+          "arab": "فَسَلِمُ الْيَوْمِ تَهْدِيدٌ لَنَا مَعَ بَسْمَةِ الْمَاكِر",
+          "latin": "Fasalimul yaumi tahdiidun lanaa ma'a basmatil-moakir"
+        },
+        {
+          "id": "6090301026c7429a63ef1433",
+          "arab": "وَلَكِنْ يَوْمَ أَنْ يَتْقُوَى تَرَانَا مَنْ هُوَ الْخَاسِر",
+          "latin": "Walaakin yauma an yatquwa taroonaa man huwal khoosir"
+        },
+        {
+          "id": "9bf76809fdbeb1ed770afe77",
+          "arab": "أَعِيدُوا الْأَمْنَ بِالْإِيمَانِ وَارْتَمِرُوا أَمْرَهُ",
+          "latin": "A'-iidul amna bil-iimaani wartamiruu amroh"
+        },
+        {
+          "id": "7be75bac2b2988dcecf80ea6",
+          "arab": "فَإِنَّ السَّلْمَ بِالْإِسْلَامِ مَا ظَهَرَتْ بَوَادِرُهُ",
+          "latin": "Fa-innas-salma bil-islaami maa zharot buwaadiruhu"
+        },
+        {
+          "id": "5cec8ea564302cd2dc7ed139",
+          "arab": "يَهُودُ الْيَوْمِ يَفْزَعُهُمْ إِذَا لَاحَتْ بَشَائِرُهُ",
+          "latin": "Yahuudul yauma yafza'uhum idzaa loḥat busyo-iiruhu"
+        },
+        {
+          "id": "a15768230caf0fcb0705f88b",
+          "arab": "فَاشْدُدُوا عَزْمَكُمْ بِاللَّهِ فَالْإِسْلَامُ نَاصِرُهُ",
+          "latin": "Fasyyadduu 'azmakum billaahi fal-islaamu naoshiruhu"
+        }
+      ]
+    },
+    {
+      "id": "059fb591b6bb5f130064bbb7",
+      "judul": "A'buduka Robbi",
+      "slug": "a-buduka-robbi",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 35,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "ca02723f7594921fa744da25",
+          "arab": "اَعْبُدُكَ رَبِّيْ اَعْبُدُكْ اَسْعَى اِلَيْكَ اَقْصِدُكْ",
+          "latin": "A'buduka Robbi a'buduk  #  As'a ilaika aqshiduk"
+        },
+        {
+          "id": "bc7634c10d375047a5bf2e6a",
+          "arab": "اَذْكُرُ اِسْمَكَ اُسَبِّحُكْ عَلَى نَعْمَاءِكَ اَشْكُرُكْ",
+          "latin": "Adzkuru ismaka usabbihuk  #  'Ala na'maa ika asykuruk"
+        },
+        {
+          "id": "80cbc0674fc5c2a43d3940dd",
+          "arab": "خَلَقْتَنِيْ رَبَّيْتَنِيْ مِنَ الْعَدَمْ اَوْ جَدْتَنِيْ",
+          "latin": "Kholaqtanii Robbaitanii  #  Minal 'adam awjadtanii"
+        },
+        {
+          "id": "b51c15248348dd4a3cd2c624",
+          "arab": "بِالْعَقَلِ قَدْ فَضَّلْتَنِيْ وَبِالْهُدَى اَكْرَ مْتَنِيْ",
+          "latin": "Bil 'aqli qod fadholtanii  #  Wa bil hudaa akromtanii"
+        },
+        {
+          "id": "01d317545baf5e7ed111c69b",
+          "arab": "اَعْبُدُكْ",
+          "latin": "A'buduka"
+        },
+        {
+          "id": "66acf8c3ea01bc32d48e646b",
+          "arab": "اَعْبُدُكَ بِحُبِّيْ لَدَ يْكْ اَعْبُدُكَ بِفَقْرِيْ اِلَيْكْ",
+          "latin": "A'buduka bi hubbii ladaik  #  A'buduka bi faqrii ilaik"
+        },
+        {
+          "id": "9aeb90ccc65f4a9ab601bf9c",
+          "arab": "لَا سُلْطَانْ يَعْلُوْ عَلَيْكْ اَمْرُحَيَاتِيْ مُلْكُ يَدَيْكْ",
+          "latin": "La sulthoon ya'luu 'alaik  #  Amru hayaatii mulku yadaik"
+        },
+        {
+          "id": "d71c112c06832ab65b88da12",
+          "arab": "بِوُجُوْدِيْ أَشْعُرْ بِحُبِّكْ بِسُجُوْدِيْ أَشْعُرْ بِقُرْبِكْ",
+          "latin": "Bi wujuudii asy'ur bihubbik  #  Bi sujuudii asy'ur biqurbik"
+        },
+        {
+          "id": "e94de7be56d945cd568437a5",
+          "arab": "بِخُشُوْعِيْ أَشْعُرْ بِكَمَا لِكْ بِحَيَائِيْ أَشْعُرْ بِجَلَالِكْ",
+          "latin": "Bi khuyuu'ii asy'ur bikamaalik  #  Bi hayaa ii asy'ur bijalaalik"
+        }
+      ]
+    },
+    {
+      "id": "b6f7eecfacde8426cdc2edeb",
+      "judul": "Al Murottilu",
+      "slug": "al-murottilu",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 36,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "06147adbd551a35f5db04cfe",
+          "arab": "اَلْمُرَتِّلُ طَيْرُ الضِّياءْ",
+          "latin": "Al murottilu thoyrud dhiyaà"
+        },
+        {
+          "id": "3eb5efe4b8ef688842b46bb8",
+          "arab": "يَتَغَنَّى بِأَسْمَى سَمَاءْ",
+          "latin": "Yataghonnaa biasmaa samaà"
+        },
+        {
+          "id": "f83fe1e904f75fa09ccdffd9",
+          "arab": "فَمُهُ ضَوءُهُ، ويَدَاهْ",
+          "latin": "Famuhu dhow-uhu, wa yadaahu"
+        },
+        {
+          "id": "1173d17692a298750a01aa5b",
+          "arab": "صَوْتُهُ وَصَدَاه",
+          "latin": "Shoutuhu wa shodaah"
+        },
+        {
+          "id": "59dc6db05e0e2c868095dd6e",
+          "arab": "يُدغِمُ الرُّوحَ في خيرِ نورْ",
+          "latin": "Yudghimur ruuha fii khoyri nuur"
+        },
+        {
+          "id": "69aea26faa4b6a8279b62c9d",
+          "arab": "ويَؤُمُّ خُشوعَ الصدورْ",
+          "latin": "Wa yaummu khusyuu-a's shuduur"
+        },
+        {
+          "id": "2ab7f9b361e5d2bc5ddbbedc",
+          "arab": "ويُطَمْئِنُ سَمَعَ الْحَيَاةْ",
+          "latin": "Yuthom-inu samaa'l hayaah"
+        },
+        {
+          "id": "5e9ffd70444c327f16ef7838",
+          "arab": "مَدُّهُ وَمَدَاهْ",
+          "latin": "Madduhu wa madaah"
+        },
+        {
+          "id": "e931aefbcd68026282c078d6",
+          "arab": "فِي ثَنَايَاهُ نَهْرٌ قَوِيْمْ",
+          "latin": "Fii tsanaayaahu nahrun qowiim"
+        },
+        {
+          "id": "0f573fb061d0d207f0bd076f",
+          "arab": "مِن حُرُوْفِ القُرَانِ الْكَرِيْمْ",
+          "latin": "Min huruufil Qur-aanil kariim"
+        },
+        {
+          "id": "3accb2d346f2d8ae52c979a5",
+          "arab": "كُلُّ حَرْفٍ يُجِيْدُ أدَاهْ",
+          "latin": "Kullu harfin yujiidu adaah"
+        },
+        {
+          "id": "1c46653a9d05cf81847d50ed",
+          "arab": "رَوْضَةٌ فِي هُدَاهْ",
+          "latin": "Roudhotun fii hudaah"
+        }
+      ]
+    },
+    {
+      "id": "18d02cea1532d34c00821fc8",
+      "judul": "Ahlul Iman",
+      "slug": "ahlul-iman",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 37,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "17c01b42d8dfd131cbd2194d",
+          "arab": "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِ مُحَمَّدٍ - أَهْلُ الْإِيمَانِ وَالصَّفَا سَادُوْا الْوَرَى بِالْفَضْلِ",
+          "latin": "Allaahumma sholli 'alaa sayyidina Muhammadin wa aali Muhammad • Ahlul imaani wash-shofaa saadul wara bil fadhli"
+        },
+        {
+          "id": "f9ccf176f7155c9f3a31adae",
+          "arab": "تَدْعُوْا الْإِنْسَانَ وَالْعُقُوْلَ فَاشْرُوْا بِالْغُمَيْطِ وَالْغُرْبَلِ",
+          "latin": "Tad'uul insaana wal 'uqola fasyroo bilghumaythi walghorbal"
+        },
+        {
+          "id": "0cef33e6a604676857003d5a",
+          "arab": "خَلَفَاءُ النَّبِيِّ جَاءُوْا فِي الدَّيَاجِيِّ ضَاءُوْا فِي ضَرَبِهِمْ سَارَ قُلُوْبِ",
+          "latin": "Khulafaa an-nabiyyi jaa-u fidd-daijaajii dhoo-u fii dhrobihim saaro quluubi"
+        },
+        {
+          "id": "a6a8343ecdfde6fdcafd5db5",
+          "arab": "يَا سِيْرَةَ الْخُلْدِ زَادَ بِكَمْ وَجْدِي مِنْ خَلْكَمْ وَجْدِي يَا حَبِيْبِي",
+          "latin": "Yaa siiratal khuldi zaada bikam wajdii min khalkam wajdii yaa habiibii"
+        },
+        {
+          "id": "dd21d36143bdbab3c7f3389b",
+          "arab": "يَا رَبِّ خَيْرِ الْمُرْسَلِيْنَ سَلَّمَ عَلَيْهِ رُوْحَ الْأَمِيْنِ وَالْمُضْطَفَى وَالْمُرْتَضَى غَيْثُ الْهَوَى لَيْثَ عَلَيْ",
+          "latin": "Yaa robbi khoiril mursaliina sallama 'alaihi ruuhal aamini wal mudhthafaa wal murtadhoo ghoitsu hawait laitsa 'alai"
+        },
+        {
+          "id": "de748900deee171c0da7a1bc",
+          "arab": "أَهْلُ الْهُدَى غَيْثُ الْهُدَى نُوْرٌ بَدَا لِلنَّاسِ أَمْثَالُ الْأَنْدَادِ الشُّفَعَاء",
+          "latin": "Ahlul hudaa ghoitsu hudan nuurun bada lin-naasi amtsaalar-andaad syyafaa-aa"
+        },
+        {
+          "id": "eeb38d83e1d24d55f7e9b56d",
+          "arab": "فُرُقَانٌ أَرْشَدَ الْعُقُوْلَ مُحَمَّدٌ وَبِاللَّهِ رَبِّ الْمُرْسَلِيْنَ مُحَمَّدٌ",
+          "latin": "Furuqaanun arsyadal 'uqoola Muhammadun wa billaahi robbil mursaliina Muhammad"
+        }
+      ]
+    },
+    {
+      "id": "5e51b715b197232ca7e047e0",
+      "judul": "Anta Qomaruna",
+      "slug": "anta-qomaruna",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 38,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "362d2589e56b8dc00c2c29b1",
+          "arab": "حُبُّ النَّبِي سَرَی ، فِی الْقَلْبِ فَازْدَهَرَ",
+          "latin": "Hubbun nabii saroo, fil qolbi fazdaharo"
+        },
+        {
+          "id": "03cc013b5a6fce6afd92c227",
+          "arab": "أَنَا رَلِی دَرْبِي ٢× ،وَنَوَّرَ الْبَصَرَ",
+          "latin": "Anaa rolii darbii 2x, wa nawwarol bashoro"
+        },
+        {
+          "id": "ca758100c9d8323a7be4b59c",
+          "arab": "وَالْجُبُّ....هُوَ أَنْتَ",
+          "latin": "Walhubbu…huwa anta"
+        },
+        {
+          "id": "12d5efcb237a8d914074a474",
+          "arab": "وَالنُّورُ.....هُوَ أَنْتَ",
+          "latin": "wannuuru…huwa anta"
+        },
+        {
+          "id": "ba14abf000825ee92a2009d0",
+          "arab": "وَالْعِشْقُ....هُوَ أَنْتَ……يَا رَسُوْلَ اللّٰه",
+          "latin": "Wal'isyqu….huwa anta…ya Rasulallah"
+        },
+        {
+          "id": "e28c2aef1be3e9873d2451f5",
+          "arab": "أَنْتَ قَمَرُنَا، اَنْتَ سَيِّدُنَا",
+          "latin": "Anta qomaruna, anta sayyidunaa"
+        },
+        {
+          "id": "0ba309c7abee063e0585ae6d",
+          "arab": "أَنْتَ شَفِيْعُنَا، يَا رَسُوْلَ اللّٰه",
+          "latin": "Anta syafi'unaa, ya Rasulallah"
+        },
+        {
+          "id": "fddd959ddd19081ba5e596a5",
+          "arab": "جَمَالُ طَلْعَتِهِ، قَدْ اَخْجَلَ الْقَمَرَ",
+          "latin": "Jamalu thol'atihi, qod akhjalal qomaro"
+        },
+        {
+          "id": "aafb33ed382c9411758f0f17",
+          "arab": "يَزِيْدُ نَظِرَهُ ٢×, حُسْنًا إِذَا نَظَرَ",
+          "latin": "Yaziidu nadzirohu 2x, husnan idzaa nadzoro"
+        },
+        {
+          "id": "26697960f027e46a9b3055a1",
+          "arab": "شَوْقٌ النَّبِي لَنَا، قَدْ مَلَاَ الْأَثَرَ",
+          "latin": "Syauqun nabii lanaa, qod mala-al atsaro"
+        },
+        {
+          "id": "1395d0c331933d8ff55c2eb4",
+          "arab": "رَبِّ بِه اجْمَعْنَا ٢× في الْجَنَّةِ زُمَرَا",
+          "latin": "Rabbi bijtama'naa 2x, fil jannati zumaro"
+        },
+        {
+          "id": "68c41fa17cc7924521e048d5",
+          "arab": "جَمَالُ مَنْطِقِهِ، قَدْ اَسْكَتَ الْعَرَبَ",
+          "latin": "Jamalu manthiqihi, qod askatal 'araba"
+        },
+        {
+          "id": "f0b8f27b00fe61ab5a7c279f",
+          "arab": "يَعْطِی لِقَارِئِهِ ٢× ، فَهْمًا إِذَا قَرَأَ",
+          "latin": "Ya'thii liqoori-ihi 2x, fahman idzaa qoro-a"
+        }
+      ]
+    },
+    {
+      "id": "2d5e699260f57c6ac672e689",
+      "judul": "Abati 'Allimni",
+      "slug": "abati-allimni",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 39,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "2ede8972228e2e2f7055372b",
+          "arab": "أَبَتِي عَلَّمَنِي الْقُرْآنَ • لِأَعْتَظَّ مِنَهُ الْأَكْوَانَ",
+          "latin": "Abatii 'allamaniil qur'aana • li'a'tazza minhal akwaana"
+        },
+        {
+          "id": "56d49801b5da702890e81994",
+          "arab": "وَأَرْتَلَهُ وَأَجُودُهُ • وَأَرْوِيهِ مِنْهُ طَمَاعًا",
+          "latin": "Wa artalahu wa ajooduhu • wa arwiihi minhu thomaa'an"
+        },
+        {
+          "id": "b401dfd12958e05cc84432d5",
+          "arab": "بِتِلَاوَتِي رُوْحِي تَنْشَأُ • بِتَدَبُّرِي عَلَيْهِ يَنْمُؤَا",
+          "latin": "Btilaawatii ruuhii tansya'u • bi taddabburii 'alaihi yanmu'a"
+        },
+        {
+          "id": "f1bffaaaa1d2f06e86a08d1d",
+          "arab": "وَيَرْفَعُ بِهِ عِلْمَ النَّاسِ • وَأَصْلَحُ سَعِيْدًا فَرْحَانَ",
+          "latin": "Wa yarfa'u bihi 'ilman naasi • wa asholhu sa'iidan farhoonaan"
+        },
+        {
+          "id": "7e028c4ea529a175611dbf34",
+          "arab": "هُوَ أَنِيسٌ إِنْ كُنْتَ وَحِيدًا • وَيَنِّيكَ مِنْ قُرْبِ الْأَنْيَاقِ",
+          "latin": "Huwa anisun in kunta waahiidan • wa yanniika min qorbil an-yaqi"
+        },
+        {
+          "id": "34669eb722c584d3c74e184f",
+          "arab": "وَالْعَيْشُ بِهِ صَادِقًا سَعِيْدًا • سِرًّا بِهِ يَحْيَا إِنْسَانُ",
+          "latin": "Wal 'aisyu bihi shoodiqan sa'iidan • sirran bihi yahyaa insaan"
+        },
+        {
+          "id": "b17885818467f72290b68ec5",
+          "arab": "أَقْرَؤُهُ لَيْلًا وَنَهَارَ • أَتْلُؤُهُ سِرًّا وَجِهَارَ",
+          "latin": "Aqra-uhu laylan wa naharo • atlu-uhu sirran wa jahaaro"
+        },
+        {
+          "id": "3d16ef20e3425dbd7f72cfef",
+          "arab": "فَأَنَالُ بِهِ مَطْمَأَنًا • وَبِأَجْرِهِي الْأَنْيَاقِ أَمَانًا",
+          "latin": "Fa anaalu bihi mathma'anan • wa bi ajrihiyal an-yaqi amaan"
+        }
+      ]
+    },
+    {
+      "id": "a965f341748fa1baf5e6cd90",
+      "judul": "(Suluk) Adimissholata",
+      "slug": "suluk-adimissholata",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 40,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "1f7370513ef7e11ebc9ed983",
+          "arab": "أَدِمِ الصَّلَاةَ عَلَى الْحَبِيْبْ * فَصَلَاتُهُ نُوْرٌ وَطِيْبْ",
+          "latin": "Adimish-sholâta ‘alâl habîb * Fasholâtuhu nûrun wathîb"
+        },
+        {
+          "id": "89280349970ae4940f5a9089",
+          "arab": "أَنْفَاسُ جَنَّاتٍ مَفَاتِحُ * رَحْمَةٌ نَغَمٌ حَبِيْبْ",
+          "latin": "Anfâsu jannâtin mafâtihu * Rohmatin naghomun habîb"
+        },
+        {
+          "id": "84c62cc054b716bb762e09f1",
+          "arab": "تَسْرِي فَتَبْعُثُ بِالنَّدَى * وَالرِّيُّ لِلرُّوْحِ الْجَدِيْبْ",
+          "latin": "Tasrî fatab’utsu binnadâ * Warroyyi lirrûhil jadîb"
+        },
+        {
+          "id": "32995a2061b8226cb3d9d828",
+          "arab": "وَتَطُوْفُ بِالرِّضْوَانْ * تَنْثُرُهُ عَلَى كُلِّ الْقُلُوْبْ",
+          "latin": "Wa tathûfu birridlwân * Tantsuruhu ‘alâ kullil qulûb"
+        },
+        {
+          "id": "28fdb5ffe59338a33295218d",
+          "arab": "اُدْعُ الْإِلَهَ كَمَا تَشَاءُ * بِهَا تَجِدْهُ يَسْتَجِيْبُ",
+          "latin": "Ud’ul ilâh kamâ tasyâ-u * bihâ tajid-hu yastajîb"
+        },
+        {
+          "id": "3feedee59a788913f99c649a",
+          "arab": "وَاطْلُبْ بِهَا مَا تَرْتَجِيْ * مِنْهُ تَنَلْ أَوْفَى نَصِيْبْ",
+          "latin": "Wathlub bihâ mâ tartajî * minhu tanal aufâ nashîb"
+        },
+        {
+          "id": "a05d989653e1d8028c9c6b78",
+          "arab": "اَللهُ صَلَّى وَالْمَلَائِكَةُ * الْكِرَامُ عَلَى الْحَبِيْبِ",
+          "latin": "Allâhu shollâ wal malâ-ikatu * al-kirôm ‘alâl habîb"
+        },
+        {
+          "id": "b59b1dfa36f4a469382d49bb",
+          "arab": "وَأَنَالَ مَنْ صَلَّى عَلَيْهِ * الْخَيْرَ وَالْمَدَدَ الرَّخِيْبْ",
+          "latin": "Wa nâla man shollâ ‘alaih * al-khoiro wal madadar-rokhîb"
+        },
+        {
+          "id": "b9853716f65d1f133f4f7667",
+          "arab": "إِنَّ الصَّلَاةَ عَلَى رَسُوْلِ اللهِ * شَمْسٌ لَا تَغِيْبْ",
+          "latin": "Innash-sholâta ‘alâ rosûlillâh * Syamsun lâ taghîb"
+        },
+        {
+          "id": "6e14fcef8e62b743cbb468d9",
+          "arab": "حَاشَا يُضَامْ مَنِ اسْتَجَارَ * بِهَا وَحَاشَا أَنْ يَخِيْبْ",
+          "latin": "Hâsyâ yudlôm mani-stajâro * bihâ wa hâsyâ an yakhîb"
+        },
+        {
+          "id": "d27f1d1dbaf0eaf1236901ed",
+          "arab": "فَإِذَا دَعَوْتَ اللهَ فِيْ * أَمْرٍ عَظِيْمٍ أَوْعَصِيْبْ",
+          "latin": "Fa idzâ da’autallâha fî * amrin ‘adhîmin aw ‘ashîb"
+        },
+        {
+          "id": "eefae071766eb95effa7a928",
+          "arab": "فَابْدَأْ دُعَاءَكَ وَاخْتِمْهُ * بِالصَّلَاةِ عَلَى الْحَبِيْبْ",
+          "latin": "Fabda, du’â-aka wakhtatimhu * Bishsholâti ‘alâl habîb"
+        }
+      ]
+    },
+    {
+      "id": "ffcfce8c1ab26ea40a7280f8",
+      "judul": "Adimissholata",
+      "slug": "adimissholata",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 41,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "249f00f33f327a5622d79634",
+          "arab": "أَدِمِ الصَّلَاةَ عَلَى الْحَبِيْبْ * فَصَلَاتُهُ نُوْرٌ وَطِيْبْ",
+          "latin": "Adimish-sholâta 'alâl habîb * Fasholâtuhu nûrun wathîb"
+        },
+        {
+          "id": "874137e1ab8c9ebd551db49a",
+          "arab": "أَنْفَاسُ جَنَّاتٍ مَفَاتِحُ * رَحْمَةٍ نَغَمٌ حَبِيْبْ",
+          "latin": "Anfâsu jannâtin mafâtihu * Rohmatin naghomun habîb"
+        },
+        {
+          "id": "3c4447a4b4c7b0b0bfb08236",
+          "arab": "تَسْرِي فَتَبْعُثُ بِالنَّدَى * وَالرِّيِّ لِلرُّوْحِ الْجَدِيْبْ",
+          "latin": "Tasrî fatab'utsu binnadâ * Warroyyi lirrûhil jadîb"
+        },
+        {
+          "id": "3b7d99ea7cba3fc4db7f2c5e",
+          "arab": "وَتَطُوْفُ بِالرِّضْوَانْ * تَنْثُرُهُ عَلَى كُلِّ الْقُلُوْبْ",
+          "latin": "Wa tathûfu birridlwân * Tantsuruhu 'alâ kullil qulûb"
+        },
+        {
+          "id": "6b52aa3e91258ad4614ea0c5",
+          "arab": "اُدْعُ الْإِلَهَ كَمَا تَشَاءُ * بِهَا تَجِدْهُ يَسْتَجِيْبُ",
+          "latin": "Ud'ul ilâh kamâ tasyâ-u * bihâ tajid-hu yastajîb"
+        },
+        {
+          "id": "ea4890cafeb040be8a0ca10e",
+          "arab": "وَاطْلُبْ بِهَا مَا تَرْتَجِيْ * مِنْهُ تَنَلْ أَوْفَى نَصِيْبْ",
+          "latin": "Wathlub bihâ mâ tartajî * minhu tanal aufâ nashîb"
+        },
+        {
+          "id": "10559d050594638c62bae43c",
+          "arab": "اَللهُ صَلَّى وَالْمَلَائِكَةُ * الْكِرَامُ عَلَى الْحَبِيْبِ",
+          "latin": "Allâhu shollâ wal malâ-ikatu * al-kirôm 'alâl habîb'"
+        },
+        {
+          "id": "c50d10979055a3ebdb78bd84",
+          "arab": "وَأَنَالَ مَنْ صَلَّى عَلَيْهِ * الْخَيْرَ وَالْمَدَدَ الرَّخِيْبْ",
+          "latin": "Wa nâla man shollâ 'alaih * al-khoiro wal madadar-rokhîb"
+        },
+        {
+          "id": "caab8af2aaf4cc1d2d4b73e3",
+          "arab": "إِنَّ الصَّلَاةَ عَلَى رَسُوْلِ اللهِ * شَمْسٌ لَا تَغِيْبْ",
+          "latin": "Innash-sholâta 'alâ rosûlillâh * Syamsun lâ taghîb"
+        },
+        {
+          "id": "e1ab68ee495c12069967b2b6",
+          "arab": "حَاشَا يُضَامْ مَنِ اسْتَجَارَ * بِهَا وَحَاشَا أَنْ يَخِيْبْ",
+          "latin": "Hâsyâ yudlôm mani-stajâro * bihâ wa hâsyâ an yakhîb"
+        },
+        {
+          "id": "393f1eda0a752a1e97eaebfd",
+          "arab": "فَإِذَا دَعَوْتَ اللهَ فِيْ * أَمْرٍ عَظِيْمٍ أَوْعَصِيْبْ",
+          "latin": "Fa idzâ da'autallâha fî * amrin 'adhîmin aw 'ashîb"
+        },
+        {
+          "id": "dd1c02bc7a24c77a15992d30",
+          "arab": "فَابْدَأْ دُعَاءَكَ وَاخْتِمْهُ * بِالصَّلَاةِ عَلَى الْحَبِيْبْ",
+          "latin": "Fabda, du'â-aka wakhtatimhu * Bishsholâti 'alâl habîb"
+        }
+      ]
+    },
+    {
+      "id": "dd5ca13b97bb8ff474e60405",
+      "judul": "'Izzatul Insani",
+      "slug": "izzatul-insani",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 42,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "2e30eb41edd020bee33023dd",
+          "arab": "عِزَّةُ الأَنْسَانِ دِينٌ • فِيهِ يُرْضِي اللَّهَ رَبَّهُ",
+          "latin": "Izzatul-insāni dīnu * fīhi yurdillāha rabbah"
+        },
+        {
+          "id": "d542c181e15daf5677050a68",
+          "arab": "وَبِهِ يَحْيَا سَعِيدًا • وَيَرَ اللَّهَ أَحَبَّهُ",
+          "latin": "Wa bihi yahyā saʿidan * wa yarallāha aḥabbah"
+        },
+        {
+          "id": "946a08d5fa0f457cb14ccfde",
+          "arab": "خَابَ مَنْ لَمْ يُرْضِ رَبَّهُ",
+          "latin": "Khāba man lam yurdī rabbah"
+        },
+        {
+          "id": "7fbcfc018e160e665bac1f1b",
+          "arab": "عِزَّةُ الأَنْسَانِ طَاعَةٌ • لِلَّذِي خُصَّ بِالشَّفَاعَةِ",
+          "latin": "‘Izzatul-insāni ṭāʿaḥ * lilladzī khuṣṣos syafaʿaḥ"
+        },
+        {
+          "id": "8647a8d7ab85c48c37bb5e45",
+          "arab": "خَلَقَهُ يَمْسِي كَرِيمًا • وَبِهِ تَزْهُ الشَّجَاعَةُ",
+          "latin": "Khulqahu yumsī karīman * wa bihi tazhūs-syajāʿah"
+        },
+        {
+          "id": "98ffec80f13eb22c73d6ccf9",
+          "arab": "رَبِّ حَبِّبْنَا بِدِينٍ • أَنْتَ لِلنَّاسِ ارْتَضَيْتَهُ",
+          "latin": "Rabbi habbibnā bidini * anta lin-nāṣir-ṭada'aitah"
+        },
+        {
+          "id": "a49bf74ac6ba10d24238b1cd",
+          "arab": "وَبِهِ زِدْنَا يَقِينًا • أَنْتَ لِلنَّاسِ ارْتَضَيْتَهُ",
+          "latin": "Wa bihi zidnā yaqīnā * anta lin-nāṣir-ṭada'aitah"
+        },
+        {
+          "id": "ee93be4e70aeeea74634f0f0",
+          "arab": "وَاجِلُ عَنَّا كُلَّ كُرْبَةٍ",
+          "latin": "Wajil ‘anna kulla kurba"
+        }
+      ]
+    },
+    {
+      "id": "f9f0f860fa6ebdb05416d9eb",
+      "judul": "(Suluk) Anal Faqiru",
+      "slug": "suluk-anal-faqiru",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 43,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "0defd702cf88c611fa98884e",
+          "arab": "أنا الفقير إليك يا رب  وأنت عني – عنی غني",
+          "latin": "Anal faqiiru ilaika yaa Robb wa Anta ‘annii annii ghoniyyun"
+        },
+        {
+          "id": "f9528b2c25852952f90364a1",
+          "arab": "والضعف فی- في أصيل  و أنت رب- رب قوي",
+          "latin": "Wadl-dlo’fu fiyya fiyya ashiilun wa Anta Robbun Robbun qowiyyun"
+        },
+        {
+          "id": "13ef0054f52a00d834a3c407",
+          "arab": "ألکل يفنی- يفنی ويبلی  وأنت وحدك – وحدك حي",
+          "latin": "Alkullu yafnaa yafnaa wa yablaa wa anta wahdaka wahdaka hayyun"
+        },
+        {
+          "id": "1e4bc0133fe2e0af4a771331",
+          "arab": "يا الله يا الله  يا الله يا الله",
+          "latin": "Yaa Allah Yaa Allah Yaa Allah Yaa Allah"
+        },
+        {
+          "id": "bab698bbd6d238974a895f90",
+          "arab": "معايبی ليس تخفی لکن عفوك أوفی",
+          "latin": "Ma’aayibii laisa takhfaa laakinna ‘afwaka aufaa"
+        },
+        {
+          "id": "ef70f21f778f6acbbbb5c382",
+          "arab": "وإننی رغم ضعفی  أری الگبائر حفی",
+          "latin": "Wa innanii roghma dlo’fii arool kabaa-iro hafaa"
+        },
+        {
+          "id": "48610970c9eb729a6f142462",
+          "arab": "أحيا بروح روح طموح  ملئى رجاء وخوفا",
+          "latin": "Ahyaa biruuhin ruuhin thomuuhin mal-aa rojaa-an wa khoufan"
+        },
+        {
+          "id": "d82460cfb3243d3a1596a5ec",
+          "arab": "تطير تسجد تسجد تسمو  وتحتس النور النور صرفا",
+          "latin": "Tathiiru tasjudu tasjudu tasmuu wa tahtasin-nuur annuuro shirfaa"
+        },
+        {
+          "id": "a0f81547a35eb143e135bbd7",
+          "arab": "يا ألله يا ألله  يا ألله يا ألله",
+          "latin": "Yaa Allah Yaa Allah Yaa Allah Yaa Allah"
+        },
+        {
+          "id": "c5f35026e49558f2ea39916d",
+          "arab": "لولاک کنت هباء يارب  أوفاسقا أوشقيا",
+          "latin": "Laulaaka kuntu habaa-an Yaa Robb awfaasiqon aw syaqiyyan"
+        },
+        {
+          "id": "b0ba5283aa4c77398a961970",
+          "arab": "والمرء من غير دين يارب  لم يسو في الگون شيئا",
+          "latin": "Wal mar-u min ghoiri diinin Yaa Robb lam yaswa fiil kauni syai-an"
+        },
+        {
+          "id": "11117b5bbdb59e1e02c83407",
+          "arab": "قد کنت ميتا ميتا ولکن  أصبحت بالدين بالدين حيا",
+          "latin": "Qod kuntu mayyitan mayyitan wa laakin ashbahtu biddiin biddiin hayyan"
+        },
+        {
+          "id": "9d304efd458cb70d8f9a86be",
+          "arab": "وقلت شتان شتان حقا  بين الثری والثريا",
+          "latin": "Wa qultu syattaan syattaana haqqon bainats-tsaroo wats-tsuroyyaa"
+        },
+        {
+          "id": "33368654f5555cbf626f8798",
+          "arab": "يا ألله يا ألله  يا ألله يا ألله",
+          "latin": "Yaa Allah Yaa Allah Yaa Allah Yaa Allah"
+        }
+      ]
+    },
+    {
+      "id": "09bc8689fd348624f0364a3a",
+      "judul": "Alhamdulillah Alfunnur",
+      "slug": "alhamdulillah-alfunnur",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 44,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "01294a7c71c05857cd4b3143",
+          "arab": "نُرَاوِضُ بِالْيَاسِ نَلْتَمِسُ الشَّفَاعَةَ",
+          "latin": "nurawidhu bil-yasi naltamisy-syafaa'ah"
+        },
+        {
+          "id": "cc3d91ae7245bef9c2ca8113",
+          "arab": "وَسَرَتْ أَنْوَارُهَا كُلَّ مَكَانٍ بِنَا",
+          "latin": "wasarat anwaaruha kulla makanin bina"
+        },
+        {
+          "id": "c59421343e3608559fba052b",
+          "arab": "الْحَمْدُ لِلَّهِ وَالشُّكْرُ لِلَّهِ",
+          "latin": "alhamdulillah wasyukrulillah"
+        },
+        {
+          "id": "f628253c87a4f326d662c151",
+          "arab": "أَزْكِي صَلَاتِي وَسَلَامِي عَلَى رَسُولِ اللَّهِ",
+          "latin": "azkii sholaatii wasalami ala rasulillah"
+        },
+        {
+          "id": "87dc2a19d8ac6d25794c03c1",
+          "arab": "دُعَوَاتِكَ يَا مَجِيبُ أَنْ نَلْقَى الْحَبِيبَ",
+          "latin": "du'aatika ya majibu an nalqal habiib"
+        }
+      ]
+    },
+    {
+      "id": "513cdf32d59b3a4fd3e39cc2",
+      "judul": "Alkaunu Bil Insani",
+      "slug": "alkaunu-bil-insani",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 45,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "f37c71ed044693f685ba1bed",
+          "arab": "اَلْكَوْنُ بِالْاِنْسَانِ تَمَّ جَمَالُهُ لَوْلَا بَنِي الْاِنْسَانِ مَا الْاَكْوَانُ",
+          "latin": "Al-kaunu bil insaani tamma jamaluhu laulaa banil insaani maal akwaan"
+        },
+        {
+          "id": "59a27bb0620bf47a1f3c386b",
+          "arab": "خُلَفَاءُ رَبِّكَ نَحْنُ فِيْ اَكْوَانِهِ فِيْهَا يَقُوْدُ جِهَادَنَا الْقُرْاٰنُ",
+          "latin": "Khulafaa robbak nahnu fii akwaanihi fiihaa yaquudu jihaadal qur'aan"
+        },
+        {
+          "id": "e419951bb89fc6bae24f8b06",
+          "arab": "اَللّٰهُ بِالْاِنْسَانِ عَمَّرَ كَوْنَهُ فَاَعَزُّ خَلْقِ اِلَهِنَا الْاِنْسَانُ",
+          "latin": "Allaahu bil insaani 'ammaro koonahu fa a'azzu kholqi ilaahinal insaan"
+        },
+        {
+          "id": "ced96ad8d03039c123908c22",
+          "arab": "سَوَّاهُ اَكْمَلَ خَلْقِهِ وَاَعَزَّهُمْ فَغَدَا الْوُجُوْدُ بِخَلْقِهِ يَزْدَادُ",
+          "latin": "Sawwahu akmalo kholqihi wa a'azzahum faghadal wujudu bi kholqihi yazdaadu"
+        },
+        {
+          "id": "39770ffb5e7a84e633d59784",
+          "arab": "مَا فِيْ الْوُجُوْدِ رَاٰهُ مُنْقَدًا لَهُ وَلَهُ عَلَيْهِ بِعَقْلِهِ سُلْطَانُ",
+          "latin": "Maa fil wujudi ro-ahu munqadan lahu wa lahu 'alaihi bi'aqlihi sulthaan"
+        }
+      ]
+    },
+    {
+      "id": "ead2d644cf92107564f9dc2b",
+      "judul": "Ala Ya allah Yaa Rabb",
+      "slug": "ala-ya-allah-yaa-rabb",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 46,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "1ae89b439b4fc17f3b18e3f5",
+          "arab": "ألا ياالله يارب يا عالم بحالي عسی بعد الظما بايقع لي شرب حالی",
+          "latin": "Alâ yâ Allâh yâ robbi yâ ‘âlim bihâlî ‘asâ ba’dadh-dhomâ bâyaqo’ lî syurba hâlî"
+        },
+        {
+          "id": "b67f02edcb320f0ec200f4be",
+          "arab": "بدالی من عظيم العطا ما قد بدالى وحسن الظن فيمن دعاني رأس مالي",
+          "latin": "Badâ lî min ‘adhîmil ‘athô mâ qod badâlî wa husnudh-dhonni fîman da’ânî ro,s mâlî"
+        },
+        {
+          "id": "86d3a49c805081ca1de0a3c7",
+          "arab": "وفي أعتاب باب الندی حطت رحالی وهانا منتظر فضل وهاب النوال",
+          "latin": "Wa fî a’tâbi bâbin-nadâ haththot rihâlî wa hânâ muntadhir fadlil wahhâbin-nawâli"
+        },
+        {
+          "id": "8a6551c3e317f9490d7987dc",
+          "arab": "فيا ذا الجود يارب يامولی الموالی ويا معطی العطايا العظيمات الجزال",
+          "latin": "Fayâ dzâl jûdi yâ robbi yâ maulâl mawâlî wa yâ mu’thîl ‘athôyâ al-‘adhîmâtil jizâli"
+        },
+        {
+          "id": "f8e709bc419b04f9cb665482",
+          "arab": "أذقنا برد عفوك واصلح کل بال وجملنا ويسرلنا سبل الگمال",
+          "latin": "Adziqnâ barda ‘afwik wa ashlih kulla bâli wa jammilnâ wa yassir lanâ sublal-kamâli"
+        },
+        {
+          "id": "18b976ea5a35e2773cf5be9f",
+          "arab": "وهبنا کل ما نرتجی واقبل سؤالی وعلمنا علوم السلاطين الرجال",
+          "latin": "Wa habnâ kulla mâ nartajî waqbal su-âlî wa ‘allimnâ ‘ulûmas-salâthînir-rijâli"
+        },
+        {
+          "id": "db06837eda48e85d21d46c85",
+          "arab": "ووفقنا لما ترتضي فی کل حال وحببنا إلی المصطفی مولی بلال",
+          "latin": "Wa waffiqnâ limâ tartadlî fî kulli hâli wa habbibnâ ilâl Mushthofâ maulâ bilâli"
+        },
+        {
+          "id": "3ed198d2d453bd6e2ae5691b",
+          "arab": "وحطنا بالعناية وتسديد المقال وبلغنا مقام الرضا ياذا الجلال",
+          "latin": "Wa hithnâ bil ‘inâyah wa tasdîdil maqôli wa ballighnâ maqômar-ridlô yâ dzâl jalâli"
+        },
+        {
+          "id": "d090fc4d41a60897502fdef9",
+          "arab": "وحققنا بصدق اللجا والابتهال وسامحنا و أنعم علينا بالوصال",
+          "latin": "Wa haqqiqnâ bi shidqillajâ wal abtihâli wa sâmihnâ wa an’im ‘alainâ bil wishôli"
+        },
+        {
+          "id": "175ae32072d08e73031dbd70",
+          "arab": "وقرب کل بعد وجدد کل بال وحقق کل قصد لنا يا خير والی",
+          "latin": "Wa qorrib kulla bu’din wa jaddid kulla bâlii wa haqqiq kulla qoshdin lanâ yâ khoir wâlî"
+        },
+        {
+          "id": "47a3bc75ac2f23717c433e41",
+          "arab": "علی بابك وقفنا بوصف الأمتثال ومن رجواك نرجو العطايا ذا النوال",
+          "latin": "‘Alâ bâbik waqofnâ biwashfil amtitsâli wa min rojwâka narjûl ‘athô yâ dzân-nawâli"
+        },
+        {
+          "id": "ccbab5ed46f6df960e172b18",
+          "arab": "فيارب استجب دعوتی واحمل ثقالي علی ظهري من الوزر أمثال الجبال",
+          "latin": "Fayâ robbi-stajib da’watî wahmil tsiqôlî ‘alâ dhohrî minal wazri amtsâlul jibâli"
+        },
+        {
+          "id": "6c58277d7ca4f70e3b524bf8",
+          "arab": "عسی بالمصطفی المجتبی عين الرجال يصير الوزر حسنات والمرذول غالي",
+          "latin": "‘Asâ bil Mushthofâl mujtabâ ‘ainir-rijâli yashîrul wizir hasnât wal mardzûli ghôlî"
+        }
+      ]
+    },
+    {
+      "id": "940f62bfbc6441449df02ca0",
+      "judul": "Allahu Binurihi Tajalla",
+      "slug": "allahu-binurihi-tajalla",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 47,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "c2b295d08728f44c7aa79505",
+          "arab": "الله بنوره تجلی بمجد القدرة الإله ياألله",
+          "latin": "Allâhu binûrihi tajallâ bimajdil ~ qudrotil ilâhi Yâ Allâh"
+        },
+        {
+          "id": "88952ba4706b43cac61fa9e7",
+          "arab": "والعقل ساجد قد صلی لذات الحضرة القدسيه",
+          "latin": "Wal ‘aqlu sâjidun qod shollâ lidzâtil hadl-rotil ~ qudsiyyah"
+        },
+        {
+          "id": "557d62357742ff04dbe7fd5d",
+          "arab": "الله الله الله بنوره تجلی",
+          "latin": "Allâhu Allâhu.. Allâhu binûrihi tajallâ"
+        },
+        {
+          "id": "51674a4210e3dac8464c8e66",
+          "arab": "الله تجلی بأنوار وگان الگون بأقدر",
+          "latin": "Allâhu tajallâ bi-anwâri wa kânal kaunu bi-aqdari"
+        },
+        {
+          "id": "5c0ef1b2da6f94a7dc8f7095",
+          "arab": "والعقل بعلمه وکماله شهد لقدس الربوبيه",
+          "latin": "Wal ‘aqlu bi’ilmihi wa kamâlihi syahida liqudsir ~ rubûbiyyah"
+        },
+        {
+          "id": "c241e08ea1a9fcb39d11e7ce",
+          "arab": "والحضيا لذات وحياة سبح لرب السموات",
+          "latin": "Wal hadliyâ lidzâti wa hayât sabaha lirobbis-samâwâti"
+        },
+        {
+          "id": "710d53dff14cbc423bfbe237",
+          "arab": "وقر قتل الحضی وضل بأنوار رحمانية",
+          "latin": "Waqro qottalil hadl-dlî wadlol bi-anwâri rohmâniyyah"
+        },
+        {
+          "id": "cdda4d060a88f43e33a19ad0",
+          "arab": "الله الله الله ياألله",
+          "latin": "Allâhu Allâhu Allâhu Yâ Allâh"
+        },
+        {
+          "id": "ac8b076aefa7a02bf4c3ee15",
+          "arab": "أخليت قلبی من سواك وملئت قلبی من هداك",
+          "latin": "Akhlaitu qolbî min siwâka wamala,tu qolbî min hudâka"
+        },
+        {
+          "id": "bd4f561d89baab2466afa6a0",
+          "arab": "فرأيت کل سعادتى ورأيت عزی فی رضاک",
+          "latin": "Faro-aitu kulla sa’âdatî wa ro-aitu ‘izzî fî ridlôka"
+        },
+        {
+          "id": "e8248823ee28db87b69ce445",
+          "arab": "فتبعت ياربی هداك",
+          "latin": "Fatabi’tu Yâ Robbî hudâka"
+        },
+        {
+          "id": "9ef112ef09b9e70acfc05018",
+          "arab": "أنت الذی أوجدتنی وگفلتنی وحفظتنی",
+          "latin": "Antalladzî aujadtanî wa kafiltanî wa hafidhtanî"
+        },
+        {
+          "id": "405dec7f8bbb0f4cd660b815",
+          "arab": "وبکل فضل زدتنی والفضل ماصنعت يداک",
+          "latin": "Wa bikulli fadl-lin zidtanî wal fadl-lu mâ shona’at yadâka"
+        },
+        {
+          "id": "e0a8156dcca5545d0c7641c1",
+          "arab": "یامن قلبی من دعاک",
+          "latin": "Yâ man qolbî man da’âka"
+        },
+        {
+          "id": "f19e9172b1b4b68b48db2fa7",
+          "arab": "بهداک ربی أنعم ومن المتاعب أسلم",
+          "latin": "Bihudâka robbî an’amu wa minal matâ’ibi aslamu"
+        },
+        {
+          "id": "1e37107f8e605cd1a23c7fe5",
+          "arab": "حسبی بأنی مسلم يدعوك ربی بعلاک",
+          "latin": "Hasbî bi-annî muslimu yad’ûka robbî bi’ulâka"
+        },
+        {
+          "id": "c15fc5e43abae0e737b081b5",
+          "arab": "ويعيش لايدعو سواک",
+          "latin": "Wa ya’îsyu lâ yad’û siwâka"
+        },
+        {
+          "id": "787cfa1a64b1b226176a520d",
+          "arab": "کل السعادة فی هداک وأری السلامة فی رضاک",
+          "latin": "Kullus-sa’âdati fî Hudâka wa arôs-salâmata fî ridlôka"
+        },
+        {
+          "id": "f20431bbd075305ff003e1b6",
+          "arab": "أغنیتنی عن من سواک لو لاک عاجلنی الهلاک",
+          "latin": "Aghnaitanî ‘an man siwâka lau lâka ‘âjalanîl halâka"
+        },
+        {
+          "id": "b318307d6463e34326685372",
+          "arab": "فأدم بحقک لی هداک",
+          "latin": "Fa adim bihaqqika lî Hudâka"
+        }
+      ]
+    },
+    {
+      "id": "9df01c8b419f19f49cdd8372",
+      "judul": "Alfa Salam",
+      "slug": "alfa-salam",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 48,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "3f023d56289a473d6f587e54",
+          "arab": "صلاة من الله وألف سلام ؛ علی المصطفی احمد شريف المقام",
+          "latin": "Sholâtun minallâh wa alfa salâm ‘Alâl Mushthofâ Ahmad syarîfil maqôm"
+        },
+        {
+          "id": "61e107ffeb128c02d6785f3b",
+          "arab": "سلام سلام گمسک الختام",
+          "latin": "Salâmun salâmun kamiskil khitâm"
+        },
+        {
+          "id": "5d063796546ffa80690ea554",
+          "arab": "عليکم أحيبا بنا ياکرام",
+          "latin": "‘Alaikum uhaibâ banâ Yâ Kirôm"
+        },
+        {
+          "id": "8f58c9bcad0758682333825a",
+          "arab": "ومن ذکرهم أنسنا فی الظلام",
+          "latin": "Wa man dzikruhum unsunâ fidh-dholâm"
+        },
+        {
+          "id": "150a09f5a6308fa642142e78",
+          "arab": "ونور لنا بين هذا الأنام",
+          "latin": "Wa nûrun lanâ baina Hâdzal anâm"
+        },
+        {
+          "id": "5e2fb9e01825b0d41b0a1e1d",
+          "arab": "سکنتم فؤادی ورب العباد",
+          "latin": "Sakuntum fu-âdî wa robbul ‘ibâd"
+        },
+        {
+          "id": "23d152f17ec4050cfd386e42",
+          "arab": "وأنتم مرامی وأقصی المراد",
+          "latin": "Wa antum marômî wa aqshôl murôd"
+        },
+        {
+          "id": "6cafc4a9e969ad243b7cab0f",
+          "arab": "فهل تسعدوني بصوف الوداد",
+          "latin": "Fahal tus’idûnî bishoufil widâd"
+        },
+        {
+          "id": "8438b1fe5f55821d8fc78566",
+          "arab": "وهل تمنحونی شريف المقام",
+          "latin": "Wa hâl tamnahûnî syarîfal maqôm"
+        },
+        {
+          "id": "184299829c7f03fad68edfa7",
+          "arab": "أنا عبدکم يا أهيل الوفا",
+          "latin": "Anâ ‘abdukum yâ uhailal wafâ"
+        },
+        {
+          "id": "b8f5554560144cf03ea10888",
+          "arab": "وفی قربکم مرهمی والشفا",
+          "latin": "Wa fî qurbikum marhamî was-syifâ"
+        },
+        {
+          "id": "c29e32d9f19ff9952f293c14",
+          "arab": "فلا تسقمونی بطول الجفا",
+          "latin": "Falâ tasqimûnî bithûlil jafâ"
+        },
+        {
+          "id": "5d2a3522a8aa46f999f558ba",
+          "arab": "ومنوا بوصل ولو فی المنام",
+          "latin": "Wa munnû biwashlin walau fîl manâm"
+        },
+        {
+          "id": "79394ae71e2111a08636c572",
+          "arab": "أموت وأحيا علی حبکم",
+          "latin": "Amûtu wa ahyâ ‘alâ hubbikum"
+        },
+        {
+          "id": "367e57b46802bb6ef6154397",
+          "arab": "وذلی لديکم وعزی بکم",
+          "latin": "Wa dzullî ladaikum wa ‘izzî bikum"
+        },
+        {
+          "id": "d22b81ec2bcf8b8c92ce184a",
+          "arab": "وراحات روحی رجا قربکم",
+          "latin": "Warôhâtu rûhî rojâ qurbikum"
+        },
+        {
+          "id": "060d0d15d32fd479695b3031",
+          "arab": "وعزمی وقصدی إليکم دوام",
+          "latin": "Wa ‘azmî wa qoshdî ilaikum dawâm"
+        },
+        {
+          "id": "bfbd248f432516397de9dc07",
+          "arab": "فلا عشت إن گان قلبی سگن",
+          "latin": "Falâ ‘isytu in kâna qolbî sakan"
+        },
+        {
+          "id": "9d1f4ce2152ed645558786a9",
+          "arab": "إلی البعد عن أهله والوطن",
+          "latin": "Ilâl bu’di ‘an ahlihi wal wathon"
+        },
+        {
+          "id": "9bacd3f3ca6b14be06ac0fbc",
+          "arab": "ومن حبهم فی الحشا قد قطن",
+          "latin": "Wa man hubbuhum fîl hasyâ qod qothon"
+        },
+        {
+          "id": "2379618cd26f03de21c570e3",
+          "arab": "وخامر منی جميع العظام",
+          "latin": "Wa khômaro minnî jamî’al ‘idhôm"
+        },
+        {
+          "id": "00bcd0ced58e0de92ecd62ec",
+          "arab": "إذا مر بالقلب ذکر الحبيب",
+          "latin": "Idzâ marro bil qolbi dzikrul habîb"
+        },
+        {
+          "id": "b9625a0a6396da01f2215bb1",
+          "arab": "ووادی العقيق وذاک الگشف",
+          "latin": "Wawâdîl ‘aqîqi wa dzâkal kasyif"
+        },
+        {
+          "id": "e697dfb1d1c4a1292f414285",
+          "arab": "يميل گميل القضيب الرطيب",
+          "latin": "Yamîlu kamailil qodlibur-rothîb"
+        },
+        {
+          "id": "8af49c980966b7771b8a9b7c",
+          "arab": "وتهتز من شوقه والغرام",
+          "latin": "Wa tahtazzu min syauqihi walghorôm"
+        },
+        {
+          "id": "62f14bd5435665b36226cfb2",
+          "arab": "لئن گان هذا فيا غربتی",
+          "latin": "La-in kâna Hâdzâ fayâ ghurbatî"
+        },
+        {
+          "id": "179e0f032265358b8202092e",
+          "arab": "ويا طول حزني ويا کربتی",
+          "latin": "Wa yâ thûla huznî wa yâ kurbatî"
+        },
+        {
+          "id": "a497993c8d46540c50a7cd84",
+          "arab": "ولی حسن ظن به قربتی",
+          "latin": "Walî husnu dhonni bihi qurbatî"
+        },
+        {
+          "id": "0fa145d0030acdb1cd5a6217",
+          "arab": "بذلی وحسبی به يا غلام",
+          "latin": "Bidzullî wa hasbî bihi yâ ghulâm"
+        },
+        {
+          "id": "e3c582fe647b07f45c5f2107",
+          "arab": "عسی الله يشفی غليل الصدود",
+          "latin": "‘AsâAllâhu yasyfî gholîlas-shudûd"
+        },
+        {
+          "id": "97a489ab87358b14c6771a6f",
+          "arab": "بوصل الحبائب وفك القيود",
+          "latin": "Biwashlil habâ-ib wa fakkil quyûd"
+        },
+        {
+          "id": "a6649f83be4e951263c83e50",
+          "arab": "فربی رحیم گریم ودود",
+          "latin": "Farobbî rohîmun karîmun wadûd"
+        },
+        {
+          "id": "7300e87b969dec676db6c441",
+          "arab": "یجود علی من يشا بالمرام",
+          "latin": "Yajûdu ‘alâ man yasyâ bil marôm"
+        }
+      ]
+    },
+    {
+      "id": "1801a3b9475f7b7cc5f6d700",
+      "judul": "Ashlul Jamal",
+      "slug": "ashlul-jamal",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 49,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "d30befcd2f79bbc46d10f2fd",
+          "arab": "أَشْلُ الْجَمَالِ حُسْنُهُ وَجَمَالُهُ",
+          "latin": "Aslul jamali husnuhu wa jamâluhu"
+        },
+        {
+          "id": "da08e9e54797c0d92c58f0c7",
+          "arab": "يَجْرِي فِي الأَنَامِ بِجَوْدٍ وَبِسَخَأَةِ",
+          "latin": "Yajri fil anâmi bi jawdin wa bisakhâ'ah"
+        },
+        {
+          "id": "e3858381a86fd0766d1e7576",
+          "arab": "فَالْحَبُّ فِيهِ لَمْ يَزَلْ يَتَنَافَسُ",
+          "latin": "Fal habbu fîhi lam yazal yatânaafus"
+        },
+        {
+          "id": "7e81de2c7472002f8a4753bd",
+          "arab": "وَالْوَجْدُ فِيهِ لَمْ يَزَلْ يَتَلَاقَصُ",
+          "latin": "Wal wajdu fîhi lam yazal yatalâqosh"
+        },
+        {
+          "id": "9f4fe2e3697533f9f26421d6",
+          "arab": "يَا نَبِيَّ الرَّحْمَةِ وَالْهُدَى بِمَا",
+          "latin": "Yâ nabiyyar rahmati wal hudâ bimâ"
+        },
+        {
+          "id": "40009068d0153af1d308968a",
+          "arab": "سَبَقَ فِيكَ فِي الأَنَامِ مِنَ الرَّحْمَةِ",
+          "latin": "Sabaqa fîka fil anâmi minar rahmah"
+        },
+        {
+          "id": "73ea94d9eceb70ee4ee54c50",
+          "arab": "أَنْتَ الْحَبِيبُ الْأَكْرَمُ الْمُجَتَّبُ",
+          "latin": "Antal habîbul akramul mujtab"
+        },
+        {
+          "id": "ec66010b1adbccbd0991007a",
+          "arab": "نُورُ مُحَمَّدٍ هُوَ الْهِدَايَةُ",
+          "latin": "Nûru Muhammadin huwal hidâyah"
+        }
+      ]
+    },
+    {
+      "id": "967ccfc40e69d1b64268504c",
+      "judul": "Anastunnur",
+      "slug": "anastunnur",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 50,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "66cf621b054cc258e74e4b8a",
+          "arab": "أَنَسْتُ النُّورَ الْمُشَرِقَ فِي الْأَرْضِ",
+          "latin": "Anastun nûral mûshriqa fil ard"
+        },
+        {
+          "id": "f82d9b2b51d9a9aa365c000b",
+          "arab": "مُحَمَّدٌ نُورُهُ يَسْتَضِيءُ الْأَرْضَ",
+          "latin": "Muhammadun nûruhu yastadî'ul ard"
+        },
+        {
+          "id": "0818d725dccb852bd744c5cc",
+          "arab": "فَالْأَرْضُ بِنُورِهِ تَسْتَنِيرُ",
+          "latin": "Fal ardhu bi nûrihi tastanîr"
+        },
+        {
+          "id": "d05960a2d6362845a896ca0e",
+          "arab": "وَالْأَنْفُسُ بِنُورِهِ تَتَنَوَّرُ",
+          "latin": "Wal anfusu bi nûrihi tatanawwar"
+        },
+        {
+          "id": "0b86f0a699e51caff5594ce7",
+          "arab": "مُحَمَّدٌ الْمُصْطَفَى الْمُجْتَبَى",
+          "latin": "Muhammadul muththafal mujtabâ"
+        },
+        {
+          "id": "7807184990c40f0191e3466e",
+          "arab": "نُورُ الْمُصْطَفَى عَلَيْهِ السَّلَامُ",
+          "latin": "Nûrul muththafâ 'alayhis salâm"
+        }
+      ]
+    },
+    {
+      "id": "440d3491a17d5a238c4c66d5",
+      "judul": "Antudkhilana",
+      "slug": "antudkhilana",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 51,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "075f24bc261f94ac577a4199",
+          "arab": "اَنْ تُدْخِلْنَا رَبِّی الْجَنَّةْ ، هَذَا اَوَّلُ مَا نَتَمنی",
+          "latin": "An tudkhilanâ robbîl Jannah hâdzâ awwalu mâ natamannâ"
+        },
+        {
+          "id": "cb39651d181c017a5f0d311d",
+          "arab": "وَتَهَبْنَا الدَّرَجَاتِ الْعُلْيَا ، يَا ذَا الْمِنَّةْ يَا رَبّ",
+          "latin": "Wa tahabanâd-darojâtil 'ulyâ Yâ dzâl minnah Yâ robb"
+        },
+        {
+          "id": "aa4378d8fe5ae4080e5171ae",
+          "arab": "يَا اِلَهَنَا اِنْ نُحْیَا حِیْنَ اُلْأَقِی بِالْجَنَّةِ اَهْلِی وَرِقَاقِی",
+          "latin": "Yâ ilahanâ idz nukhâ hîna ulâqî bil jannati ahlî wa riqâqî"
+        },
+        {
+          "id": "e8bab3bf23cc0c1660ce5931",
+          "arab": "فَرِحِيْنَ بِنِعْمِ الْخَلاَّقِ يَا ذَا الْمِنَّةِ يَارَبّ",
+          "latin": "Farihîna bini'amil khollâqi Yâ dzâl minnah Yâ robb"
+        },
+        {
+          "id": "f726484ad4659c41651a9a3a",
+          "arab": "أَنْ نَشْرَبَ مِنْ حَوْضِ الْگَوْثَرْ وَشَفِيْعً يَرُوينا اکثر",
+          "latin": "An nasyroba min hawdlil kautsar wa syafî'un yurwînâ aktsar"
+        },
+        {
+          "id": "9f7559674c326ff10bcb8b86",
+          "arab": "اَنْ نَنْظُرَ لِلنُّوْرِ الْأَبْهَرْ يَا ذَا اْلمِنَّةِ يَارَبّ",
+          "latin": "An nandhuro linnûril abhar Yâ dzâl minnah Yâ robb"
+        },
+        {
+          "id": "b09dd2f0d5504fd76fc6ddb0",
+          "arab": "نَرْجُوْا يَا رَبِّ زِيَارَةْ لِحَبِيْبِ الْقَلْبِ وَبِشَارَةْ",
+          "latin": "Narjû yâ robbi ziyâroh lihabîbil qolbî wa bisyâroh"
+        },
+        {
+          "id": "601c714de4df8bb3e475cb18",
+          "arab": "لِيَغِيْضَ الْقَلْبِ أَنْوَارَا يَا ذَا اْلمِنَّةِ يَارَبّ",
+          "latin": "Liyaghîdlol qolbu anwârô Yâ dzâl minnah Yâ robb"
+        },
+        {
+          "id": "abaaa03fff308ef1ec98fb98",
+          "arab": "بِالْحِكْمَةِ يَا رَبِّ زِدْنَا وَبِعَمَلِ الْخَيْرِ أَسْعِدْنَا",
+          "latin": "Bilhikmati yâ robbi zidnâ wa bi'amalil khoiri as'idnâ"
+        },
+        {
+          "id": "7f900e2ee23227e46d150fbe",
+          "arab": "بِالذِّکْرِ رَبِّی اَدِبْنَا يَا ذَا اْلمِنَّةِ يَارَبّ",
+          "latin": "Bidzdzikri robbî addibnâ Yâ dzâl minnah Yâ robb"
+        }
+      ]
+    },
+    {
+      "id": "ac26f6378bbf37296c4d425e",
+      "judul": "Addinu Lana",
+      "slug": "addinu-lana",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 52,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "39de52b64d02eab103fbb475",
+          "arab": "الدين لنا والحق لنا ، والعدل لنا والکل لنا",
+          "latin": "Addînu lanâ wal haqqu lanâ wal 'ad-lu lanâ wal kullu lanâ"
+        },
+        {
+          "id": "cbffca9897b98ea8e04c8bf7",
+          "arab": "اضحی الإسلام لنا دينا ، وجميع الگون لنا وطنا",
+          "latin": "Adlhâl islâmu lanâ dînâ wa jamî'ul kawni lanâ wathonâ"
+        },
+        {
+          "id": "c7699b89c997ffa68aefaf1d",
+          "arab": "توحيد الله لنا نور ، اعددنا الروح له سگنا",
+          "latin": "Tawhîdullâhi lanâ nûrun a'dadnâr-rûha lahu sakanâ"
+        },
+        {
+          "id": "7f467eb30ec90662f15a1080",
+          "arab": "هو اول بيت نحفظه ، بحياة الروح ويحفظنا",
+          "latin": "Huwa awwalu baitin nahfadhuhu bihayâtir-rûhi wa yahfadhunâ"
+        },
+        {
+          "id": "1979386fabeea4eb421fdeaa",
+          "arab": "الدين لنا والحق لنا ، والعدل لنا والکل لنا",
+          "latin": "Addînu lanâ wal haqqu lanâ wal 'ad-lu lanâ wal kullu lanâ"
+        },
+        {
+          "id": "aea88922f590a81d6545d9b1",
+          "arab": "اضحی الإسلام لنا دينا ، وجميع الگون لنا وطنا",
+          "latin": "Adlhâl islâmu lanâ dînâ wa jamî'ul kawni lanâ wathonâ"
+        },
+        {
+          "id": "dc3e093234c4f17f494c3be2",
+          "arab": "علم الإسلام علی الأيام ، شعار المجد لملتنا",
+          "latin": "'Alamul islâmi 'alâl ayyâm syi'ârul majdi limillatinâ"
+        },
+        {
+          "id": "aee328ad4d5374ed09cd8e0a",
+          "arab": "الگون يزول ولا تمحی ، بالدهر صحائف سؤددنا",
+          "latin": "Alkawnu yazûlu walâ tumhâ biddahri shohâ-if su,dadinâ"
+        },
+        {
+          "id": "dfa62e348b2cb846e97b23c0",
+          "arab": "اضحی الإسلام لنا دينا ، وجميع الگون لنا وطنا",
+          "latin": "Adlhâl islâmu lanâ dînâ wa jamî'ul kawni lanâ wathonâ"
+        }
+      ]
+    },
+    {
+      "id": "de3f4f6b2f496f5804b34dbd",
+      "judul": "Annafsu Tabki",
+      "slug": "annafsu-tabki",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 53,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "ce48bd08995456908541984a",
+          "arab": "اَلنَّفْسُ تَبْكِىْ عَلَى الدُّنْيَا وَقَدْ عَلِمَتْ * آنَّ السَّلاَمَةَ فِيْهَا, تَرْكُ مَا فِيْهَا",
+          "latin": "Annafsu tabkî 'alâd-dunyâ wa qod 'alimat * Annas-salâmata fîhâ tarku mâ fîhâ"
+        },
+        {
+          "id": "15279a387d502ab594db4bd8",
+          "arab": "لَا دَارَ لِلْمَرْءِ بَعْدَ الْمَوْتِ يَسْكُنُهَا * إلَّا الَّتِيْ كَانَ قَبْلَ الْمَوْتِ بَانِيْهَا",
+          "latin": "Lâ dârun lil mar-i ba'dal mauti yaskunuhâ * Illâl-latî kâna qoblal mauti bânîhâ"
+        },
+        {
+          "id": "3337918f9057db6ba261f4c9",
+          "arab": "فَإِنْ بَنَاهَا بِخَيْرٍ طَابَ مَسْكَنُهَا * وَاِنْ بَنَاهَا بِشَرٍّ, خَابَ بَانِيْهَا",
+          "latin": "Fa-in banâhâ bikhoirin thôba maskanuhâ * Wa in banâhâ bisyarrin khôbâ bânîhâ"
+        },
+        {
+          "id": "11f2a452e1b77476fdcf83a8",
+          "arab": "أَيْنَ الْمُلُوْكُ الَّتِيْ كَانَتْ مُسَلْطَنَةً * حَتّٰى سَقَاهَا بَكَأسِ الْمَوْتِ سَاقِيْهَا",
+          "latin": "Ainal mulûkul-latî kânat musalthonatan * Hattâ saqôhâ bika,sil mauti sâqîhâ"
+        },
+        {
+          "id": "7e538da18ce30f5a30efe381",
+          "arab": "أَمْوَالُنَا لِذَّوِى الْمِيْرَاثِ نَجْمَعُهَا * وَدُوْرُنَا لِخَرَابِ الدَّهْرِ نَبْنِيْهَا",
+          "latin": "Amwâlunâ lidzawîl mîrôtsi najma'uhâ * Wa dûrunâ likhorôbid-dahri nabnîhâ"
+        },
+        {
+          "id": "54acfe8750563ebde2ed007a",
+          "arab": "اَلنَّفْسُ تَبْكِىْ عَلَى الدُّنْيَا وَقَدْ عَلِمَتْ * آنَّ السَّلاَمَةَ فِيْهَا, تَرْكُ مَا فِيْهَا",
+          "latin": "Annafsu tabkî 'alâd-dunyâ wa qod 'alimat * Annas-salâmata fîhâ tarku mâ fîhâ"
+        }
+      ]
+    },
+    {
+      "id": "66b23ec7c77bb17393554594",
+      "judul": "Alkaunu Adhoa",
+      "slug": "alkaunu-adhoa",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 54,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "a9376cb04eba4cc21ce59222",
+          "arab": "اَلْكَوْنُ أَضَاءَ مِنْكِ مَكَّةْ شَرِيْفَةْ",
+          "latin": "Alkaunu adloo-a minki Makkah syariifah"
+        },
+        {
+          "id": "5df27de8b55dbde7eac53235",
+          "arab": "هَيَّا بِنَا نَسْعَى وَنُقَبِّلْ كَعْبَةَ الْمَحْرُوسَةْ",
+          "latin": "Hayyaa binaa nas'aa wa nuqobbil ka'batal mahruusah"
+        },
+        {
+          "id": "3b1de43644d2165bd564598d",
+          "arab": "طَلَعُوْا عَرَفَاتِ وَلَبَّوْا نَالُوْا مُنَاهُمْ",
+          "latin": "Thola'uu 'arofaati wa labbuu naaluu munaahum"
+        },
+        {
+          "id": "38d7feb8ff7bd1d5c4c63432",
+          "arab": "صَلُّوْا بِمِنَى يَا عَيْنِيْ ضَحَّوْا ضَحَيَاهُمْ",
+          "latin": "Sholluu biminaa yaa 'ainii dlohhuu dlohayaahum"
+        },
+        {
+          "id": "5b0ea93f1e7c5ca573355c22",
+          "arab": "اَلْكَوْنُ أَضَاءَ مِنْكِ مَكَّةْ شَرِيْفَةْ",
+          "latin": "Alkaunu adloo-a minki Makkah syariifah"
+        },
+        {
+          "id": "3d3fab9d93206496c6478622",
+          "arab": "هَيَّا بِنَا نَسْعَى وَنُقَبِّلْ كَعْبَةَ الْمَحْرُوسَةْ",
+          "latin": "Hayyaa binaa nas'aa wa nuqobbil ka'batal mahruusah"
+        },
+        {
+          "id": "8199f1d780e37b7da2a963d7",
+          "arab": "شَرِبُوْا مِنْ زَمْزَمَ كَأْسًا أَيَا هَنَاهُمْ",
+          "latin": "Syaribuu min zamzama kaasan ayaa hanaahum"
+        },
+        {
+          "id": "f88e69dce2c510305202f10f",
+          "arab": "تَرَكُوا الذُّنُوْبَ جَمِيْعًا رَحَلُوْا بِلَاهُمْ",
+          "latin": "Tarokuudz-dzunuuba jamii'an rohaluu balaahum"
+        },
+        {
+          "id": "49133ebf94986f04c7e06d63",
+          "arab": "اَلْكَوْنُ أَضَاءَ مِنْكِ مَكَّةْ شَرِيْفَةْ",
+          "latin": "Alkaunu adloo-a minki Makkah syariifah"
+        },
+        {
+          "id": "c2d32ce9d5eb0dc90943be5c",
+          "arab": "هَيَّا بِنَا نَسْعَى وَنُقَبِّلْ كَعْبَةَ الْمَحْرُوسَةْ",
+          "latin": "Hayyaa binaa nas'aa wa nuqobbil ka'batal mahruusah"
+        }
+      ]
+    },
+    {
+      "id": "d90549d40c9a3c3aa6b0490b",
+      "judul": "Anta Syamsun",
+      "slug": "anta-syamsun",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 55,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "d5d3d2259c137ec6fce83274",
+          "arab": "يَا نَبِيّ سَلَامْ عَلَيْكَ - يَا رَسُولْ سَلَامْ عَلَيْكَ",
+          "latin": "Yâ nabbiy salâm 'alaika - Yâ rasûl salâm 'alaika"
+        },
+        {
+          "id": "9fdc12804ec5cfdd0d3c7b6c",
+          "arab": "يَا حَبِيبْ سَلَامْ عَلَيْكَ - صَلَوَاتُ اللهْ عَلَيْكَ",
+          "latin": "Yâ habîb salâm 'alaika - Sholawâtullâhi 'alaika"
+        },
+        {
+          "id": "a58de9465cce9fd98dd6ec54",
+          "arab": "أَشْرَقَ الْبَدْرُ عَلَيْنَا - فَاخْتَفَتْ مِنْهُ الْبُدُورُ",
+          "latin": "Asyroqol badru 'alaina - Fakhtafat minhul buduru"
+        },
+        {
+          "id": "5610510e5aca5196c56d6b19",
+          "arab": "مِثْلَ حُسْنِك مَا رَأَيْنَا - قَطُّ يَا وَجْهَ السُّرُورِ",
+          "latin": "Mitsla husnik mâ ro-ainâ - Qotthu yâ wajhas-surûri"
+        },
+        {
+          "id": "63da7c44da46b9fe29b93752",
+          "arab": "أَنْتَ شَمْسٌ أَنْتَ بَدْرٌ - أَنْتَ نُورٌ فَوْقَ نُورٍ",
+          "latin": "Anta syamsun anta badrun - Anta nûrun fauqo nûrin"
+        },
+        {
+          "id": "5bf399a997bffc190af3b99d",
+          "arab": "أَنْتَ إِكْسِيرُ وَغَالٍ - أَنْتَ مِصْبَاحُ الصُّدُورِ",
+          "latin": "Anta iksîrun wa ghôlî - Anta mishbâhush-shudûri"
+        },
+        {
+          "id": "6ec8e88f960dc813d654bb34",
+          "arab": "يَا حَبِيبِي يَا مُحَمَّد - يَا عَرُوسَ الْخَافِقَيْنِ",
+          "latin": "Yâ habîbî yâ Muhammad - Yâ 'arûsal-khôfiqoini"
+        },
+        {
+          "id": "8322aaee243240d7490a73a9",
+          "arab": "يَا مُؤَيَّدْ يَا مُمَجَّدْ - يَا إِمَامَ الْقِبْلَتَيْنِ",
+          "latin": "Yâ mu-ayyad yâ mumajjad - Yâ imâmal qiblataini"
+        },
+        {
+          "id": "080ba6a1474f130cbee6989b",
+          "arab": "مَنْ رَأَى وَجْهَكَ يَسْعَدْ - يَا كَرِيمَ الْوَالِدَيْنِ",
+          "latin": "Man ro-â wajhaka yas'ad - Yâ karîmal wâlidaini"
+        },
+        {
+          "id": "a78ccbf36a7cfbc58799a9b5",
+          "arab": "حَوْضُكَ الصَّافِي الْمُبَرَّدْ - وِرْدُنَا يَوْمَ النُّشُورِ",
+          "latin": "Haudlukash-shôfil mubarrod - Wirdunâ yauman-nusyûri"
+        }
+      ]
+    },
+    {
+      "id": "0a51f2779d7843b9f9cb5f58",
+      "judul": "Arofal Kaunu",
+      "slug": "arofal-kaunu",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 56,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "9c266f3764a8d8f3c092f0c7",
+          "arab": "عَرَفَ الْكَوْنُ أَنَّكَ نُورُ الْهُدَى",
+          "latin": "Arofal kau'nu annaka nûrul hudâ"
+        },
+        {
+          "id": "39411908f1bb0c4cfb4cb312",
+          "arab": "مُحَمَّدٌ نُورُ الْمُرْسَلِينَ كُلِّهِمْ",
+          "latin": "Muhammadun nûrul mursalîna kullihim"
+        },
+        {
+          "id": "bc07045833634dfbbe04fbb4",
+          "arab": "نُورُهُ يَجْرِي فِي الْأَنَامِ كَالْمَاءِ",
+          "latin": "Nûruhu yajri fil anâmi kal maa'i"
+        },
+        {
+          "id": "42c143fedb7f7aefb8d2e956",
+          "arab": "فَالْأَنَامُ بِنُورِهِ مُسْتَضِيئُونَ",
+          "latin": "Fal anâmu bi nûrihi mustadhi'un"
+        },
+        {
+          "id": "39254c283b7d17c230c968a2",
+          "arab": "مُحَمَّدٌ صَادِقُ الْوَعْدِ مَجْدُهُ",
+          "latin": "Muhammadun sâdiqu wal 'adi majduhu"
+        },
+        {
+          "id": "cf08a9b343eb59864a45e732",
+          "arab": "عَلَيْهِ صَلَّى اللهُ وَسَلَّمَ دَأْبًا",
+          "latin": "'Alayhi shallallâhu wa sallama da'ban"
+        }
+      ]
+    },
+    {
+      "id": "ae3c3cb07961db3c66434b69",
+      "judul": "Ana Antami",
+      "slug": "ana-antami",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 57,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "3faeb8236280f95b72f30934",
+          "arab": "اَنَا اَنْتَمِي لِمُحَمَّدٍ شَأْنِيْ وَكُلِّ مُوَحِّدِ",
+          "latin": "Ana antami limuhammadin Sya'nii wa kulli muwahhidin"
+        },
+        {
+          "id": "03d1eadfbdd9a2d3a5e6988e",
+          "arab": "وَشِعَارُنَا فِي المَوْلِدِ لِمُحِمَّدٍ اَنَا اَنْتَمِيْ",
+          "latin": "Wa syi'aruna fil maulidi limuhammadin ana antami"
+        },
+        {
+          "id": "2369c47dbf80b05d5152f146",
+          "arab": "اللهُ اَكْبَرْ كَبِّرُوْا وَبِدِيْنِ أَحْمَدَ بَشِّرُوا",
+          "latin": "Allahu akbar kabbiruu wa diini ahmada basysyiruu"
+        },
+        {
+          "id": "2465778fed5df15a7601e036",
+          "arab": "حَتَّى يَقُوْلَ المِنْبَرُ لِمُحَمَّدٍ اَنَا اَنْتَمِيْ",
+          "latin": "Hatta yaqulal minbaru limuhammadin ana antami"
+        },
+        {
+          "id": "034e82ea66855103fee6566c",
+          "arab": "لَهُ الْغَرَامْ فِيْهِ الْغُيَامْ وَهَوَى فُؤَادِ الْمُسْتَهَامْ",
+          "latin": "Lahul garâmu fihil guyâmu wa hawâ fuâdil mustahâm"
+        },
+        {
+          "id": "136091f312a86f52a7113032",
+          "arab": "اَنَا فِي حِمَاهُ لَا اُضَامْ لِمُحَمَّدٍ اَنَا اَنْتَمِيْ",
+          "latin": "Ana fî himâhi lâ udhâma limuhammadin ana antami"
+        },
+        {
+          "id": "94ea7c125fa3afaf93ccf88e",
+          "arab": "يَا رَسُوْلَ اللهْ يَا حَبِيْبَ اللهْ",
+          "latin": "Yâ rasûlallâhi yâ habîballâhi"
+        },
+        {
+          "id": "6e6848e68d95e3c733a7383d",
+          "arab": "اَنَا مُسْلِمٌ مِلْئَ الْفَمِ نَادَيْتُ خَبْرَ مُعَلِّمِ",
+          "latin": "Ana muslimun mil'ul fami nadaytu khabra mu'allimi"
+        },
+        {
+          "id": "b33b6940b695cc9590eb6438",
+          "arab": "يَا خَيْرَ مَنْ وَطِئَ الثَّرَى لَكَ سَيِّدِي اَنَا اَنْتَمِيْ",
+          "latin": "Yâ khaira man wathi'ats tsara laka sayyidî ana antami"
+        },
+        {
+          "id": "f59e5055ebd24fbbe713d4d4",
+          "arab": "يَا مُسْلِمُ بِتَرَنُّمٍ بِالْحُبِّ صَلِّ وَسَلِّمِ",
+          "latin": "Yâ muslimu bi tarranumin bil hubbi shalli wa sallim"
+        },
+        {
+          "id": "1988db6ce17378c6a1bf0be5",
+          "arab": "وَاكْتُبْ عَلَى هَامِ الْعُلَى لِمُحَمَّدٍ اَنَا اَنْتَمِيْ",
+          "latin": "Waktub 'ala hâmil 'ula limuhammadin ana antami"
+        }
+      ]
+    },
+    {
+      "id": "734a85a761c86563b3a09bea",
+      "judul": "AL ISLAM AULADUM MUSTHOFA",
+      "slug": "al-islam-auladum-musthofa",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 58,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "f21103392b6b085668f5fdec",
+          "arab": "الإِسْلَامُ أُوْلَادُ الْمُصْطَفَى مُحَمَّدٌ حِبْلُ اللَّهِ الرَّسُولُ",
+          "latin": "Al-islâmu aulâdul muththafâ Muhammadun hibbullâhir rasûl"
+        },
+        {
+          "id": "01e27a65fadd1448a4017484",
+          "arab": "بِهِ الْهُدَى بِهِ الْعَدْلُ بِهِ النُّورُ يَا مُحَمَّدٌ سَيِّدِي",
+          "latin": "Bihil hudâ bihil 'adlu bihin nûru yâ Muhammadun sayyidî"
+        },
+        {
+          "id": "178dfcce0e63334b3ed9c2ff",
+          "arab": "الْإِسْلَامُ دِينُنَا وَالْقُرْآنُ كِتَابُنَا وَنُبُوَّةُ مُحَمَّدٍ حَقٌّ",
+          "latin": "Al-islâmu dînunâ wal qur'ânu kitâbunâ wa nubuwwatu Muhammadin haqq"
+        },
+        {
+          "id": "5ca18617e6c216b28a9fe38c",
+          "arab": "لَا إِلَهَ إِلَّا اللهُ مُحَمَّدٌ رَسُولُ اللهِ الْمُجْتَبَى",
+          "latin": "Lâ ilâha illallâhu Muhammadun rasûlullâhil mujtabâ"
+        },
+        {
+          "id": "b59822524f25dda1d459b640",
+          "arab": "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ الْإِسْلَامُ أُوْلَادُ الْمُصْطَفَى",
+          "latin": "Bismillâhir rahmânir rahîm Al-islâmu aulâdul muththafâ"
+        },
+        {
+          "id": "a179b6a36404fed0abf122b8",
+          "arab": "مُحَمَّدٌ نُورُ الْهُدَى مُحَمَّدٌ حَبِيبُ الْخَالِقِ",
+          "latin": "Muhammadun nûrul hudâ Muhammadun habîbul khâliq"
+        }
+      ]
+    },
+    {
+      "id": "325ca49771de18ce53330b4f",
+      "judul": "As'adul Ayyam",
+      "slug": "asadul-ayyam",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 59,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "dd74bef461b14892158750ba",
+          "arab": "أسعد الأيام يوم ، جاءنا فيه محمد",
+          "latin": "As'adul ayyaami yaumun jaa-anaa fiihi Muhammad"
+        },
+        {
+          "id": "82c56d7cf8b34d0416dac17a",
+          "arab": "جمع الناس ووحد ، ونداء الحق ردد",
+          "latin": "Jama'an-naasa wawahhad wa nidaa-al haqqi roddad"
+        },
+        {
+          "id": "799a292fa7131f843dff7f50",
+          "arab": "فشدی الدهر وغرد ، أسعد الأيام",
+          "latin": "Fasyadaad-dahru wa ghorrod as'adul ayyaami"
+        },
+        {
+          "id": "2c86d81d96ed0c8c6866fa44",
+          "arab": "جاءنا والناس فوضی ، بعضهم يظلم بعضا",
+          "latin": "Jaa-anaa wannaasu faudloo ba'dluhum yadhlimu ba'dloo"
+        },
+        {
+          "id": "b0c5edd67a2d2255530fcf27",
+          "arab": "فأقام الحق فرضا ، حقق العدل وأرضی",
+          "latin": "Fa-aqoomal haqqo fardloo haqqoqol 'ad-la wa ardloo"
+        },
+        {
+          "id": "4fd9fff090dfdd67b642e959",
+          "arab": "وشدی الدهر وغرد ، أسعد الأيام",
+          "latin": "Wa syadaad-dahru wa ghorrod as'adul ayyaami"
+        },
+        {
+          "id": "9b0a77e0ebc6e4fa160e695b",
+          "arab": "نحن مذ جاء اهتدينا ، هلت البشری علينا",
+          "latin": "Nahnu mudz jaa-ahtadainaa hallatil busyroo 'alainaa"
+        },
+        {
+          "id": "dabb136cd49f80406ef31e71",
+          "arab": "فسعی الناس إلينا ، يوم أرضينا محمد",
+          "latin": "Fasa'aan-naasu ilainaa yauma ardloinaa Muhammad"
+        },
+        {
+          "id": "441d8e25989a38be9ec1b2b2",
+          "arab": "وشدی الدهر وغرد ، أسعد الأيام",
+          "latin": "Wa syadaad-dahru wa ghorrod as'adul ayyaami"
+        },
+        {
+          "id": "5242a12a0860324107e64ccd",
+          "arab": "ربنا وفق خطانا ، وأجز عنا مصطفانا",
+          "latin": "Robbanaa waffiq khuthoonaa wa ajzi 'annaa Mushthofaanaa"
+        },
+        {
+          "id": "393b4beaf903e347f01e1b7f",
+          "arab": "وأرفع الإسلام شأنا ، بالنبی الهادی محمد",
+          "latin": "Wa arfa'il islaama sya.naa binnabiil haadii Muhammad"
+        },
+        {
+          "id": "45aa1234b4721166609fb721",
+          "arab": "قد شدی الطير وغرد ، أسعد الأيام",
+          "latin": "Qod syadaath-thoiru wa ghorrod as'adul ayyaam"
+        },
+        {
+          "id": "c81f316e14676fa15be63e1a",
+          "arab": "کلما نادی المنادی ، أو حدی فی الرکب حادی",
+          "latin": "Kullamaa naadaal munaadii auhadaa fiir-rokbi haadii"
+        },
+        {
+          "id": "a11760f4df20754cbc056995",
+          "arab": "أشدی فی الروض شادی ، فعلی خیر العباد",
+          "latin": "Awsyadaa fiir-roudli syaadii fa'alaa khoiril 'ibaad"
+        },
+        {
+          "id": "08c463228d38ddcd312b85f7",
+          "arab": "صل يارب محمد ، أسعد الأيام",
+          "latin": "Sholli yaa robba Muhammad as'adul ayyaam"
+        }
+      ]
+    },
+    {
+      "id": "257674cc7d9f993612d1686b",
+      "judul": "Aana Bi'tizazin",
+      "slug": "aana-bitizazin",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 60,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "ba3825c5634d795359e190dc",
+          "arab": "أَنَا بِتَعَزِّزٍ بِمُحَمَّدٍ نُورِي",
+          "latin": "Ana bita'azzizin bi Muhammadin nûrî"
+        },
+        {
+          "id": "c38bf9fdaec27bff94bf3808",
+          "arab": "بِهِ الْهُدَى بِهِ الْكَرَمُ وَالْمَجْدُ",
+          "latin": "Bihil hudâ bihil karamu wal majd"
+        },
+        {
+          "id": "9055bd520a4bab8eaff694c7",
+          "arab": "مُحَمَّدٌ نُورُ الْأَنَامِ مُهَجَّدُ",
+          "latin": "Muhammadun nûrul anâmi muhajjad"
+        },
+        {
+          "id": "39145226bd9c73ea9508fa49",
+          "arab": "بِهِ الْمَدِينَةُ الْمُتَقَدِّسَةُ تَجْلُو",
+          "latin": "Bihil madînatul munaqqadhsatu tajluw"
+        },
+        {
+          "id": "ec73a45ee04512550b361a24",
+          "arab": "أَنَا بِتَعَزِّزٍ بِمُحَمَّدٍ نُورِي",
+          "latin": "Ana bita'azzizin bi Muhammadin nûrî"
+        },
+        {
+          "id": "71cd7dddb74d754b38964b00",
+          "arab": "مُحَمَّدٌ صَادِقُ الْوَعْدِ نُورُهُ",
+          "latin": "Muhammadun sâdiqu wal 'adi nûruhu"
+        },
+        {
+          "id": "61d397078a112509e794f9e5",
+          "arab": "يَجْرِي فِي الْأَنَامِ كَالْمَاءِ الْعَذْبِ",
+          "latin": "Yajri fil anâmi kal maa'il 'adzab"
+        },
+        {
+          "id": "a4fffdbc5bf5546cf256c958",
+          "arab": "أَنَا بِتَعَزِّزٍ بِمُحَمَّدٍ نُورِي",
+          "latin": "Ana bita'azzizin bi Muhammadin nûrî"
+        }
+      ]
+    },
+    {
+      "id": "b2498eea634a7f5ea656d4cd",
+      "judul": "'Alal Muqoddam",
+      "slug": "alal-muqoddam",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 61,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "520cac6e3f10b7077804b14d",
+          "arab": "عَلَى الْمُقَدَّمِ لِلْإِمَامَةِ ، صَلَّى اللهُ عَلَيْهِ",
+          "latin": "'Alal muqoddami lil imâmah, shollallâhu 'alayh"
+        },
+        {
+          "id": "599bbf5e4bdac4bd1e2bf5eb",
+          "arab": "عَلَى الْمُشَفَّعِ فِي الْقِيَامَةِ ، صَلَّى اللهُ عَلَيْهِ",
+          "latin": "'Alal musyaffa'i fîl qiyâmah, shollallâhu 'alayh"
+        },
+        {
+          "id": "fcc857e53a7fb64f23b62aa2",
+          "arab": "عَلَى الْمُظَلَّلِ بِالْغَمَامَةِ ، صَلَّى اللهُ عَلَيْهِ",
+          "latin": "'Alal mudzollali bil ghomâmah, shollallâhu 'alayh"
+        },
+        {
+          "id": "baf387ae7d1fd54621ae2915",
+          "arab": "عَلَى الْمُتَوَّجِ بِالْكَرَامَةِ ، صَلَّى اللهُ عَلَيْهِ",
+          "latin": "'Alal mutawwaji bil karômah, shollallâhu 'alayh"
+        },
+        {
+          "id": "aa7a6981aca510b2ce6619a8",
+          "arab": "عَلَى الْخُلَاصَةِ مِنْ تِهَامَةَ ، صَلَّى اللهُ عَلَيْهِ",
+          "latin": "'Alal khulâshati min Tihâmah, shollallâhu 'alayh"
+        }
+      ]
+    },
+    {
+      "id": "0f9eedcea955f9c0bd963ff2",
+      "judul": "Abi Bakrin Mubin",
+      "slug": "abi-bakrin-mubin",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 62,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "954fbec31f7b3876144ac1ec",
+          "arab": "أَبُو بَكْرٍ الْمُبِينُ صَدِيقُ الْأَنَامِ",
+          "latin": "Abu bakrin mubînu shodîqul anâm"
+        },
+        {
+          "id": "f8d84ef9def17a0d653ffb43",
+          "arab": "وَالصِّدِّيقُ صَاحِبُ الْحَبِيبِ نُورُهُ",
+          "latin": "Wash-shiddîqu shâhibul habîbi nûruhu"
+        },
+        {
+          "id": "b960d5e0bba60f605ce82f31",
+          "arab": "بِهِ الْحَقُّ بِهِ الْكَرَمُ وَالْمَجْدُ",
+          "latin": "Bihil haqqu bihil karamu wal majd"
+        },
+        {
+          "id": "35dca2f0edacb6528e2dd166",
+          "arab": "أَبُو بَكْرٍ الْمُبِينُ نُورُ الْهُدَى",
+          "latin": "Abu bakrin mubînu nûrul hudâ"
+        },
+        {
+          "id": "4031a59232073f3605c4748b",
+          "arab": "مُحَمَّدٌ حَبِيبُ الْخَالِقِ نُورُهُ",
+          "latin": "Muhammadun habîbul khâliqi nûruhu"
+        },
+        {
+          "id": "01467e684a0f5877433c3b7b",
+          "arab": "وَأَصْحَابُهُ صَحَابَةُ النُّورِ",
+          "latin": "Wa ashâbuhu shahâbatun nûr"
+        },
+        {
+          "id": "841ac5fbdffa28b440fb0fd8",
+          "arab": "أَبُو بَكْرٍ الْمُبِينُ صَادِقُ الْوَعْدِ",
+          "latin": "Abu bakrin mubînu sâdiqu wal 'ad"
+        },
+        {
+          "id": "e1a19adc69899cb4cdb8c875",
+          "arab": "بِهِ الْهُدَى بِهِ الْكَرَمُ وَالْمَجْدُ",
+          "latin": "Bihil hudâ bihil karamu wal majd"
+        }
+      ]
+    },
+    {
+      "id": "6650ba37c65999ab4d3358e9",
+      "judul": "Ahlan Biduyufin",
+      "slug": "ahlan-biduyufin",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 63,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "4e33904aefee0b10c9a7b74c",
+          "arab": "أَهْلًا بِالضُّيُوفِ أَهْلًا وَسَهْلًا",
+          "latin": "Ahlan bid-dluyûfi ahlan wa sahlan"
+        },
+        {
+          "id": "ceccd6f7222a3e9328b6b628",
+          "arab": "جَاءُوا إِلَيْنَا بِالْكَرَمِ وَالْمَجْدِ",
+          "latin": "Jâ'û ilainâ bil karami wal majd"
+        },
+        {
+          "id": "1905ef8180e71081e913ea65",
+          "arab": "أَهْلًا بِالضُّيُوفِ أَهْلًا وَسَهْلًا",
+          "latin": "Ahlan bid-dluyûfi ahlan wa sahlan"
+        },
+        {
+          "id": "5f06d8d0ee0ee2bfa72a387b",
+          "arab": "مُحَمَّدٌ نُورُنَا وَنُورُ الضُّيُوفِ",
+          "latin": "Muhammadun nûrunâ wa nûrud-dluyûf"
+        },
+        {
+          "id": "ff6f49cdb7eb6befa94b87dc",
+          "arab": "بِهِ الْكَرَمُ بِهِ الْمَجْدُ وَالْمُكْرَمَةُ",
+          "latin": "Bihil karamu bihil majdul mukramah"
+        },
+        {
+          "id": "0ef38278bc05de86de773af3",
+          "arab": "أَهْلًا بِالضُّيُوفِ أَهْلًا وَسَهْلًا",
+          "latin": "Ahlan bid-dluyûfi ahlan wa sahlan"
+        },
+        {
+          "id": "8e766ec342bc654d2a9447fc",
+          "arab": "أَنَا أَهْلُنَا مُحَمَّدٌ نُورُنَا",
+          "latin": "Ana ahlunâ Muhammadun nûrunâ"
+        },
+        {
+          "id": "e1980334a078d162a32cc7f9",
+          "arab": "بِهِ الْهُدَى وَبِهِ الْكَرَمُ وَالْمَجْدُ",
+          "latin": "Bihil hudâ wa bihil karamu wal majd"
+        }
+      ]
+    },
+    {
+      "id": "372f6dce298eb2749d6a8329",
+      "judul": "Allah Allah Lamma Nadani",
+      "slug": "allah-allah-lamma-nadani",
+      "ringkasan": "",
+      "kategori": "Sholawat",
+      "kategori_ids": [
+        "6a92aa6e65c0c9136f64b6d8"
+      ],
+      "ikon_url": "",
+      "urutan": 64,
+      "aktif": true,
+      "content_version": 1,
+      "lyrics": [
+        {
+          "id": "b07bfa17e5c5c264845f3842",
+          "arab": "ألله ألله لما ندني هو ، فصرت عبدا مملوكا له هو",
+          "latin": "Allâhu Allâh lammâ nadanî huwa, fashirtu 'abdân mamlûkân lahu huwa"
+        },
+        {
+          "id": "99808b9e66e6d6c36306caea",
+          "arab": "خير البرية نظرة إلي ، ما أنت إلا كنز العطية",
+          "latin": "Khoirol bariyyah nadhroh ilayya mâ anta illâ kanzul 'athiyyah"
+        },
+        {
+          "id": "997ebef68ef69886de5c16df",
+          "arab": "إني محب بذكر أحمد ، بشر محب ولو برؤيا",
+          "latin": "Innî muhibbun bidzikri Ahmad basysyir muhibbân walau biru,yâ"
+        },
+        {
+          "id": "02095dfe2646e77308fef96d",
+          "arab": "لا إله إلا الله الله الله يا مولانا",
+          "latin": "Lâ ilâha illâ Allâh .. Allâh Allâh yâ Maulânâ"
+        },
+        {
+          "id": "466ffdfb826df218e52ceab5",
+          "arab": "لا إله إلا الله الله غفار الذنوب",
+          "latin": "Lâ ilâha illâ Allâh .. Allâhu ghoffârudz-dzunûb"
+        },
+        {
+          "id": "f99eb8ec647d136d8bfb29e1",
+          "arab": "يا رسول الله يا من حبه يشفي السقام",
+          "latin": "Yâ Rosûlallâhi yâ man hubbuhu yasyfîs-siqôm"
+        },
+        {
+          "id": "12bf82f26a256024d628d82c",
+          "arab": "أنت والله شفيع للورى يوم الزحام",
+          "latin": "Anta wallâhi syafî'un lil warô yaumaz-zihâm"
+        },
+        {
+          "id": "9daa82612dd4458533cb9bea",
+          "arab": "نحن لذنا بحماكم والله يا خير الأنام",
+          "latin": "Nahnu ludznâ bihimâkum wallâh yâ khoirol anâm"
+        },
+        {
+          "id": "469b86e2cfc093f47354f2b4",
+          "arab": "أنت بدر أنت شمس أنت نور يا إمام",
+          "latin": "Anta badrun anta syamsun anta nuurun yâ imâm"
+        },
+        {
+          "id": "9fae5a9f3cae48dc66c0347f",
+          "arab": "الله الله المدد يا رسول الله",
+          "latin": "Allaah Allaah almadad yaa Rosuulallaah"
+        },
+        {
+          "id": "c30a764273b19926991b3323",
+          "arab": "يا عظيم الجاه عليك صلوات الله",
+          "latin": "Yâ 'Adhiimal jaah 'alaika sholawaatullaah"
+        },
+        {
+          "id": "3baf5fef4c98d4fb876e524e",
+          "arab": "أنت المعروف بالجود مقرى الضيوف",
+          "latin": "Antal ma'ruuf bil juudi muqriidl-dluyuuf"
+        },
+        {
+          "id": "53c99d5c528fdac67cda00f1",
+          "arab": "إني ملهوف أغثني بحق الله",
+          "latin": "Innii malhuuf aghitsnii bihaqqillaah"
+        },
+        {
+          "id": "370316792f7b6a95db82f9ed",
+          "arab": "أنت الحبيب الأعظم سر المجيب",
+          "latin": "Antal habiibul a'dhom sirrul mujiib"
+        },
+        {
+          "id": "fe99e66a485c4422e346e149",
+          "arab": "حاشا يخيب من لاذ برسول الله",
+          "latin": "Haasyaa yakhiib man lâdzaa birosuulillaah"
+        },
+        {
+          "id": "e1741b1095fa29014155a9b4",
+          "arab": "صاحب الحضرة أكرمنا منك بنظرة",
+          "latin": "Shoohibul hadlroh akrimnaa minka binadlroh"
+        },
+        {
+          "id": "cf2a20e022f5786cc8616c4a",
+          "arab": "يا أبا الزهراء والقاسم وعبد الله",
+          "latin": "Yaa abazzahroo' wal Qoosim wa 'abdillaah"
+        }
+      ]
+    }
+  ]
+}

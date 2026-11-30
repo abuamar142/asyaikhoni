@@ -1,0 +1,81 @@
+export type LyricRow = {
+  id?: string
+  arab: string
+  latin: string | null
+}
+
+export type Program = 'pptq' | 'tpq'
+export type Gender = 'L' | 'P'
+
+export type Kategori = {
+  id: string
+  nama: string
+  slug: string
+  deskripsi: string
+}
+
+export type Amalan = {
+  id: string
+  judul: string
+  slug: string
+  ringkasan: string
+  kategori: string
+  kategoriIds: string[]
+  ikonUrl: string
+  urutan: number
+  aktif: boolean
+  contentVersion: number
+  lyrics: LyricRow[]
+  updatedAt: string
+}
+
+export type AmalanDetail = Amalan & {
+  categories: Kategori[]
+}
+
+export type Santri = {
+  id: string
+  program: Program
+  nama: string
+  nik: string | null
+  tempatLahir: string
+  tanggalLahir: string | null
+  jenisKelamin: Gender | null
+  ayahNama: string
+  ayahStatus: string
+  ibuNama: string
+  ibuStatus: string
+  noHp: string
+  tahunMasuk: number | null
+  aktif: boolean
+  catatan: string
+  createdAt: string
+  updatedAt: string
+}
+
+export type ShareItemView = {
+  id: string
+  amalan_id: string
+  title: string
+  slug: string
+  lyrics: LyricRow[]
+  folder_path: string | null
+  sort_order: number
+  version_at_share: number
+}
+
+export type ShareBundleView = {
+  id: string
+  public_share_id: string
+  title: string
+  description: string
+  items: ShareItemView[]
+  created_at: string
+}
+
+export type ListResult<T> = {
+  items: T[]
+  total: number
+  limit: number
+  offset: number
+}

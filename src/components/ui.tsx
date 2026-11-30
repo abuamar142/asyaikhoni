@@ -1,0 +1,462 @@
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from 'react'
+
+import { cn } from '@/lib/utils'
+
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'warning'
+type ButtonSize = 'sm' | 'md' | 'lg'
+
+const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
+  primary:
+    'border-emerald-700 bg-emerald-700 text-white shadow-sm hover:bg-emerald-800 focus-visible:ring-emerald-700',
+  secondary:
+    'border-line bg-white text-stone-700 shadow-sm hover:border-emerald-200 hover:bg-emerald-50 focus-visible:ring-emerald-600/30',
+  ghost:
+    'border-transparent bg-transparent text-stone-600 hover:bg-stone-100 hover:text-stone-900 focus-visible:ring-stone-300',
+  danger:
+    'border-red-500 bg-red-500 text-white shadow-sm hover:bg-red-600 focus-visible:ring-red-500',
+  warning:
+    'border-amber-300 bg-amber-300 text-emerald-950 shadow-sm hover:bg-amber-200 focus-visible:ring-amber-400',
+}
+
+const BUTTON_SIZES: Record<ButtonSize, string> = {
+  sm: 'h-8 px-3 text-xs',
+  md: 'h-10 px-4 text-sm',
+  lg: 'h-11 px-6 text-sm',
+}
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant
+  size?: ButtonSize
+  pill?: boolean
+  block?: boolean
+}
+
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  { className, variant = 'primary', size = 'md', pill, block, type = 'button', ...props },
+  ref,
+) {
+  return (
+    <button
+      ref={ref}
+      type={type}
+      className={cn(
+        'inline-flex shrink-0 items-center justify-center gap-2 border font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
+        pill ? 'rounded-full' : 'rounded-lg',
+        BUTTON_SIZES[size],
+        BUTTON_VARIANTS[variant],
+        block && 'w-full',
+        className,
+      )}
+      {...props}
+    />
+  )
+})
+
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  invalid?: boolean
+}
+
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+  { className, invalid, ...props },
+  ref,
+) {
+  return (
+    <input
+      ref={ref}
+      className={cn(
+        'h-10 w-full rounded-lg border bg-white px-3 text-sm text-stone-900 shadow-sm transition-colors placeholder:text-stone-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none disabled:bg-stone-50',
+        invalid ? 'border-red-400' : 'border-stone-300',
+        className,
+      )}
+      {...props}
+    />
+  )
+})
+
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(
+  function Textarea({ className, ...props }, ref) {
+    return (
+      <textarea
+        ref={ref}
+        className={cn(
+          'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 shadow-sm transition-colors placeholder:text-stone-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none',
+          className,
+        )}
+        {...props}
+      />
+    )
+  },
+)
+
+export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
+  function Select({ className, ...props }, ref) {
+    return (
+      <select
+        ref={ref}
+        className={cn(
+          'h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none',
+          className,
+        )}
+        {...props}
+      />
+    )
+  },
+)
+
+export function Field({
+  label,
+  htmlFor,
+  hint,
+  error,
+  children,
+  className,
+}: {
+  label: string
+  htmlFor?: string
+  hint?: ReactNode
+  error?: string | null
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div className={cn('space-y-1.5', className)}>
+      <label htmlFor={htmlFor} className="block text-xs font-semibold tracking-wide text-stone-700">
+        {label}
+      </label>
+      {children}
+      {hint ? <p className="text-[11px] leading-relaxed text-stone-500">{hint}</p> : null}
+      {error ? <p className="text-[11px] font-medium text-red-600">{error}</p> : null}
+    </div>
+  )
+}
+
+export function Badge({
+  children,
+  tone = 'neutral',
+  className,
+}: {
+  children: ReactNode
+  tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'brand'
+  className?: string
+}) {
+  const tones = {
+    neutral: 'border-stone-200 bg-stone-50 text-stone-600',
+    success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    warning: 'border-amber-200 bg-amber-50 text-amber-800',
+    danger: 'border-red-200 bg-red-50 text-red-700',
+    brand: 'border-emerald-700 bg-emerald-700 text-white',
+  }
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold',
+        tones[tone],
+        className,
+      )}
+    >
+      {children}
+    </span>
+  )
+}
+
+export function Card({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn('rounded-2xl border border-line bg-white p-5 shadow-sm', className)}>
+      {children}
+    </div>
+  )
+}
+
+export function Spinner({ label = 'Memuat…' }: { label?: string }) {
+  return (
+    <span className="inline-flex items-center gap-2 text-sm text-stone-500">
+      <span
+        aria-hidden="true"
+        className="h-4 w-4 animate-spin rounded-full border-2 border-stone-300 border-t-emerald-700"
+      />
+      {label}
+    </span>
+  )
+}
+
+export function EmptyState({
+  title,
+  description,
+  action,
+}: {
+  title: string
+  description?: string
+  action?: ReactNode
+}) {
+  return (
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white/60 px-6 py-14 text-center">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+        ✦
+      </div>
+      <p className="text-sm font-semibold text-stone-800">{title}</p>
+      {description ? <p className="mt-1 max-w-sm text-xs text-stone-500">{description}</p> : null}
+      {action ? <div className="mt-4">{action}</div> : null}
+    </div>
+  )
+}
+
+export function SearchInput({
+  value,
+  onChange,
+  placeholder,
+  label = 'Cari',
+}: {
+  value: string
+  onChange: (value: string) => void
+  placeholder?: string
+  label?: string
+}) {
+  const id = useId()
+  return (
+    <div className="relative">
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        id={id}
+        type="search"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+        className="h-10 w-full rounded-xl border border-stone-300 bg-white pr-3 pl-9 text-sm shadow-sm placeholder:text-stone-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none"
+      />
+    </div>
+  )
+}
+
+export function Modal({
+  open,
+  onClose,
+  title,
+  children,
+  footer,
+  wide,
+}: {
+  open: boolean
+  onClose: () => void
+  title: string
+  children: ReactNode
+  footer?: ReactNode
+  wide?: boolean
+}) {
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    panelRef.current?.focus()
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previous
+    }
+  }, [open, onClose])
+
+  if (!open) return null
+
+  return (
+    <div
+      className="fixed inset-0 z-[80] flex items-end justify-center bg-stone-950/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+    >
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        tabIndex={-1}
+        className={cn(
+          'max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl border border-line bg-white shadow-2xl outline-none sm:rounded-2xl',
+          wide ? 'sm:max-w-3xl' : 'sm:max-w-lg',
+        )}
+      >
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-white/95 px-5 py-3.5 backdrop-blur">
+          <h2 className="text-sm font-semibold text-stone-900">{title}</h2>
+          <Button variant="ghost" size="sm" onClick={onClose} aria-label="Tutup">
+            ✕
+          </Button>
+        </div>
+        <div className="px-5 py-4">{children}</div>
+        {footer ? (
+          <div className="sticky bottom-0 flex justify-end gap-2 border-t border-line bg-white/95 px-5 py-3 backdrop-blur">
+            {footer}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+export function ConfirmDialog({
+  open,
+  title,
+  description,
+  confirmLabel = 'Hapus',
+  busy,
+  onConfirm,
+  onCancel,
+}: {
+  open: boolean
+  title: string
+  description: string
+  confirmLabel?: string
+  busy?: boolean
+  onConfirm: () => void
+  onCancel: () => void
+}) {
+  return (
+    <Modal
+      open={open}
+      onClose={onCancel}
+      title={title}
+      footer={
+        <>
+          <Button variant="secondary" onClick={onCancel} disabled={busy}>
+            Batal
+          </Button>
+          <Button variant="danger" onClick={onConfirm} disabled={busy}>
+            {busy ? 'Memproses…' : confirmLabel}
+          </Button>
+        </>
+      }
+    >
+      <p className="text-sm text-stone-600">{description}</p>
+    </Modal>
+  )
+}
+
+export function PageHero({
+  eyebrow,
+  eyebrowAccent,
+  title,
+  titleAccent,
+  description,
+  actions,
+  aside,
+}: {
+  eyebrow: string
+  eyebrowAccent?: string
+  title: string
+  titleAccent: string
+  description: string
+  actions?: ReactNode
+  aside?: ReactNode
+}) {
+  return (
+    <section className="relative overflow-hidden border-b border-line bg-paper">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-[360px] -right-[360px] hidden h-[520px] w-[520px] rounded-full border border-emerald-900/5 lg:block" />
+        <div className="absolute -top-[310px] -right-[310px] hidden h-[420px] w-[420px] rounded-full border border-emerald-100/50 lg:block" />
+        <div className="absolute -top-[260px] -right-[260px] hidden h-[320px] w-[320px] rounded-full border border-emerald-100/30 lg:block" />
+      </div>
+      <div className="relative mx-auto max-w-[1280px] px-5 py-9 sm:px-6">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <div className="max-w-[44rem]">
+            <div className="mb-4 inline-flex flex-wrap items-center gap-2">
+              <span className="hidden h-px w-8 bg-emerald-700 sm:block" />
+              <span className="text-[11px] font-semibold tracking-[0.2em] text-emerald-800 uppercase">
+                {eyebrow}
+              </span>
+              {eyebrowAccent ? (
+                <span className="hidden items-center gap-2 sm:inline-flex">
+                  <span className="h-1 w-1 rounded-full bg-amber-400" />
+                  <span className="text-[11px] font-medium tracking-[0.2em] text-stone-500 uppercase">
+                    {eyebrowAccent}
+                  </span>
+                </span>
+              ) : null}
+            </div>
+            <h1 className="font-serif text-4xl leading-[1.1] font-semibold tracking-[-0.03em] text-ink sm:text-[42px] lg:text-[48px]">
+              {title} <em className="font-light text-emerald-800 italic">{titleAccent}</em>
+            </h1>
+            <p className="mt-3.5 max-w-[38rem] text-sm leading-relaxed text-pretty text-stone-600 sm:text-[16px]">
+              {description}
+            </p>
+          </div>
+          {aside ? <div className="hidden shrink-0 text-right lg:block">{aside}</div> : null}
+        </div>
+        {actions ? (
+          <div className="mt-7 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+            {actions}
+          </div>
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
+export function Pagination({
+  total,
+  limit,
+  offset,
+  onChange,
+}: {
+  total: number
+  limit: number
+  offset: number
+  onChange: (offset: number) => void
+}) {
+  if (total <= limit) return null
+  const page = Math.floor(offset / limit) + 1
+  const pages = Math.ceil(total / limit)
+  return (
+    <div className="flex items-center justify-between gap-3 pt-2 text-xs text-stone-500">
+      <span>
+        {offset + 1}–{Math.min(offset + limit, total)} dari {total}
+      </span>
+      <div className="flex items-center gap-1">
+        <Button
+          variant="secondary"
+          size="sm"
+          disabled={page <= 1}
+          onClick={() => onChange(Math.max(0, offset - limit))}
+        >
+          Sebelumnya
+        </Button>
+        <span className="px-2 font-medium text-stone-600">
+          {page} / {pages}
+        </span>
+        <Button
+          variant="secondary"
+          size="sm"
+          disabled={page >= pages}
+          onClick={() => onChange(offset + limit)}
+        >
+          Berikutnya
+        </Button>
+      </div>
+    </div>
+  )
+}

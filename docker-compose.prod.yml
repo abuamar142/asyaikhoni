@@ -1,0 +1,57 @@
+# Produksi: app + Postgres. Jalankan dari /opt/asyaikhoni:
+#
+#   docker compose -f docker-compose.prod.yml up -d --force-recreate
+#
+# Port hanya bind 127.0.0.1; nginx satu-satunya pintu publik.
+name: asyaikhoni
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: asyaikhoni-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: asyaikhoni
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD wajib di .env}
+      POSTGRES_DB: asyaikhoni
+    volumes:
+      - asyaikhoni-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U asyaikhoni -d asyaikhoni']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    image: asyaikhoni-app:latest
+    container_name: asyaikhoni-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://asyaikhoni:${POSTGRES_PASSWORD}@db:5432/asyaikhoni
+      PORT: 8094
+    ports:
+      - '127.0.0.1:8094:8094'
+    volumes:
+      - asyaikhoni-uploads:/app/uploads
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'bun -e "fetch(\"http://127.0.0.1:8094/api/health\").then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"',
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  asyaikhoni-pgdata:
+    name: asyaikhoni-pgdata
+  asyaikhoni-uploads:
+    name: asyaikhoni-uploads

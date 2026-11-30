@@ -39,3 +39,10 @@ coverage
 db/
 db/.env*
 .env.local
+
+# PII — data santri mentah jangan pernah masuk git
+docs/*.docx
+docs/*.csv
+seed/santri*.csv
+uploads/
+seed/santri*.json

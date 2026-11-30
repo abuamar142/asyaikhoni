@@ -1,0 +1,28 @@
+# Dev stack: Postgres saja. App dijalankan dengan `bun run dev`.
+#
+# Host networking + port 5458: port publishing Docker di mesin ini menerima
+# koneksi TCP lalu menggantung tanpa meneruskan data, sementara container
+# dengan namespace host bisa diakses normal. Produksi memakai network compose
+# biasa, bukan file ini.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: asyaikhoni-db-dev
+    restart: unless-stopped
+    network_mode: host
+    command: ['postgres', '-p', '5458']
+    environment:
+      POSTGRES_USER: asyaikhoni
+      POSTGRES_PASSWORD: asyaikhoni
+      POSTGRES_DB: asyaikhoni
+    volumes:
+      - asyaikhoni-dev-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -p 5458 -U asyaikhoni -d asyaikhoni']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  asyaikhoni-dev-pgdata:
+    name: asyaikhoni-dev-pgdata
