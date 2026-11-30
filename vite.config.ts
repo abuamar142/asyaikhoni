@@ -1,4 +1,4 @@
-import { fileURLToPath, URL } from 'node:url'
+import { resolve } from 'node:path'
 
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
@@ -13,7 +13,9 @@ export default defineConfig({
   resolve: {
     // Explicit alias: the server-function split module is virtual and does not
     // always see tsconfig-path resolution, which broke the Docker build.
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    // process.cwd(): Vite may evaluate a bundled copy of this config from a
+    // temp path, where import.meta.url no longer points at the project root.
+    alias: { '@': resolve(process.cwd(), 'src') },
   },
   plugins: [
     tailwindcss(),
