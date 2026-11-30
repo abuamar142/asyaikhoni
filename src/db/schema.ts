@@ -1,0 +1,132 @@
+import { sql } from 'drizzle-orm'
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  smallint,
+  text,
+  timestamp,
+  uniqueIndex,
+} from 'drizzle-orm/pg-core'
+
+export type LyricRow = {
+  id?: string
+  arab: string
+  latin: string | null
+}
+
+export type Program = 'pptq' | 'tpq'
+export type Gender = 'L' | 'P'
+
+/** Pengelompokan amalan. */
+export const kategoris = pgTable(
+  'kategoris',
+  {
+    id: text('id').primaryKey(),
+    nama: text('nama').notNull(),
+    slug: text('slug').notNull(),
+    deskripsi: text('deskripsi').notNull().default(''),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('kategoris_slug_key').on(t.slug),
+    index('idx_kategoris_nama').on(t.nama),
+  ],
+)
+
+/** Satu entri katalog: doa/wirid beserta liriknya. */
+export const amalans = pgTable(
+  'amalans',
+  {
+    id: text('id').primaryKey(),
+    judul: text('judul').notNull(),
+    slug: text('slug').notNull(),
+    ringkasan: text('ringkasan').notNull().default(''),
+    kategori: text('kategori').notNull().default(''),
+    kategoriIds: jsonb('kategori_ids').$type<string[]>().notNull().default([]),
+    ikonUrl: text('ikon_url').notNull().default(''),
+    urutan: integer('urutan').notNull().default(0),
+    aktif: boolean('aktif').notNull().default(true),
+    contentVersion: integer('content_version').notNull().default(1),
+    lyrics: jsonb('lyrics').$type<LyricRow[]>().notNull().default([]),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('amalans_slug_key').on(t.slug),
+    index('idx_amalans_public').on(t.aktif, t.deletedAt),
+    index('idx_amalans_urutan').on(t.urutan, t.createdAt),
+  ],
+)
+
+export type ShareItem = {
+  amalan_id: string
+  title: string
+  slug: string
+  lyrics: LyricRow[]
+  folder_path: string | null
+  sort_order: number
+  version_at_share: number
+}
+
+/** Link koleksi permanen; lirik dibekukan saat share dibuat. */
+export const shareBundles = pgTable(
+  'share_bundles',
+  {
+    id: text('id').primaryKey(),
+    publicShareId: text('public_share_id').notNull(),
+    title: text('title').notNull().default('Koleksi Amalan'),
+    description: text('description').notNull().default(''),
+    items: jsonb('items').$type<ShareItem[]>().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('share_bundles_public_id_key').on(t.publicShareId)],
+)
+
+/**
+ * Data santri. NIK dan nomor HP adalah data pribadi: tidak pernah dirender di
+ * halaman publik dan hanya dibaca lewat server function yang sudah lolos
+ * `requireAdmin()`.
+ *
+ * Kolom orang tua sengaja datar (bukan tabel relasi) karena formulir admin
+ * generik tidak bisa merender relasi; duplikasi untuk kakak-adik diterima.
+ */
+export const santris = pgTable(
+  'santris',
+  {
+    id: text('id').primaryKey(),
+    program: text('program').$type<Program>().notNull(),
+    nama: text('nama').notNull(),
+    nik: text('nik').unique(),
+    tempatLahir: text('tempat_lahir').notNull().default(''),
+    tanggalLahir: text('tanggal_lahir'),
+    jenisKelamin: text('jenis_kelamin').$type<Gender>(),
+    ayahNama: text('ayah_nama').notNull().default(''),
+    ayahStatus: text('ayah_status').notNull().default(''),
+    ibuNama: text('ibu_nama').notNull().default(''),
+    ibuStatus: text('ibu_status').notNull().default(''),
+    noHp: text('no_hp').notNull().default(''),
+    tahunMasuk: smallint('tahun_masuk'),
+    aktif: boolean('aktif').notNull().default(true),
+    catatan: text('catatan').notNull().default(''),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('idx_santris_list').on(t.program, t.aktif, t.nama),
+    index('idx_santris_deleted').on(t.deletedAt),
+  ],
+)
+
+export type Amalan = typeof amalans.$inferSelect
+export type Kategori = typeof kategoris.$inferSelect
+export type Santri = typeof santris.$inferSelect
+export type ShareBundle = typeof shareBundles.$inferSelect
+
+export const nowSql = sql`now()`

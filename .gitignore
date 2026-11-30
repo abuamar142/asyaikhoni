@@ -36,7 +36,8 @@ coverage
 .env
 .env.*
 !.env.example
-db/
+# Hanya folder Supabase lama di root; /src/db adalah source aplikasi.
+/db/
 db/.env*
 .env.local
 
