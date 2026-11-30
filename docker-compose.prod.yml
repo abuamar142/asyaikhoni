@@ -3,19 +3,19 @@
 #   docker compose -f docker-compose.prod.yml up -d --force-recreate
 #
 # Port hanya bind 127.0.0.1; nginx satu-satunya pintu publik.
-name: asyaikhoni
+name: asyaikhoni-app
 
 services:
   db:
     image: postgres:17-alpine
-    container_name: asyaikhoni-db
+    container_name: asyaikhoni-app-db
     restart: unless-stopped
     environment:
       POSTGRES_USER: asyaikhoni
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD wajib di .env}
       POSTGRES_DB: asyaikhoni
     volumes:
-      - asyaikhoni-pgdata:/var/lib/postgresql/data
+      - asyaikhoni-app-pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U asyaikhoni -d asyaikhoni']
       interval: 5s
@@ -51,7 +51,7 @@ services:
       start_period: 20s
 
 volumes:
-  asyaikhoni-pgdata:
-    name: asyaikhoni-pgdata
+  asyaikhoni-app-pgdata:
+    name: asyaikhoni-app-pgdata
   asyaikhoni-uploads:
     name: asyaikhoni-uploads

@@ -100,7 +100,7 @@ bun run db:seed admin
 ## Produksi
 
 Repo di `/opt/asyaikhoni`, container `asyaikhoni-app` di `127.0.0.1:8094`,
-database `asyaikhoni-db`. `.env` produksi berisi:
+database `asyaikhoni-app-db`. `.env` produksi berisi:
 
 ```dotenv
 DATABASE_URL=postgres://asyaikhoni:...@db:5432/asyaikhoni
@@ -156,10 +156,10 @@ server {
 
 ### Backup
 
-Daftarkan `asyaikhoni-db` di `/opt/ops/backup.sh`:
+Daftarkan `asyaikhoni-app-db` di `/opt/ops/backup.sh`:
 
 ```bash
-docker exec asyaikhoni-db pg_dump -U asyaikhoni asyaikhoni | gzip > "$DEST/asyaikhoni-$(date +%F).sql.gz"
+docker exec asyaikhoni-app-db pg_dump -U asyaikhoni asyaikhoni | gzip > "$DEST/asyaikhoni-$(date +%F).sql.gz"
 ```
 
 Uji restore ke container scratch sebelum mengandalkannya.
