@@ -4,17 +4,13 @@
       "id": "7ac65e729851972ca94d0c79",
       "nama": "Lirik",
       "slug": "lirik",
-      "deskripsi": "",
-      "created_at": "2026-09-30T07:10:25.042004Z",
-      "updated_at": "2026-09-30T07:10:25.042004Z"
+      "deskripsi": ""
     },
     {
       "id": "6a92aa6e65c0c9136f64b6d8",
       "nama": "Sholawat",
       "slug": "sholawat",
-      "deskripsi": "Kumpulan sholawat dan lirik",
-      "created_at": "2026-08-29T09:46:22.604Z",
-      "updated_at": "2026-08-29T09:46:22.604Z"
+      "deskripsi": "Kumpulan sholawat dan lirik"
     }
   ],
   "amalan": [
