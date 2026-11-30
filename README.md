@@ -1,69 +1,175 @@
-# 🕌 Pondok Pesantren Asy-Syaikhoni
+# 🕌 Asy-Syaikhoni — satu app fullstack
 
-> **بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ**  
-> _Landing + Khazanah Amalan offline-first untuk PPTQ Asy-Syaikhoni, Nganjuk._
+Landing page, katalog amalan offline, dan panel admin (santri, amalan, kategori)
+dalam **satu repo, satu container, satu database**. Menggantikan kombinasi
+Vue + Go service + CMS untuk project ini.
 
-[![Vue.js](https://img.shields.io/badge/Vue-3.5-4FC08D?style=flat-square&logo=vue.js&logoColor=white)](https://vuejs.org/)
-[![Bun](https://img.shields.io/badge/Bun-1.4.0-000?style=flat-square&logo=bun&logoColor=white)](https://bun.sh)
-[![Tailwind](https://img.shields.io/badge/Tailwind-4.0-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-007ACC?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+## Stack
 
-## ✨ Fitur
+| Lapis | Pilihan |
+|---|---|
+| Framework | TanStack Start 1.x + TanStack Router (file-based) |
+| UI | React 19 + Tailwind CSS v4 (Fraunces, DM Sans, Amiri) |
+| Database | PostgreSQL 17 + Drizzle ORM |
+| Auth | Better Auth 1.7 (email/password, admin plugin), cookie HttpOnly |
+| Offline | Dexie 4 (`AsyaikhoniOfflineDB`) + service worker |
+| Deploy | Docker (Bun + srvx) di VPS, nginx reverse proxy |
 
-- **Landing:** Hero, About, Programs, Facilities, Sejarah, Testimonials, Contact (responsive, SEO meta)
-- **Khazanah Amalan:** `/amalan` list + search + kategori, `/amalan/:slug` detail lirik Arab/Latin
-- **Offline Koleksi:** `/amalan/koleksi` simpan IndexedDB (Dexie v4), folder bersarang, share bundle (link lokal + REST fallback)
-- **PWA:** installable, `autoUpdate`, Workbox cache Google Fonts
+## Fitur
 
-## 🚀 Quick Start (Bun)
+- **Publik:** beranda, sejarah, katalog amalan (cari + filter kategori), detail
+  lirik Arab/Latin (ukuran huruf & toggle Latin), koleksi offline, share bundle.
+- **Admin** (`/login` → `/admin`): CRUD santri (PPTQ/TPQ), CRUD amalan + editor
+  lirik + upload ikon, CRUD kategori.
+- **SEO:** SSR untuk halaman dari database, prerender `/` dan `/sejarah`,
+  sitemap dinamis, robots (admin `noindex`).
+- **PWA:** manifest + service worker; cache hanya halaman publik/asset —
+  `/admin`, `/login`, `/api`, dan `/uploads` tidak pernah masuk cache.
+- **Privasi:** NIK dan nomor HP santri hanya lewat server function yang lolos
+  `requireAdminSession()`; tidak ada endpoint publik untuk data santri.
+
+## Struktur
+
+```
+src/
+├─ routes/                 # file-based routes
+│  ├─ index.tsx            # landing
+│  ├─ sejarah.tsx
+│  ├─ amalan/index.tsx     # katalog (SSR + search params)
+│  ├─ amalan/$slug.tsx     # detail + fallback IndexedDB saat offline
+│  ├─ amalan/koleksi.tsx   # koleksi offline (client-only)
+│  ├─ amalan/share/$shareId.tsx
+│  ├─ login.tsx
+│  ├─ admin.tsx            # guard + shell
+│  ├─ admin/{santri,amalan,kategori}.tsx
+│  ├─ api/auth/$.ts        # Better Auth handler
+│  ├─ api/upload.ts        # upload ikon (admin)
+│  ├─ api/health.ts
+│  ├─ uploads/$file.ts     # serve file upload
+│  └─ sitemap[.]xml.ts
+├─ server/                 # server functions (santri, amalan, kategori, share, auth)
+├─ db/                     # schema, auth-schema, client, migrate, seed
+├─ lib/                    # types, utils, validasi, offline Dexie, share
+├─ components/             # UI, landing, admin, amalan
+└─ data/                   # konten landing & sejarah
+```
+
+## Development
+
+Prasyarat: Bun 1.4+, Docker.
 
 ```bash
 bun install
-cp .env.example .env.local  # atur VITE_API_BASE_URL
-bun run dev        # http://localhost:5173
-bun run build      # type-check + vite build → dist/
-bun run preview    # preview dist
+cp .env.example .env          # isi BETTER_AUTH_SECRET
+docker compose up -d db       # Postgres dev di 127.0.0.1:5458
+bun run db:migrate            # terapkan drizzle/*
+bun run db:seed               # 63 amalan + 2 kategori (+ santri bila seed/santri.json ada)
+bun run dev                   # http://localhost:5173
 ```
 
-`VITE_API_BASE_URL` default `https://asyaikhoni-service.abuamar.online` (lihat `.env.example`).
+Perintah lain:
 
-## 🧩 Stack Ringkas
+```bash
+bun run typecheck
+bun run test                  # vitest (validasi NIK/HP/tanggal)
+bun run build                 # SSR + prerender / dan /sejarah
+bun run db:generate           # setelah mengubah src/db/schema.ts
+```
 
-Vue 3 + Vite 7 + TS + Tailwind v4 · Vue Router · TanStack Query (persist) · Dexie (localDb v4) · VitePWA · lucide-vue-next
+### Membuat akun admin pertama
 
-**Reusable:** `FolderPicker`, `BaseModal`, `PageHero`, `AmalanCard`, `PaperCard`, `LyricRow`, `EmptyState`, `BaseButton` + `SearchInput`/`ConfirmDialog` · **Utils:** `lyric`, `folderTree` · **Composables:** `useOfflineAmalan`, `useBodyLock`/`useEsc`, `useLyricSettings` · **DB:** `localDb` v4 compound `[amalan_id+folder_id]`
+Sign-up publik mati. Bootstrap sekali:
 
-> Detail lengkap → [`PRODUCT.md`](./PRODUCT.md) (arsitektur, component map, deploy prod).
+```bash
+# .env: ALLOW_SIGNUP=true, ADMIN_EMAIL=..., ADMIN_PASSWORD=...
+bun run db:seed admin
+# lalu set ALLOW_SIGNUP=false dan restart
+```
 
-## 🎨 Warna
+`db:seed` idempoten: amalan/kategori memakai ID lama, santri dicek lewat NIK
+(atau nama untuk baris tanpa NIK).
 
-`#15803d` hijau tua · `#fde047` kuning · `#fdfcf8` paper
+### Data santri
 
-## 📍 Kontak
+- Sumber awal: `docs/*.docx` (PII — **gitignored**).
+- `seed/santri.json` juga gitignored. Impor dengan `bun run db:seed santri`.
+- 41 baris awal: 25 punya NIK, 16 baru nama. Enam baris diberi catatan
+  konfirmasi (NIK vs tanggal lahir, HP mirip, nama ibu kosong).
+- Soft delete (`deleted_at`): data hilang dari UI, tetap ada di database.
 
-[Nganjuk](https://maps.app.goo.gl/TTVxPAcfveFxFzJy8) · [0815-1578-8862](tel:+6281515788862) · [yayasan.asyaikhoni@gmail.com](mailto:yayasan.asyaikhoni@gmail.com) · [@pptq_asyaikhoni](https://www.instagram.com/pptq_asyaikhoni/)
+## Produksi
 
-## 🚀 Deploy
+Repo di `/opt/asyaikhoni`, container `asyaikhoni-app` di `127.0.0.1:8094`,
+database `asyaikhoni-db`. `.env` produksi berisi:
 
-Produksi jalan di VPS, bukan Vercel:
+```dotenv
+DATABASE_URL=postgres://asyaikhoni:...@db:5432/asyaikhoni
+BETTER_AUTH_URL=https://asyaikhoni.abuamar.online
+BETTER_AUTH_SECRET=<openssl rand -hex 32>
+ALLOW_SIGNUP=false
+UPLOAD_DIR=/app/uploads
+PORT=8094
+SITE_URL=https://asyaikhoni.abuamar.online
+POSTGRES_PASSWORD=<password kuat>
+```
 
-1. Push ke `main` di GitHub.
-2. Timer `pull-deploy.timer` di VPS menarik ref tiap 5 menit dan menjalankan `/opt/ops/bin/deploy-asyaikhoni.sh main` — pull, `bun install`, `bun run build`, swap atomik ke `/var/www/`, reload nginx, health check, notifikasi Telegram.
+Urutan deploy (di `/opt/asyaikhoni`):
 
-> GitHub Actions **tidak** dipakai: akun terkunci billing. Timer pull-based adalah penggantinya (lihat `/opt/ops/docs/README.md` di VPS). Deploy manual: `ssh vps-abuamar '/opt/ops/bin/deploy-asyaikhoni.sh main'`.
+```bash
+git fetch --depth=1 && git checkout main && git pull --ff-only
+docker compose -f docker-compose.prod.yml build app
+docker compose -f docker-compose.prod.yml up -d db
+docker compose -f docker-compose.prod.yml run --rm app bun run src/db/migrate.ts
+docker compose -f docker-compose.prod.yml up -d --force-recreate app
+curl -fsS http://127.0.0.1:8094/api/health
+```
 
-| Branch | Domain | Web root |
-|---|---|---|
-| `main` | [asyaikhoni.abuamar.online](https://asyaikhoni.abuamar.online) | `/var/www/asyaikhoni` |
+`--force-recreate` wajib: tag `:latest` tidak berubah, Compose tidak akan
+mengganti container bila hanya isi image yang berubah.
 
-Environment dev (`asyaikhoni-dev.abuamar.online`) sudah dihapus 2026-11-16 — vhost, cert, DNS, dan `/var/www/dev-asyaikhoni` tidak ada lagi.
+Impor santri sekali (PII tidak masuk image; mount dari host):
 
-API publik (`asyaikhoni-service.abuamar.online`) dilayani container `asyaikhoni-service` (Go + Postgres). CMS panel: [cms.abuamar.online](https://cms.abuamar.online). Manual: `bun run build` lalu upload `dist/`.
+```bash
+docker compose -f docker-compose.prod.yml run --rm \
+  -v /opt/asyaikhoni/seed/santri.json:/app/seed/santri.json \
+  app bun run src/db/seed.ts santri
+```
 
----
+### nginx
 
-<div align="center">
+```nginx
+server {
+    server_name asyaikhoni.abuamar.online;
 
-**بَارَكَ اللهُ فِيْكُمْ** — Made with ❤️ for PPTQ Asy-Syaikhoni
+    client_max_body_size 6m;
 
-</div>
+    location / {
+        proxy_pass http://127.0.0.1:8094;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+### Backup
+
+Daftarkan `asyaikhoni-db` di `/opt/ops/backup.sh`:
+
+```bash
+docker exec asyaikhoni-db pg_dump -U asyaikhoni asyaikhoni | gzip > "$DEST/asyaikhoni-$(date +%F).sql.gz"
+```
+
+Uji restore ke container scratch sebelum mengandalkannya.
+
+## Catatan keamanan
+
+- Server function admin selalu memanggil `requireAdminSession()`; guard route
+  hanya untuk UX.
+- `trustedOrigins` Better Auth dibatasi ke domain produksi + localhost.
+- Rate limit login aktif; share dibatasi 12 permintaan/menit per IP (per
+  instance).
+- NIK tidak dipakai sebagai kata kunci pencarian (menghindari PII di query log).
+- Dokumen sumber dan CSV/JSON santri tidak boleh masuk git.

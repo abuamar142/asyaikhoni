@@ -1,105 +1,112 @@
-# PRODUCT — PPTQ Asy-Syaikhoni
+# PRODUCT — Asy-Syaikhoni
 
-Landing + Khazanah Amalan (offline-first) untuk Pondok Pesantren Tahfidzul Qur'an Asy-Syaikhoni, Nganjuk.
+Landing, katalog amalan offline, dan panel admin dalam satu app TanStack Start.
+Menggantikan Vue landing + `asyaikhoni-service` (Go) + bagian Asy-Syaikhoni di
+CMS. Project lain di CMS tidak berubah.
 
-## Tech Stack
+## Stack
 
-- **Runtime:** Bun 1.4.0 (`packageManager: bun@1.4.0`, `bun.lock`)
-- **Frontend:** Vue 3.5 + Vite 7, TypeScript 5.8, Vue Router 4
-- **Style:** Tailwind CSS v4 (`@tailwindcss/postcss`, aspect-ratio/forms/typography), PostCSS, Fraunces + DM Sans
-- **Data:** `@tanstack/vue-query` + `query-persist` (localStorage `amalan-query-cache`, buster `v2`, 5m stale / 10m gc)
-- **Offline:** Dexie 4 (IndexedDB) + `vite-plugin-pwa` (autoUpdate, Workbox)
-- **Lain:** `lucide-vue-next`, `marked`, `dompurify`, `workbox-window`
+- **Framework:** TanStack Start 1.x (Vite 8, React 19, SSR + prerender)
+- **Data:** PostgreSQL 17, Drizzle ORM + Drizzle migrations
+- **Auth:** Better Auth 1.7 — email/password, cookie HttpOnly, plugin admin
+- **Offline:** Dexie 4 (`AsyaikhoniOfflineDB` v1), service worker
+- **UI:** Tailwind CSS v4, Fraunces/DM Sans/Amiri, lucide-react
+- **Runtime:** Bun 1.4 + srvx (Docker), nginx reverse proxy
 
 ## Arsitektur
 
-```
-src/
-  assets/main.css        # Tailwind base + global styles
-  components/
-    AmalanCard.vue       # card list/offline (bookmark, kategori pills)
-    FolderPicker.vue     # drill-down picker + breadcrumb
-    LyricRow.vue         # 1 baris lirik: Arab center • split, Latin italic
-    layout/AppHeader.vue, AppFooter.vue
-    sections/            # Hero, About, Programs, Facilities, Sejarah, Testimonials, Contact
-    ui/                   # BaseButton, BaseModal, PageHero, PaperCard, LyricRow, EmptyState, SearchInput, ConfirmDialog, ToastContainer
-  composables/
-    useAmalanQueries     # list + bySlug (ById/markdown removed exp-12)
-    useCategoryQueries   # list kategori
-    useOfflineAmalan     # IndexedDB CRUD + folder logic (detail + offline)
-    useOfflineSync       # removed — dead code
-    useBodyLock/useEsc   # modal a11y
-    useLatinToggle → useLyricSettings  # showLatin + fontSize + isDark
-    useDebouncedRef, useToast
-  utils/
-    localDb.ts           # Dexie v4 — saved_amalan &[amalan_id+folder_id], folders parent_id
-    lyric.ts             # toPlainLyrics, toSavedAmalanPayload, parseLegacyContent
-    folderTree.ts        # hasChildren, getFolderDepth/Path, buildBreadcrumb, collectDescendants
-    httpClient.ts        # ApiClient VITE_API_BASE_URL + data-unwrap
-    navigation.ts        # scrollToSection, handleCrossRouteNavigation
-    queryClient.ts
-  services/              # amalanService, categoryService, shareService (local + REST fallback)
-  views/ Home, Sejarah, AmalanList, AmalanDetail, AmalanOffline, AmalanSharePreview
-  router/index.ts        # /, /sejarah, /amalan, /amalan/koleksi, /amalan/share/:share_id, /amalan/:slug
-  data/ pondokData, sejarahData
+```mermaid
+flowchart TB
+  B["Browser<br/>publik + admin"] --> APP["asyaikhoni-app<br/>TanStack Start"]
+  APP --> PG[("Postgres<br/>amalans · kategoris · share_bundles<br/>santris · Better Auth")]
+  APP --> UP[("volume uploads<br/>ikon amalan")]
+  APP --> SW["/sw.js<br/>publik + asset saja"]
 ```
 
-## Reusable Components (canonical)
+Satu proses, satu database. Tidak ada REST layer terpisah: route loader
+memanggil server function, dan server function memakai Drizzle langsung.
 
-| Komponen | Lokasi | Pakai di |
-|----------|--------|----------|
-| **BaseButton** | `ui/BaseButton.vue` | semua CTA/pill (pill `rounded-full`, `h-10` md default, `!p-0` icon-square) |
-| **BaseModal** | `ui/BaseModal.vue` | FolderPicker, settings (Teleport, backdrop blur, Esc + focus trap) |
-| **PageHero** | `ui/PageHero.vue` | AmalanList, AmalanOffline (eyebrow, title/accent, arc, actions-left/right, stats-right) |
-| **PaperCard** | `ui/PaperCard.vue` | AmalanDetail (paper `#fdfcf8`, inner dotted border, dark variant) |
-| **LyricRow** | `LyricRow.vue` | AmalanDetail (Arab RTL center, `•` → split 2-col, Latin toggle) |
-| **AmalanCard** | `AmalanCard.vue` | AmalanList + AmalanOffline (kategori pills, bookmark corner) |
-| **FolderPicker** | `FolderPicker.vue` | AmalanDetail + AmalanOffline (breadcrumb, chevron drill-down) |
-| **EmptyState** | `ui/EmptyState.vue` | list/detail/offline (88px rounded-[22px] + amber dot) |
-| **SearchInput** | `ui/SearchInput.vue` | AmalanList toolbar |
-| **ConfirmDialog** | `ui/ConfirmDialog.vue` | AmalanOffline delete confirm |
-| **ToastContainer** | `ui/ToastContainer.vue` | global `useToast()` |
+## Route map
 
-## Utils & Composables
-
-- **lyric.ts** — `toPlainLyrics(rows)`, `toSavedAmalanPayload(src, lyrics, folderId)`, `parseLegacyContent(content)` (v1 JSON fallback).
-- **folderTree.ts** — `hasChildren`, `getFolderDepth`, `getFolderPath`, `buildBreadcrumb`, `collectDescendants` (BFS, cycle-safe).
-- **localDb.ts v4** — `MyDatabase` Dexie: `saved_amalan ++id, &[amalan_id+folder_id]` + `folders ++id, parent_id`; upgrades v1→v4 (lyrics migration, parent_id, dedupe compound key); helpers `ensureDbReady()`, `isIndexedDBAvailable()`.
-- **useOfflineAmalan(amalan, slug)** — `isSaved/localData/hasUpdate, allFolders, isSaving`, `loadFolders/checkStatus/saveToFolder/remove/update`.
-- **useBodyLock(isOpen)** / **useEsc(isOpen, onClose)** — scroll lock + Esc listener (watch + onBeforeUnmount).
-- **useLyricSettings** — `showLatin/toggleLatin` (via `useLatinToggle`), `fontSize/isDark` (+ increase/decrease/clamp 8–36), persist localStorage.
-
-## Dev / Build / Deploy
-
-```bash
-bun install          # install (bun.lock)
-bun run dev          # vite dev (http://localhost:5173)
-bun run build        # run-p type-check + vite build → dist/
-bun run build-only   # vite build saja
-bun run type-check   # vue-tsc --build
-bun run lint         # eslint . --fix
-bun run format       # prettier --write src/
-bun run preview      # vite preview
-```
-
-- **Env:** `VITE_API_BASE_URL` (lihat `.env.example`, lokal `.env.local` sudah `.gitignore`). Default `https://asyaikhoni-service.abuamar.online`.
-- **API:** REST API publik `asyaikhoni-service.abuamar.online` dilayani container `asyaikhoni-service` (Go + Postgres, port 8093). CMS panel: [cms.abuamar.online](https://cms.abuamar.online).
-- **PWA:** `VitePWA` autoUpdate, manifest `PPTQ Asy-Syaikhoni`, theme `#16a34a`, ikon PNG 192/512 (+ maskable), Workbox `globPatterns` + `runtimeCaching` google fonts CacheFirst 365d dan `api-cache` (hanya respons `application/json`), chunk `vendor`/`icons`.
-- **SSG:** `vite-ssg` prerender `/`, `/sejarah`, `/amalan`, tiap `/amalan/:slug` (slug dari API), sitemap + robots; `onFinished` menyaring slug yang sudah ter-render agar sitemap tidak duplikat.
-
-### Deploy produksi (VPS)
-
-Push ke `main` → GitHub Actions (`.github/workflows/deploy.yml`) → SSH ke VPS →
-`/opt/ops/bin/deploy-asyaikhoni.sh main`:
-
-1. `git fetch` + checkout/pull branch, `bun install --frozen-lockfile`, `bun run build`
-2. rsync `dist/` ke staging, lalu swap atomik ke `/var/www/asyaikhoni`
-3. `chown www-data`, `nginx -t`, reload, health check HTTPS, notifikasi Telegram
-
-| Branch | Web root | Domain |
+| Route | Rendering | Catatan |
 |---|---|---|
-| `main` | `/var/www/asyaikhoni` | `asyaikhoni.abuamar.online` |
-| `development` | `/var/www/dev-asyaikhoni` | `asyaikhoni-dev.abuamar.online` |
+| `/` | prerender | landing statis |
+| `/sejarah` | prerender | konten statis |
+| `/amalan` | SSR | search `q`, `kategori`, `page` |
+| `/amalan/$slug` | SSR | fallback Dexie saat offline |
+| `/amalan/koleksi` | client-only | Dexie, `noindex` |
+| `/amalan/share/$shareId` | SSR | bundle beku, `noindex` |
+| `/login` | SSR | `noindex`, redirect bila sudah admin |
+| `/admin/*` | SSR | guard `beforeLoad` + `requireAdminSession()` |
+| `/api/auth/$` | server route | handler Better Auth |
+| `/api/upload` | server route | admin only, ≤5 MB |
+| `/uploads/$file` | server route | serve file dengan cache immutable |
+| `/api/health` | server route | health check Docker/nginx |
+| `/sitemap.xml` | server route | slug diambil dari DB |
 
-API publik (`asyaikhoni-service.abuamar.online`) dan CMS panel (`cms.abuamar.online`) dikelola terpisah.
-Manual: `bun run build` lalu upload `dist/`.
+## Server functions
+
+| Modul | Fungsi | Akses |
+|---|---|---|
+| `server/santri.ts` | `listSantri`, `getSantri`, `createSantri`, `updateSantri`, `deleteSantri` | admin |
+| `server/amalan.ts` | `listAmalan`, `getAmalanBySlug`, `listAmalanAdmin`, `getAmalanAdmin`, `saveAmalan`, `deleteAmalan` | publik / admin |
+| `server/kategori.ts` | `listKategori`, `saveKategori`, `deleteKategori` | publik / admin |
+| `server/share.ts` | `createShare`, `getShare` | publik + rate limit |
+| `server/auth-fns.ts` | `getSession` | dipakai guard route |
+
+Aturan: setiap fungsi yang menyentuh data admin memanggil
+`requireAdminSession()` **di dalam handler**. Guard route hanya UX.
+
+## Skema database
+
+| Tabel | Kolom penting |
+|---|---|
+| `amalans` | `id`, `judul`, `slug` unik, `ringkasan`, `kategori`, `kategori_ids` jsonb, `ikon_url`, `urutan`, `aktif`, `content_version`, `lyrics` jsonb, `deleted_at` |
+| `kategoris` | `id`, `nama`, `slug` unik, `deskripsi` |
+| `share_bundles` | `id`, `public_share_id` unik (8 char), `title`, `items` jsonb (lirik dibekukan) |
+| `santris` | `id`, `program` (pptq/tpq), `nama`, `nik` unik nullable, lahir, orang tua, `no_hp`, `tahun_masuk`, `aktif`, `catatan`, `deleted_at` |
+| `user/session/account/verification` | dibuat Better Auth CLI |
+
+Lirik disimpan sebagai JSONB (`{arab, latin}`) — bukan tabel baris — karena
+selalu dibaca utuh per amalan dan ikut dibekukan di share bundle.
+
+## Auth
+
+- Email/password, `disableSignUp` kecuali `ALLOW_SIGNUP=true` saat bootstrap.
+- Admin plugin: `user.role` berisi `admin`.
+- Sesi 7 hari, `updateAge` 1 hari, rate limit global 20/menit.
+- `trustedOrigins` = domain produksi + localhost.
+- Akun pertama dibuat `bun run db:seed admin`; setelah itu sign-up dimatikan.
+
+## Offline & PWA
+
+- Dexie `AsyaikhoniOfflineDB` v1: `saved_amalan` (compound `[amalan_id+folder_id]`),
+  `folders` (nesting `parent_id`).
+- `/amalan/$slug` menangkap kegagalan loader lalu membaca Dexie berdasarkan slug.
+- Share saat offline membuat bundle di `localStorage` (`share_bundle:<id>`).
+- Service worker: network-first untuk navigasi, cache-first untuk asset;
+  `/admin`, `/login`, `/api`, `/uploads` dikecualikan agar PII tidak tersimpan.
+- `manifest.webmanifest`, ikon 192/512, fallback `/offline.html`.
+
+## SEO
+
+- `/` dan `/sejarah` diprerender saat build.
+- Halaman dari DB memakai SSR agar edit admin langsung terlihat (tanpa rebuild).
+- `head()` per route: title, description, canonical, OG.
+- `/sitemap.xml` membaca slug aktif; `robots.txt` melarang `/admin` dan `/api`.
+
+## Konvensi
+
+- Nama field mengikuti bahasa data lama (`judul`, `nik`, `no_hp`) agar impor
+  tidak perlu pemetaan; permukaan React memakai camelCase.
+- Error server function = `Error` dengan pesan Indonesia yang aman ditampilkan.
+- NIK/HP dinormalisasi di `lib/santri-validation.ts` dan diuji Vitest.
+- Soft delete untuk amalan dan santri; kategori dihapus permanen dan ditolak
+  bila masih dipakai.
+- Upload ikon disimpan di volume (`UPLOAD_DIR`), bukan database.
+
+## Deploy
+
+Detail perintah ada di README. Ringkasnya: build image Bun → migrate
+(`src/db/migrate.ts`) → `up -d --force-recreate` → health check
+`/api/health` → verifikasi digest image (jebakan tag `:latest`).
