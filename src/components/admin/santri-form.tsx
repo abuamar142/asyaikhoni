@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { useToast } from '@/components/providers'
 import { FormSection } from '@/components/admin/kit'
-import { Button, Field, Input, Select, Textarea } from '@/components/ui'
+import { Button, DatePicker, Field, Input, Select, Textarea } from '@/components/ui'
 import type { Gender, Program, Santri } from '@/lib/types'
 import { createSantri, updateSantri } from '@/server/santri'
 
@@ -62,6 +62,10 @@ export function SantriForm({
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
+    if (!values.nama.trim()) {
+      setError('Nama lengkap wajib diisi.')
+      return
+    }
     setBusy(true)
     setError(null)
     try {
@@ -99,7 +103,7 @@ export function SantriForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <FormSection title="Identitas" description="Data pokok santri.">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Program" htmlFor="program">
@@ -155,11 +159,11 @@ export function SantriForm({
             />
           </Field>
           <Field label="Tanggal lahir" htmlFor="tanggal_lahir">
-            <Input
+            <DatePicker
               id="tanggal_lahir"
-              type="date"
               value={values.tanggal_lahir}
-              onChange={(event) => set('tanggal_lahir', event.target.value)}
+              onChange={(next) => set('tanggal_lahir', next)}
+              defaultMonth={`${new Date().getFullYear() - 15}-01-01`}
             />
           </Field>
           <Field label="Jenis kelamin" htmlFor="jenis_kelamin">

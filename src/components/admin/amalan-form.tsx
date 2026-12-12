@@ -124,6 +124,10 @@ export function AmalanForm({
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
+    if (!values.judul.trim()) {
+      setError('Judul amalan wajib diisi.')
+      return
+    }
     setBusy(true)
     setError(null)
     try {
@@ -159,7 +163,7 @@ export function AmalanForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <FormSection title="Informasi" description="Tampil di katalog publik.">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Judul" htmlFor="judul">
@@ -266,7 +270,7 @@ export function AmalanForm({
               <ImagePlus className="h-5 w-5" aria-hidden="true" />
             </span>
           )}
-          <label className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-line bg-white px-3 text-xs font-semibold text-stone-700 hover:border-emerald-200">
+          <label className="inline-flex h-10 cursor-pointer items-center rounded-lg border border-line bg-white px-4 text-sm font-semibold text-stone-700 shadow-sm transition-colors hover:border-emerald-200 hover:bg-emerald-50 focus-within:ring-2 focus-within:ring-emerald-600/30">
             {uploading ? 'Mengunggah…' : 'Pilih gambar'}
             <input
               type="file"

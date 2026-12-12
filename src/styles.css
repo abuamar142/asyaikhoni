@@ -33,6 +33,29 @@ body {
   color: #064e3b;
 }
 
+/* Input angka memakai field biasa, bukan spinner bawaan browser: ukuran,
+   warna, dan fokusnya jadi sama dengan input teks lain. */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* Autofill Chrome mewarnai input kuning; samakan dengan permukaan form. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1c1917;
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  caret-color: #1c1917;
+  transition: background-color 9999s ease-out;
+}
+
 .arabic {
   font-family: var(--font-arabic);
   direction: rtl;
