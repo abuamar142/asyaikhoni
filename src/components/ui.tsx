@@ -577,13 +577,27 @@ export function DatePicker({
       setOpen(false)
     }
     const onReflow = () => setOpen(false)
+    /**
+     * Gulir halaman saat kalender terbuka tidak menutupnya: posisi kalender
+     * dihitung ulang mengikuti trigger. Hanya ditutup bila trigger keluar
+     * layar. Tanpa ini, gulir halus sesaat setelah trigger diklik (misalnya
+     * dari scrollTo) langsung menutup kalender yang baru dibuka.
+     */
+    const onScroll = () => {
+      const rect = triggerRef.current?.getBoundingClientRect()
+      if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) {
+        setOpen(false)
+        return
+      }
+      place()
+    }
     document.addEventListener('pointerdown', onPointerDown, true)
     window.addEventListener('resize', onReflow)
-    window.addEventListener('scroll', onReflow, true)
+    window.addEventListener('scroll', onScroll, true)
     return () => {
       document.removeEventListener('pointerdown', onPointerDown, true)
       window.removeEventListener('resize', onReflow)
-      window.removeEventListener('scroll', onReflow, true)
+      window.removeEventListener('scroll', onScroll, true)
     }
   }, [open])
 

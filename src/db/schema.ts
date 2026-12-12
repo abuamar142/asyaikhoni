@@ -124,6 +124,48 @@ export const santris = pgTable(
   ],
 )
 
+export type PendaftaranStatus = 'baru' | 'disetujui' | 'ditolak'
+
+/**
+ * Pendaftaran santri dari form publik. Tabel terpisah dari `santris` supaya
+ * endpoint publik tidak pernah menulis ke data admin, dan supaya setiap
+ * pendaftaran punya jejak tinjauan (status, kode, peninjau).
+ */
+export const pendaftaranSantri = pgTable(
+  'pendaftaran_santri',
+  {
+    id: text('id').primaryKey(),
+    kode: text('kode').notNull(),
+    program: text('program').$type<Program>().notNull(),
+    nama: text('nama').notNull(),
+    nik: text('nik'),
+    tempatLahir: text('tempat_lahir').notNull().default(''),
+    tanggalLahir: text('tanggal_lahir'),
+    jenisKelamin: text('jenis_kelamin').$type<Gender>(),
+    ayahNama: text('ayah_nama').notNull().default(''),
+    ayahStatus: text('ayah_status').notNull().default(''),
+    ibuNama: text('ibu_nama').notNull().default(''),
+    ibuStatus: text('ibu_status').notNull().default(''),
+    noHp: text('no_hp').notNull().default(''),
+    catatan: text('catatan').notNull().default(''),
+    status: text('status').$type<PendaftaranStatus>().notNull().default('baru'),
+    catatanAdmin: text('catatan_admin').notNull().default(''),
+    santriId: text('santri_id').references(() => santris.id),
+    reviewedBy: text('reviewed_by'),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('pendaftaran_santri_kode_key').on(t.kode),
+    uniqueIndex('pendaftaran_santri_nik_key')
+      .on(t.nik)
+      .where(sql`${t.nik} is not null and ${t.status} <> 'ditolak'`),
+    index('idx_pendaftaran_status').on(t.status, t.createdAt),
+    index('idx_pendaftaran_hp').on(t.noHp),
+  ],
+)
+
 export type Amalan = typeof amalans.$inferSelect
 export type Kategori = typeof kategoris.$inferSelect
 export type Santri = typeof santris.$inferSelect

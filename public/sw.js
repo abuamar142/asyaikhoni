@@ -57,6 +57,7 @@ function isPrivate(url) {
   return (
     url.pathname.startsWith('/admin') ||
     url.pathname.startsWith('/login') ||
+    url.pathname.startsWith('/daftar') ||
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/uploads/')
   )

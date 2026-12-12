@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router'
 import {
   BookOpen,
+  ClipboardList,
   ExternalLink,
   GraduationCap,
   LogOut,
@@ -20,6 +21,7 @@ import { useEffect, useState } from 'react'
 
 import { authClient } from '@/lib/auth-client'
 import { getSession } from '@/server/auth-fns'
+import { countPendaftaranBaru } from '@/server/pendaftaran'
 import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/admin')({
@@ -29,6 +31,10 @@ export const Route = createFileRoute('/admin')({
       throw redirect({ to: '/login', search: { redirect: location.href } })
     }
     return { session }
+  },
+  loader: async () => {
+    const { count } = await countPendaftaranBaru()
+    return { pendaftaranBaru: count }
   },
   head: () => ({
     meta: [
@@ -44,7 +50,10 @@ type NavItem = { to: string; label: string; icon: LucideIcon }
 const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Data',
-    items: [{ to: '/admin/santri', label: 'Santri', icon: GraduationCap }],
+    items: [
+      { to: '/admin/pendaftaran', label: 'Pendaftaran', icon: ClipboardList },
+      { to: '/admin/santri', label: 'Santri', icon: GraduationCap },
+    ],
   },
   {
     label: 'Katalog amalan',
@@ -61,9 +70,11 @@ function isActive(pathname: string, to: string) {
 
 function NavList({
   pathname,
+  pending,
   onNavigate,
 }: {
   pathname: string
+  pending: number
   onNavigate?: () => void
 }) {
   return (
@@ -96,11 +107,16 @@ function NavList({
                     <Icon
                       className={cn(
                         'h-4 w-4 shrink-0',
-                       active ? 'text-amber-300' : 'text-emerald-100/60 group-hover:text-emerald-50/90',
+                        active ? 'text-amber-300' : 'text-emerald-100/60 group-hover:text-emerald-50/90',
                       )}
                       aria-hidden="true"
                     />
                     {item.label}
+                    {item.to === '/admin/pendaftaran' && pending > 0 ? (
+                      <span className="ml-auto rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] leading-none font-bold text-emerald-950">
+                        {pending > 99 ? '99+' : pending}
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               )
@@ -184,6 +200,7 @@ function Brand({ compact }: { compact?: boolean }) {
 
 function AdminLayout() {
   const context = Route.useRouteContext()
+  const { pendaftaranBaru } = Route.useLoaderData()
   const navigate = useNavigate()
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const [navOpen, setNavOpen] = useState(false)
@@ -224,7 +241,7 @@ function AdminLayout() {
 
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col bg-ink lg:flex">
         <Brand />
-        <NavList pathname={pathname} />
+        <NavList pathname={pathname} pending={pendaftaranBaru} />
         <SidebarFooter email={email} onLogout={handleLogout} />
       </aside>
 
@@ -266,7 +283,11 @@ function AdminLayout() {
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <NavList pathname={pathname} onNavigate={() => setNavOpen(false)} />
+            <NavList
+              pathname={pathname}
+              pending={pendaftaranBaru}
+              onNavigate={() => setNavOpen(false)}
+            />
             <SidebarFooter
               email={email}
               onLogout={handleLogout}

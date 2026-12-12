@@ -53,14 +53,12 @@ export function Hero() {
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600">{pondok.description}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href={pondok.social.whatsapp}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/daftar"
               className="inline-flex h-11 items-center rounded-lg bg-emerald-700 px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
             >
               Daftar Santri Baru
-            </a>
+            </Link>
             <Link
               to="/amalan"
               className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-6 text-sm font-semibold text-stone-700 shadow-sm transition-colors hover:border-emerald-200 hover:bg-emerald-50"

@@ -28,7 +28,7 @@ export const Route = createFileRoute('/sitemap.xml')({
           .where(and(eq(amalans.aktif, true), isNull(amalans.deletedAt)))
           .orderBy(asc(amalans.slug))
 
-        const staticPaths = ['/', '/sejarah', '/amalan', '/amalan/koleksi']
+        const staticPaths = ['/', '/sejarah', '/daftar', '/amalan', '/amalan/koleksi']
         const urls = [
           ...staticPaths.map((path) => ({ loc: `${SITE}${path}`, lastmod: undefined })),
           ...rows.map((row) => ({

@@ -53,6 +53,30 @@ export type Santri = {
   updatedAt: string
 }
 
+export type PendaftaranStatus = 'baru' | 'disetujui' | 'ditolak'
+
+export type Pendaftaran = {
+  id: string
+  kode: string
+  program: Program
+  nama: string
+  nik: string | null
+  tempatLahir: string
+  tanggalLahir: string | null
+  jenisKelamin: Gender | null
+  ayahNama: string
+  ayahStatus: string
+  ibuNama: string
+  ibuStatus: string
+  noHp: string
+  catatan: string
+  status: PendaftaranStatus
+  catatanAdmin: string
+  santriId: string | null
+  createdAt: string
+  reviewedAt: string | null
+}
+
 export type ShareItemView = {
   id: string
   amalan_id: string

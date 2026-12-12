@@ -51,14 +51,12 @@ export function SiteHeader() {
           )}
         </div>
 
-        <a
-          href={pondok.social.whatsapp}
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          to="/daftar"
           className="hidden h-10 items-center rounded-lg bg-emerald-700 px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800 lg:inline-flex"
         >
           Daftar Sekarang
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -88,14 +86,13 @@ export function SiteHeader() {
               {item.name}
             </Link>
           ))}
-          <a
-            href={pondok.social.whatsapp}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/daftar"
+            onClick={() => setOpen(false)}
             className="mt-2 flex h-10 items-center justify-center rounded-lg bg-emerald-700 text-sm font-semibold text-white"
           >
             Daftar Sekarang
-          </a>
+          </Link>
         </div>
       </div>
     </header>

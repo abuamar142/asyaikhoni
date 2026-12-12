@@ -11,12 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as DaftarRouteImport } from './routes/daftar'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as SejarahRouteImport } from './routes/sejarah'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAmalanRouteImport } from './routes/admin/amalan'
 import { Route as AdminKategoriRouteImport } from './routes/admin/kategori'
+import { Route as AdminPendaftaranRouteImport } from './routes/admin/pendaftaran'
 import { Route as AdminSantriRouteImport } from './routes/admin/santri'
 import { Route as AmalanIndexRouteImport } from './routes/amalan/index'
 import { Route as AmalanSlugRouteImport } from './routes/amalan/$slug'
@@ -35,6 +37,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DaftarRoute = DaftarRouteImport.update({
+  id: '/daftar',
+  path: '/daftar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -65,6 +72,11 @@ const AdminAmalanRoute = AdminAmalanRouteImport.update({
 const AdminKategoriRoute = AdminKategoriRouteImport.update({
   id: '/kategori',
   path: '/kategori',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPendaftaranRoute = AdminPendaftaranRouteImport.update({
+  id: '/pendaftaran',
+  path: '/pendaftaran',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminSantriRoute = AdminSantriRouteImport.update({
@@ -116,11 +128,13 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/daftar': typeof DaftarRoute
   '/login': typeof LoginRoute
   '/sejarah': typeof SejarahRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/amalan': typeof AdminAmalanRoute
   '/admin/kategori': typeof AdminKategoriRoute
+  '/admin/pendaftaran': typeof AdminPendaftaranRoute
   '/admin/santri': typeof AdminSantriRoute
   '/amalan/$slug': typeof AmalanSlugRoute
   '/amalan/koleksi': typeof AmalanKoleksiRoute
@@ -134,11 +148,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/daftar': typeof DaftarRoute
   '/login': typeof LoginRoute
   '/sejarah': typeof SejarahRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/amalan': typeof AdminAmalanRoute
   '/admin/kategori': typeof AdminKategoriRoute
+  '/admin/pendaftaran': typeof AdminPendaftaranRoute
   '/admin/santri': typeof AdminSantriRoute
   '/amalan/$slug': typeof AmalanSlugRoute
   '/amalan/koleksi': typeof AmalanKoleksiRoute
@@ -154,11 +170,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/daftar': typeof DaftarRoute
   '/login': typeof LoginRoute
   '/sejarah': typeof SejarahRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/amalan': typeof AdminAmalanRoute
   '/admin/kategori': typeof AdminKategoriRoute
+  '/admin/pendaftaran': typeof AdminPendaftaranRoute
   '/admin/santri': typeof AdminSantriRoute
   '/amalan/$slug': typeof AmalanSlugRoute
   '/amalan/koleksi': typeof AmalanKoleksiRoute
@@ -175,11 +193,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/daftar'
     | '/login'
     | '/sejarah'
     | '/sitemap.xml'
     | '/admin/amalan'
     | '/admin/kategori'
+    | '/admin/pendaftaran'
     | '/admin/santri'
     | '/amalan/$slug'
     | '/amalan/koleksi'
@@ -193,11 +213,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/daftar'
     | '/login'
     | '/sejarah'
     | '/sitemap.xml'
     | '/admin/amalan'
     | '/admin/kategori'
+    | '/admin/pendaftaran'
     | '/admin/santri'
     | '/amalan/$slug'
     | '/amalan/koleksi'
@@ -212,11 +234,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/daftar'
     | '/login'
     | '/sejarah'
     | '/sitemap.xml'
     | '/admin/amalan'
     | '/admin/kategori'
+    | '/admin/pendaftaran'
     | '/admin/santri'
     | '/amalan/$slug'
     | '/amalan/koleksi'
@@ -232,6 +256,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  DaftarRoute: typeof DaftarRoute
   LoginRoute: typeof LoginRoute
   SejarahRoute: typeof SejarahRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -259,6 +284,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/daftar': {
+      id: '/daftar'
+      path: '/daftar'
+      fullPath: '/daftar'
+      preLoaderRoute: typeof DaftarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -301,6 +333,13 @@ declare module '@tanstack/react-router' {
       path: '/kategori'
       fullPath: '/admin/kategori'
       preLoaderRoute: typeof AdminKategoriRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pendaftaran': {
+      id: '/admin/pendaftaran'
+      path: '/pendaftaran'
+      fullPath: '/admin/pendaftaran'
+      preLoaderRoute: typeof AdminPendaftaranRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/santri': {
@@ -372,6 +411,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminAmalanRoute: typeof AdminAmalanRoute
   AdminKategoriRoute: typeof AdminKategoriRoute
+  AdminPendaftaranRoute: typeof AdminPendaftaranRoute
   AdminSantriRoute: typeof AdminSantriRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -379,6 +419,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAmalanRoute: AdminAmalanRoute,
   AdminKategoriRoute: AdminKategoriRoute,
+  AdminPendaftaranRoute: AdminPendaftaranRoute,
   AdminSantriRoute: AdminSantriRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -388,6 +429,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  DaftarRoute: DaftarRoute,
   LoginRoute: LoginRoute,
   SejarahRoute: SejarahRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
