@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { useToast } from '@/components/providers'
+import { FormSection } from '@/components/admin/kit'
 import { Button, Field, Input, Select, Textarea } from '@/components/ui'
 import type { Gender, Program, Santri } from '@/lib/types'
 import { createSantri, updateSantri } from '@/server/santri'
@@ -99,80 +100,82 @@ export function SantriForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Program" htmlFor="program">
-          <Select
-            id="program"
-            value={values.program}
-            onChange={(event) => set('program', event.target.value as Program)}
-          >
-            <option value="pptq">PPTQ (mondok)</option>
-            <option value="tpq">TPQ (belajar)</option>
-          </Select>
-        </Field>
-        <Field label="Status" htmlFor="aktif">
-          <Select
-            id="aktif"
-            value={values.aktif ? 'true' : 'false'}
-            onChange={(event) => set('aktif', event.target.value === 'true')}
-          >
-            <option value="true">Aktif</option>
-            <option value="false">Tidak aktif / alumni</option>
-          </Select>
-        </Field>
-      </div>
+      <FormSection title="Identitas" description="Data pokok santri.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Program" htmlFor="program">
+            <Select
+              id="program"
+              value={values.program}
+              onChange={(event) => set('program', event.target.value as Program)}
+            >
+              <option value="pptq">PPTQ (mondok)</option>
+              <option value="tpq">TPQ (belajar)</option>
+            </Select>
+          </Field>
+          <Field label="Status" htmlFor="aktif">
+            <Select
+              id="aktif"
+              value={values.aktif ? 'true' : 'false'}
+              onChange={(event) => set('aktif', event.target.value === 'true')}
+            >
+              <option value="true">Aktif</option>
+              <option value="false">Tidak aktif / alumni</option>
+            </Select>
+          </Field>
+        </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Nama lengkap" htmlFor="nama">
-          <Input
-            id="nama"
-            value={values.nama}
-            onChange={(event) => set('nama', event.target.value)}
-            required
-          />
-        </Field>
-        <Field label="NIK" htmlFor="nik" hint="16 digit. Boleh dikosongkan bila belum ada.">
-          <Input
-            id="nik"
-            inputMode="numeric"
-            value={values.nik}
-            onChange={(event) => set('nik', event.target.value)}
-            placeholder="3518xxxxxxxxxxxx"
-          />
-        </Field>
-      </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Nama lengkap" htmlFor="nama">
+            <Input
+              id="nama"
+              value={values.nama}
+              onChange={(event) => set('nama', event.target.value)}
+              required
+            />
+          </Field>
+          <Field label="NIK" htmlFor="nik" hint="16 digit. Boleh dikosongkan bila belum ada.">
+            <Input
+              id="nik"
+              inputMode="numeric"
+              value={values.nik}
+              onChange={(event) => set('nik', event.target.value)}
+              placeholder="3518xxxxxxxxxxxx"
+            />
+          </Field>
+        </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Field label="Tempat lahir" htmlFor="tempat_lahir">
-          <Input
-            id="tempat_lahir"
-            value={values.tempat_lahir}
-            onChange={(event) => set('tempat_lahir', event.target.value)}
-          />
-        </Field>
-        <Field label="Tanggal lahir" htmlFor="tanggal_lahir">
-          <Input
-            id="tanggal_lahir"
-            type="date"
-            value={values.tanggal_lahir}
-            onChange={(event) => set('tanggal_lahir', event.target.value)}
-          />
-        </Field>
-        <Field label="Jenis kelamin" htmlFor="jenis_kelamin">
-          <Select
-            id="jenis_kelamin"
-            value={values.jenis_kelamin}
-            onChange={(event) => set('jenis_kelamin', event.target.value as FormState['jenis_kelamin'])}
-          >
-            <option value="">Belum diisi</option>
-            <option value="L">Laki-laki</option>
-            <option value="P">Perempuan</option>
-          </Select>
-        </Field>
-      </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label="Tempat lahir" htmlFor="tempat_lahir">
+            <Input
+              id="tempat_lahir"
+              value={values.tempat_lahir}
+              onChange={(event) => set('tempat_lahir', event.target.value)}
+            />
+          </Field>
+          <Field label="Tanggal lahir" htmlFor="tanggal_lahir">
+            <Input
+              id="tanggal_lahir"
+              type="date"
+              value={values.tanggal_lahir}
+              onChange={(event) => set('tanggal_lahir', event.target.value)}
+            />
+          </Field>
+          <Field label="Jenis kelamin" htmlFor="jenis_kelamin">
+            <Select
+              id="jenis_kelamin"
+              value={values.jenis_kelamin}
+              onChange={(event) => set('jenis_kelamin', event.target.value as FormState['jenis_kelamin'])}
+            >
+              <option value="">Belum diisi</option>
+              <option value="L">Laki-laki</option>
+              <option value="P">Perempuan</option>
+            </Select>
+          </Field>
+        </div>
 
-      <fieldset className="rounded-xl border border-line bg-paper p-4">
-        <legend className="px-1 text-xs font-semibold text-stone-700">Orang tua</legend>
+      </FormSection>
+
+      <FormSection title="Orang tua" description="Wali dan statusnya.">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Nama ayah" htmlFor="ayah_nama">
             <Input
@@ -213,40 +216,42 @@ export function SantriForm({
             </Select>
           </Field>
         </div>
-      </fieldset>
+      </FormSection>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Field label="No. HP" htmlFor="no_hp" hint="Ditampilkan sebagai 08xx-xxxx-xxxx.">
-          <Input
-            id="no_hp"
-            inputMode="tel"
-            value={values.no_hp}
-            onChange={(event) => set('no_hp', event.target.value)}
-            placeholder="0812-3456-7890"
+      <FormSection title="Administrasi" description="Kontak dan masa belajar.">
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label="No. HP" htmlFor="no_hp" hint="Ditampilkan sebagai 08xx-xxxx-xxxx.">
+            <Input
+              id="no_hp"
+              inputMode="tel"
+              value={values.no_hp}
+              onChange={(event) => set('no_hp', event.target.value)}
+              placeholder="0812-3456-7890"
+            />
+          </Field>
+          <Field label="Mulai mondok / belajar" htmlFor="tahun_masuk">
+            <Input
+              id="tahun_masuk"
+              type="number"
+              min={1990}
+              max={2100}
+              value={values.tahun_masuk}
+              onChange={(event) => set('tahun_masuk', event.target.value)}
+              placeholder="2023"
+            />
+          </Field>
+        </div>
+
+        <Field label="Catatan" htmlFor="catatan">
+          <Textarea
+            id="catatan"
+            rows={3}
+            value={values.catatan}
+            onChange={(event) => set('catatan', event.target.value)}
+            placeholder="Data yang masih perlu dikonfirmasi, dsb."
           />
         </Field>
-        <Field label="Mulai mondok / belajar" htmlFor="tahun_masuk">
-          <Input
-            id="tahun_masuk"
-            type="number"
-            min={1990}
-            max={2100}
-            value={values.tahun_masuk}
-            onChange={(event) => set('tahun_masuk', event.target.value)}
-            placeholder="2023"
-          />
-        </Field>
-      </div>
-
-      <Field label="Catatan" htmlFor="catatan">
-        <Textarea
-          id="catatan"
-          rows={3}
-          value={values.catatan}
-          onChange={(event) => set('catatan', event.target.value)}
-          placeholder="Data yang masih perlu dikonfirmasi, dsb."
-        />
-      </Field>
+      </FormSection>
 
       {error ? (
         <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>

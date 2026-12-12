@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router'
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Tags, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
+import { PageHeader, Panel, RowAction } from '@/components/admin/kit'
 import { useToast } from '@/components/providers'
 import { Button, ConfirmDialog, EmptyState, Field, Input, Modal, Textarea } from '@/components/ui'
 import type { Kategori } from '@/lib/types'
@@ -74,58 +75,78 @@ function KategoriAdminPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold text-ink">Kategori amalan</h1>
-          <p className="mt-1 text-xs text-stone-500">
-            {categories.length} kategori. Kategori yang masih dipakai amalan tidak bisa dihapus.
-          </p>
-        </div>
-        <Button onClick={() => openEdit(null)}>
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          Kategori baru
-        </Button>
-      </div>
+      <PageHeader
+        title="Kategori amalan"
+        description={`${categories.length} kategori. Kategori yang masih dipakai amalan tidak bisa dihapus.`}
+        actions={
+          <Button onClick={() => openEdit(null)}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Kategori baru
+          </Button>
+        }
+      />
 
       {categories.length === 0 ? (
-        <EmptyState title="Belum ada kategori" action={<Button onClick={() => openEdit(null)}>Buat kategori</Button>} />
+        <EmptyState
+          icon={<Tags className="h-5 w-5" aria-hidden="true" />}
+          title="Belum ada kategori"
+          description="Kategori dipakai untuk mengelompokkan amalan di katalog publik."
+          action={<Button onClick={() => openEdit(null)}>Buat kategori</Button>}
+        />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-line bg-stone-50 text-[11px] tracking-wide text-stone-500 uppercase">
-              <tr>
-                <th className="px-4 py-3 font-semibold">Nama</th>
-                <th className="px-4 py-3 font-semibold">Slug</th>
-                <th className="px-4 py-3 font-semibold">Deskripsi</th>
-                <th className="px-4 py-3 text-right font-semibold">Aksi</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-100">
-              {categories.map((category) => (
-                <tr key={category.id} className="hover:bg-stone-50/60">
-                  <td className="px-4 py-3 font-semibold text-stone-800">{category.nama}</td>
-                  <td className="px-4 py-3 font-mono text-xs text-stone-500">{category.slug}</td>
-                  <td className="px-4 py-3 text-xs text-stone-500">{category.deskripsi || '—'}</td>
-                  <td className="px-4 py-3">
-                    <div className="flex justify-end gap-1">
-                      <Button variant="ghost" size="sm" onClick={() => openEdit(category)} aria-label={`Edit ${category.nama}`}>
-                        <Pencil className="h-3.5 w-3.5" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setPendingDelete(category)}
-                        aria-label={`Hapus ${category.nama}`}
-                      >
-                        <Trash2 className="h-3.5 w-3.5 text-red-500" />
-                      </Button>
-                    </div>
-                  </td>
+        <Panel>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-[13px]">
+              <caption className="sr-only">Daftar kategori amalan, {categories.length} baris.</caption>
+              <thead className="border-b border-line bg-admin-head text-[10.5px] font-semibold tracking-[0.08em] text-stone-500 uppercase">
+                <tr>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">
+                    Nama
+                  </th>
+                  <th scope="col" className="hidden px-4 py-2.5 font-semibold sm:table-cell">
+                    Slug
+                  </th>
+                  <th scope="col" className="hidden px-4 py-2.5 font-semibold md:table-cell">
+                    Deskripsi
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-right font-semibold">
+                    <span className="sr-only">Aksi</span>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-stone-100">
+                {categories.map((category) => (
+                  <tr key={category.id} className="transition-colors hover:bg-admin-head/70">
+                    <td className="px-4 py-3 font-semibold text-stone-800">{category.nama}</td>
+                    <td className="hidden px-4 py-3 font-mono text-xs text-stone-500 sm:table-cell">
+                      {category.slug}
+                    </td>
+                    <td className="hidden max-w-[52ch] px-4 py-3 text-xs leading-relaxed text-stone-500 md:table-cell">
+                      {category.deskripsi || '—'}
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="flex justify-end gap-0.5">
+                        <RowAction
+                          label={`Edit ${category.nama}`}
+                          onClick={() => openEdit(category)}
+                        >
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                        </RowAction>
+                        <RowAction
+                          label={`Hapus ${category.nama}`}
+                          tone="danger"
+                          onClick={() => setPendingDelete(category)}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </RowAction>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
       )}
 
       <Modal
@@ -155,11 +176,15 @@ function KategoriAdminPage() {
               id="deskripsi"
               rows={3}
               value={form.deskripsi}
-              onChange={(event) => setForm((prev) => ({ ...prev, deskripsi: event.target.value }))}
+              onChange={(event) =>
+                setForm((prev) => ({ ...prev, deskripsi: event.target.value }))
+              }
             />
           </Field>
           {error ? (
-            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>
+            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+              {error}
+            </p>
           ) : null}
           <div className="flex justify-end gap-2 border-t border-line pt-4">
             <Button variant="secondary" onClick={() => setEditing(undefined)} disabled={busy}>

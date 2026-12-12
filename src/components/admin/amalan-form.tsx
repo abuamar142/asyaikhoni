@@ -2,6 +2,7 @@ import { ImagePlus, Plus, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
 import { useToast } from '@/components/providers'
+import { FormSection } from '@/components/admin/kit'
 import { Button, Field, Input, Select, Textarea } from '@/components/ui'
 import type { Amalan, Kategori } from '@/lib/types'
 import { slugify } from '@/lib/utils'
@@ -159,94 +160,98 @@ export function AmalanForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Judul" htmlFor="judul">
-          <Input
-            id="judul"
-            value={values.judul}
-            onChange={(event) => handleJudul(event.target.value)}
-            required
-          />
-        </Field>
-        <Field label="Slug" htmlFor="slug" hint="Dipakai di URL /amalan/{slug}.">
-          <Input
-            id="slug"
-            value={values.slug}
-            onChange={(event) => {
-              setSlugTouched(true)
-              set('slug', event.target.value)
-            }}
-            placeholder="otomatis-dari-judul"
-          />
-        </Field>
-      </div>
-
-      <Field label="Ringkasan" htmlFor="ringkasan">
-        <Textarea
-          id="ringkasan"
-          rows={2}
-          value={values.ringkasan}
-          onChange={(event) => set('ringkasan', event.target.value)}
-        />
-      </Field>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Field label="Urutan" htmlFor="urutan" hint="Kecil tampil lebih dulu.">
-          <Input
-            id="urutan"
-            type="number"
-            min={0}
-            value={values.urutan}
-            onChange={(event) => set('urutan', event.target.value)}
-          />
-        </Field>
-        <Field label="Status" htmlFor="aktif">
-          <Select
-            id="aktif"
-            value={values.aktif ? 'true' : 'false'}
-            onChange={(event) => set('aktif', event.target.value === 'true')}
-          >
-            <option value="true">Tampil di situs</option>
-            <option value="false">Draft / disembunyikan</option>
-          </Select>
-        </Field>
-        <Field label="Label kategori" htmlFor="kategori">
-          <Input
-            id="kategori"
-            value={values.kategori}
-            onChange={(event) => set('kategori', event.target.value)}
-            placeholder="Sholawat"
-          />
-        </Field>
-      </div>
-
-      <Field label="Kategori">
-        <div className="flex flex-wrap gap-1.5">
-          {categories.map((category) => {
-            const active = values.kategoriIds.includes(category.id)
-            return (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => toggleKategori(category.id)}
-                aria-pressed={active}
-                className={
-                  active
-                    ? 'rounded-full border border-emerald-700 bg-emerald-700 px-3 py-1 text-xs font-medium text-white'
-                    : 'rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:border-emerald-200'
-                }
-              >
-                {category.nama}
-              </button>
-            )
-          })}
-          {categories.length === 0 ? (
-            <p className="text-xs text-stone-500">Belum ada kategori. Buat di menu Kategori.</p>
-          ) : null}
+      <FormSection title="Informasi" description="Tampil di katalog publik.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Judul" htmlFor="judul">
+            <Input
+              id="judul"
+              value={values.judul}
+              onChange={(event) => handleJudul(event.target.value)}
+              required
+            />
+          </Field>
+          <Field label="Slug" htmlFor="slug" hint="Dipakai di URL /amalan/{slug}.">
+            <Input
+              id="slug"
+              value={values.slug}
+              onChange={(event) => {
+                setSlugTouched(true)
+                set('slug', event.target.value)
+              }}
+              placeholder="otomatis-dari-judul"
+            />
+          </Field>
         </div>
-      </Field>
 
-      <div className="rounded-xl border border-line bg-paper p-4">
+        <Field label="Ringkasan" htmlFor="ringkasan">
+          <Textarea
+            id="ringkasan"
+            rows={2}
+            value={values.ringkasan}
+            onChange={(event) => set('ringkasan', event.target.value)}
+          />
+        </Field>
+      </FormSection>
+
+      <FormSection title="Klasifikasi" description="Urutan dan kategori.">
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label="Urutan" htmlFor="urutan" hint="Kecil tampil lebih dulu.">
+            <Input
+              id="urutan"
+              type="number"
+              min={0}
+              value={values.urutan}
+              onChange={(event) => set('urutan', event.target.value)}
+            />
+          </Field>
+          <Field label="Status" htmlFor="aktif">
+            <Select
+              id="aktif"
+              value={values.aktif ? 'true' : 'false'}
+              onChange={(event) => set('aktif', event.target.value === 'true')}
+            >
+              <option value="true">Tampil di situs</option>
+              <option value="false">Draft / disembunyikan</option>
+            </Select>
+          </Field>
+          <Field label="Label kategori" htmlFor="kategori">
+            <Input
+              id="kategori"
+              value={values.kategori}
+              onChange={(event) => set('kategori', event.target.value)}
+              placeholder="Sholawat"
+            />
+          </Field>
+        </div>
+
+        <Field label="Kategori">
+          <div className="flex flex-wrap gap-1.5">
+            {categories.map((category) => {
+              const active = values.kategoriIds.includes(category.id)
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => toggleKategori(category.id)}
+                  aria-pressed={active}
+                  className={
+                    active
+                      ? 'rounded-full border border-emerald-700 bg-emerald-700 px-3 py-1 text-xs font-medium text-white'
+                      : 'rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:border-emerald-200'
+                  }
+                >
+                  {category.nama}
+                </button>
+              )
+            })}
+            {categories.length === 0 ? (
+              <p className="text-xs text-stone-500">Belum ada kategori. Buat di menu Kategori.</p>
+            ) : null}
+          </div>
+        </Field>
+      </FormSection>
+
+      <div className="border-t border-line pt-5">
         <p className="text-xs font-semibold text-stone-700">Ikon</p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           {values.ikonUrl ? (
@@ -282,7 +287,7 @@ export function AmalanForm({
         </div>
       </div>
 
-      <div className="rounded-xl border border-line bg-paper p-4">
+      <div className="border-t border-line pt-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold text-stone-700">Lirik</p>

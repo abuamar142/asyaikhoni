@@ -9,6 +9,7 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from 'react'
+import { Inbox, X } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
@@ -193,18 +194,22 @@ export function EmptyState({
   title,
   description,
   action,
+  icon,
 }: {
   title: string
   description?: string
   action?: ReactNode
+  icon?: ReactNode
 }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white/60 px-6 py-14 text-center">
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
-        ✦
+      <div className="mb-3 grid h-11 w-11 place-items-center rounded-xl border border-line bg-white text-stone-400">
+        {icon ?? <Inbox className="h-5 w-5" aria-hidden="true" />}
       </div>
       <p className="text-sm font-semibold text-stone-800">{title}</p>
-      {description ? <p className="mt-1 max-w-sm text-xs text-stone-500">{description}</p> : null}
+      {description ? (
+        <p className="mt-1 max-w-[38ch] text-xs leading-relaxed text-stone-500">{description}</p>
+      ) : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
   )
@@ -298,15 +303,20 @@ export function Modal({
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          'max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl border border-line bg-white shadow-2xl outline-none sm:rounded-2xl',
+          'admin-pop max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl border border-line bg-white shadow-2xl outline-none sm:rounded-2xl',
           wide ? 'sm:max-w-3xl' : 'sm:max-w-lg',
         )}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-white/95 px-5 py-3.5 backdrop-blur">
-          <h2 className="text-sm font-semibold text-stone-900">{title}</h2>
-          <Button variant="ghost" size="sm" onClick={onClose} aria-label="Tutup">
-            ✕
-          </Button>
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-white/95 px-5 py-3 backdrop-blur">
+          <h2 className="text-[14px] font-semibold text-stone-900">{title}</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup"
+            className="grid h-8 w-8 place-items-center rounded-lg text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-700 focus-visible:ring-2 focus-visible:ring-emerald-600/30 focus-visible:outline-none"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
         <div className="px-5 py-4">{children}</div>
         {footer ? (

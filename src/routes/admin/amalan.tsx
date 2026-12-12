@@ -1,8 +1,9 @@
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router'
-import { Pencil, Plus, Search, Trash2 } from 'lucide-react'
+import { BookOpen, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { AmalanForm } from '@/components/admin/amalan-form'
+import { PageHeader, Panel, RowAction, Toolbar } from '@/components/admin/kit'
 import { useToast } from '@/components/providers'
 import {
   Badge,
@@ -81,6 +82,16 @@ function AmalanAdminPage() {
     return () => window.clearTimeout(timer)
   }, [query, search.q, navigate])
 
+  const filtered = Boolean(search.q || search.aktif)
+
+  function resetFilters() {
+    setQuery('')
+    void navigate({
+      search: () => ({ page: undefined }),
+      replace: true,
+    })
+  }
+
   async function handleDelete() {
     if (!pendingDelete) return
     setDeleting(true)
@@ -98,110 +109,165 @@ function AmalanAdminPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold text-ink">Amalan</h1>
-          <p className="mt-1 text-xs text-stone-500">
-            {total} amalan di katalog. Yang berstatus draft tidak tampil di situs publik.
-          </p>
-        </div>
-        <Button onClick={() => setEditing(null)}>
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          Amalan baru
-        </Button>
-      </div>
+      <PageHeader
+        title="Amalan"
+        description={
+          filtered
+            ? `${total} hasil untuk filter ini. Yang berstatus draft tidak tampil di situs publik.`
+            : `${total} amalan di katalog. Yang berstatus draft tidak tampil di situs publik.`
+        }
+        actions={
+          <Button onClick={() => setEditing(null)}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Amalan baru
+          </Button>
+        }
+      />
 
-      <div className="rounded-2xl border border-line bg-white p-3 shadow-sm">
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400" aria-hidden="true" />
-            <Input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Cari judul atau slug…"
-              className="pl-9"
-              aria-label="Cari amalan"
-            />
-          </div>
-          <Select
-            value={search.aktif ?? 'all'}
-            onChange={(event) =>
-              void navigate({
-                search: (prev) => ({
-                  ...prev,
-                  aktif: event.target.value as Search['aktif'],
-                  page: undefined,
-                }),
-                replace: true,
-              })
-            }
-            aria-label="Filter status"
-            className="sm:w-40"
-          >
-            <option value="all">Semua status</option>
-            <option value="true">Tampil</option>
-            <option value="false">Draft</option>
-          </Select>
+      <Toolbar>
+        <div className="relative flex-1">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400"
+            aria-hidden="true"
+          />
+          <Input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Cari judul atau slug…"
+            className="border-transparent bg-stone-50 pl-9 focus:bg-white sm:border-stone-200 sm:bg-white"
+            aria-label="Cari amalan"
+          />
         </div>
-      </div>
+        <Select
+          value={search.aktif ?? 'all'}
+          onChange={(event) =>
+            void navigate({
+              search: (prev) => ({
+                ...prev,
+                aktif: event.target.value as Search['aktif'],
+                page: undefined,
+              }),
+              replace: true,
+            })
+          }
+          aria-label="Filter status"
+          className="sm:w-[170px]"
+        >
+          <option value="all">Semua status</option>
+          <option value="true">Tampil</option>
+          <option value="false">Draft</option>
+        </Select>
+        {filtered ? (
+          <Button variant="ghost" size="sm" onClick={resetFilters} className="sm:ml-1">
+            Reset
+          </Button>
+        ) : null}
+      </Toolbar>
 
       {items.length === 0 ? (
         <EmptyState
-          title="Belum ada amalan"
-          description="Buat amalan pertama atau ubah filter pencarian."
-          action={<Button onClick={() => setEditing(null)}>Amalan baru</Button>}
+          icon={<BookOpen className="h-5 w-5" aria-hidden="true" />}
+          title={filtered ? 'Tidak ada amalan yang cocok' : 'Belum ada amalan'}
+          description={
+            filtered
+              ? 'Ubah kata kunci atau reset filter untuk melihat seluruh katalog.'
+              : 'Buat amalan pertama, lalu susun lirik Arab dan Latinnya.'
+          }
+          action={
+            filtered ? (
+              <Button variant="secondary" onClick={resetFilters}>
+                Reset filter
+              </Button>
+            ) : (
+              <Button onClick={() => setEditing(null)}>Amalan baru</Button>
+            )
+          }
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+        <Panel>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-line bg-stone-50 text-[11px] tracking-wide text-stone-500 uppercase">
+            <table className="w-full text-left text-[13px]">
+              <caption className="sr-only">
+                Daftar amalan, {total} baris. Kolom dapat digulir di layar sempit.
+              </caption>
+              <thead className="border-b border-line bg-admin-head text-[10.5px] font-semibold tracking-[0.08em] text-stone-500 uppercase">
                 <tr>
-                  <th className="px-4 py-3 font-semibold">Judul</th>
-                  <th className="px-4 py-3 font-semibold">Slug</th>
-                  <th className="px-4 py-3 font-semibold">Kategori</th>
-                  <th className="px-4 py-3 font-semibold">Lirik</th>
-                  <th className="px-4 py-3 font-semibold">Urutan</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 text-right font-semibold">Aksi</th>
+                  <th scope="col" className="min-w-[240px] px-4 py-2.5 font-semibold">
+                    Judul
+                  </th>
+                  <th scope="col" className="hidden px-4 py-2.5 font-semibold lg:table-cell">
+                    Slug
+                  </th>
+                  <th scope="col" className="hidden px-4 py-2.5 font-semibold md:table-cell">
+                    Kategori
+                  </th>
+                  <th scope="col" className="hidden px-4 py-2.5 font-semibold 2xl:table-cell">
+                    Lirik
+                  </th>
+                  <th scope="col" className="hidden px-4 py-2.5 font-semibold 2xl:table-cell">
+                    Urutan
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">
+                    Status
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-right font-semibold">
+                    <span className="sr-only">Aksi</span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100">
                 {items.map((amalan) => (
-                  <tr key={amalan.id} className="hover:bg-stone-50/60">
+                  <tr key={amalan.id} className="transition-colors hover:bg-admin-head/70">
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-stone-800">{amalan.judul}</p>
-                      {amalan.ringkasan ? (
-                        <p className="mt-0.5 max-w-[320px] truncate text-[11px] text-stone-400">{amalan.ringkasan}</p>
-                      ) : null}
+                      <div className="flex items-center gap-2.5">
+                        {amalan.ikonUrl ? (
+                          <img
+                            src={amalan.ikonUrl}
+                            alt=""
+                            width={28}
+                            height={28}
+                            className="h-7 w-7 shrink-0 rounded-md border border-line object-cover"
+                          />
+                        ) : null}
+                        <div className="min-w-0">
+                          <p className="font-semibold text-stone-800">{amalan.judul}</p>
+                          {amalan.ringkasan ? (
+                            <p className="mt-0.5 max-w-[38ch] truncate text-[11px] text-stone-400">
+                              {amalan.ringkasan}
+                            </p>
+                          ) : null}
+                        </div>
+                      </div>
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-stone-500">{amalan.slug}</td>
-                    <td className="px-4 py-3 text-xs text-stone-600">{amalan.kategori || '—'}</td>
-                    <td className="px-4 py-3 text-xs text-stone-600">{amalan.lyrics.length}</td>
-                    <td className="px-4 py-3 text-xs text-stone-600">{amalan.urutan}</td>
+                    <td className="hidden px-4 py-3 font-mono text-xs text-stone-500 lg:table-cell">
+                      {amalan.slug}
+                    </td>
+                    <td className="hidden px-4 py-3 text-xs text-stone-600 md:table-cell">
+                      {amalan.kategori || '—'}
+                    </td>
+                    <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
+                      {amalan.lyrics.length}
+                    </td>
+                    <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
+                      {amalan.urutan}
+                    </td>
                     <td className="px-4 py-3">
                       <Badge tone={amalan.aktif ? 'success' : 'neutral'}>
                         {amalan.aktif ? 'Tampil' : 'Draft'}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3">
-                      <div className="flex justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setEditing(amalan)}
-                          aria-label={`Edit ${amalan.judul}`}
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
+                    <td className="px-3 py-3">
+                      <div className="flex justify-end gap-0.5">
+                        <RowAction label={`Edit ${amalan.judul}`} onClick={() => setEditing(amalan)}>
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                        </RowAction>
+                        <RowAction
+                          label={`Hapus ${amalan.judul}`}
+                          tone="danger"
                           onClick={() => setPendingDelete(amalan)}
-                          aria-label={`Hapus ${amalan.judul}`}
                         >
-                          <Trash2 className="h-3.5 w-3.5 text-red-500" />
-                        </Button>
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </RowAction>
                       </div>
                     </td>
                   </tr>
@@ -209,7 +275,7 @@ function AmalanAdminPage() {
               </tbody>
             </table>
           </div>
-          <div className="border-t border-line px-4 py-3">
+          <div className="border-t border-line px-4 py-2.5">
             <Pagination
               total={total}
               limit={limit}
@@ -221,7 +287,7 @@ function AmalanAdminPage() {
               }
             />
           </div>
-        </div>
+        </Panel>
       )}
 
       <Modal

@@ -10,6 +10,11 @@
   --color-ink: #12291a;
   --color-ink-soft: #4b5f52;
   --color-line: #e8e6de;
+
+  /* Panel admin: latar kertas hangat yang lebih dalam dari paper publik,
+     supaya kartu putih punya kontras tanpa bingkai tebal. */
+  --color-admin: #f4f2e9;
+  --color-admin-head: #faf9f3;
 }
 
 html {
@@ -44,6 +49,36 @@ body {
 :focus-visible {
   outline: 2px solid #15803d;
   outline-offset: 2px;
+}
+
+/* Panel admin: dua gerak saja — dialog masuk dan drawer mobile. Keduanya
+   berhenti total bila pengguna meminta gerak dikurangi. */
+@keyframes admin-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+@keyframes admin-drawer {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .admin-pop {
+    animation: admin-pop 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .admin-drawer {
+    animation: admin-drawer 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* Angka di tabel admin rata lebar supaya kolom tidak bergoyang saat difilter. */
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 @media print {

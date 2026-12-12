@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router'
-import { Pencil, Plus, Search, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Search, Trash2, UsersRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+import { PageHeader, Panel, RowAction, Toolbar } from '@/components/admin/kit'
 import { SantriForm } from '@/components/admin/santri-form'
 import { useToast } from '@/components/providers'
 import {
@@ -82,6 +83,16 @@ function SantriAdminPage() {
     return () => window.clearTimeout(timer)
   }, [query, search.q, navigate])
 
+  const filtered = Boolean(search.q || search.program || search.aktif)
+
+  function resetFilters() {
+    setQuery('')
+    void navigate({
+      search: () => ({ page: undefined }),
+      replace: true,
+    })
+  }
+
   async function handleDelete() {
     if (!pendingDelete) return
     setDeleting(true)
@@ -99,103 +110,152 @@ function SantriAdminPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold text-ink">Data santri</h1>
-          <p className="mt-1 text-xs text-stone-500">
-            {total} santri tercatat. NIK dan nomor HP tidak pernah tampil di halaman publik.
-          </p>
-        </div>
-        <Button onClick={() => setEditing(null)}>
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          Tambah santri
-        </Button>
-      </div>
+      <PageHeader
+        title="Data santri"
+        description={
+          filtered
+            ? `${total} hasil untuk filter ini. NIK dan nomor HP tidak pernah tampil di halaman publik.`
+            : `${total} santri tercatat. NIK dan nomor HP tidak pernah tampil di halaman publik.`
+        }
+        actions={
+          <Button onClick={() => setEditing(null)}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Tambah santri
+          </Button>
+        }
+      />
 
-      <div className="rounded-2xl border border-line bg-white p-3 shadow-sm">
-        <div className="flex flex-col gap-2 lg:flex-row">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400" aria-hidden="true" />
-            <Input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Cari nama, orang tua, atau nomor HP…"
-              className="pl-9"
-              aria-label="Cari santri"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-2 sm:flex">
-            <Select
-              value={search.program ?? 'all'}
-              onChange={(event) =>
-                void navigate({
-                  search: (prev) => ({
-                    ...prev,
-                    program: event.target.value as Search['program'],
-                    page: undefined,
-                  }),
-                  replace: true,
-                })
-              }
-              aria-label="Filter program"
-              className="sm:w-36"
-            >
-              <option value="all">Semua program</option>
-              <option value="pptq">PPTQ</option>
-              <option value="tpq">TPQ</option>
-            </Select>
-            <Select
-              value={search.aktif ?? 'all'}
-              onChange={(event) =>
-                void navigate({
-                  search: (prev) => ({
-                    ...prev,
-                    aktif: event.target.value as Search['aktif'],
-                    page: undefined,
-                  }),
-                  replace: true,
-                })
-              }
-              aria-label="Filter status"
-              className="sm:w-36"
-            >
-              <option value="all">Semua status</option>
-              <option value="true">Aktif</option>
-              <option value="false">Tidak aktif</option>
-            </Select>
-          </div>
+      <Toolbar>
+        <div className="relative flex-1">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400"
+            aria-hidden="true"
+          />
+          <Input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Cari nama, orang tua, atau nomor HP…"
+            className="border-transparent bg-stone-50 pl-9 focus:bg-white sm:border-stone-200 sm:bg-white"
+            aria-label="Cari santri"
+          />
         </div>
-      </div>
+        <div className="grid grid-cols-2 gap-2 sm:flex">
+          <Select
+            value={search.program ?? 'all'}
+            onChange={(event) =>
+              void navigate({
+                search: (prev) => ({
+                  ...prev,
+                  program: event.target.value as Search['program'],
+                  page: undefined,
+                }),
+                replace: true,
+              })
+            }
+            aria-label="Filter program"
+            className="sm:w-[150px]"
+          >
+            <option value="all">Semua program</option>
+            <option value="pptq">PPTQ</option>
+            <option value="tpq">TPQ</option>
+          </Select>
+          <Select
+            value={search.aktif ?? 'all'}
+            onChange={(event) =>
+              void navigate({
+                search: (prev) => ({
+                  ...prev,
+                  aktif: event.target.value as Search['aktif'],
+                  page: undefined,
+                }),
+                replace: true,
+              })
+            }
+            aria-label="Filter status"
+            className="sm:w-[150px]"
+          >
+            <option value="all">Semua status</option>
+            <option value="true">Aktif</option>
+            <option value="false">Tidak aktif</option>
+          </Select>
+        </div>
+        {filtered ? (
+          <Button variant="ghost" size="sm" onClick={resetFilters} className="sm:ml-1">
+            Reset
+          </Button>
+        ) : null}
+      </Toolbar>
 
       {items.length === 0 ? (
         <EmptyState
-          title="Belum ada santri"
-          description="Tambahkan santri pertama, atau ubah filter pencarian."
-          action={<Button onClick={() => setEditing(null)}>Tambah santri</Button>}
+          icon={<UsersRound className="h-5 w-5" aria-hidden="true" />}
+          title={filtered ? 'Tidak ada santri yang cocok' : 'Belum ada santri'}
+          description={
+            filtered
+              ? 'Ubah kata kunci atau reset filter untuk melihat semua santri.'
+              : 'Tambahkan santri pertama untuk mulai mengelola data PPTQ dan TPQ.'
+          }
+          action={
+            filtered ? (
+              <Button variant="secondary" onClick={resetFilters}>
+                Reset filter
+              </Button>
+            ) : (
+              <Button onClick={() => setEditing(null)}>Tambah santri</Button>
+            )
+          }
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+        <Panel>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-line bg-stone-50 text-[11px] tracking-wide text-stone-500 uppercase">
+            <table className="w-full text-left text-[13px]">
+              <caption className="sr-only">
+                Daftar santri, {total} baris. Kolom dapat digulir di layar sempit.
+              </caption>
+              <thead className="border-b border-line bg-admin-head text-[10.5px] font-semibold tracking-[0.08em] text-stone-500 uppercase">
                 <tr>
-                  <th className="px-4 py-3 font-semibold">Nama</th>
-                  <th className="px-4 py-3 font-semibold">Program</th>
-                  <th className="px-4 py-3 font-semibold">Orang tua</th>
-                  <th className="px-4 py-3 font-semibold">Lahir</th>
-                  <th className="px-4 py-3 font-semibold">HP</th>
-                  <th className="px-4 py-3 font-semibold">Masuk</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 text-right font-semibold">Aksi</th>
+                  <th scope="col" className="min-w-[200px] px-4 py-2.5 font-semibold">
+                    Nama
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">
+                    Program
+                  </th>
+                  <th
+                    scope="col"
+                    className="hidden min-w-[170px] px-4 py-2.5 font-semibold md:table-cell lg:hidden xl:table-cell"
+                  >
+                    Orang tua
+                  </th>
+                  <th scope="col" className="hidden px-4 py-2.5 font-semibold xl:table-cell">
+                    Lahir
+                  </th>
+                  <th
+                    scope="col"
+                    className="hidden px-4 py-2.5 font-semibold whitespace-nowrap lg:table-cell"
+                  >
+                    HP
+                  </th>
+                  <th scope="col" className="hidden px-4 py-2.5 font-semibold 2xl:table-cell">
+                    Masuk
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">
+                    Status
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-right font-semibold">
+                    <span className="sr-only">Aksi</span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100">
                 {items.map((santri) => (
-                  <tr key={santri.id} className="align-top hover:bg-stone-50/60">
+                  <tr
+                    key={santri.id}
+                    className="align-top transition-colors hover:bg-admin-head/70"
+                  >
                     <td className="px-4 py-3">
                       <p className="font-semibold text-stone-800">{santri.nama}</p>
                       {santri.catatan ? (
-                        <p className="mt-0.5 max-w-[220px] text-[11px] leading-relaxed text-amber-700">
+                        <p className="mt-0.5 max-w-[24ch] text-[11px] leading-relaxed text-amber-700">
                           {santri.catatan}
                         </p>
                       ) : null}
@@ -205,41 +265,46 @@ function SantriAdminPage() {
                         {santri.program.toUpperCase()}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3 text-xs text-stone-600">
-                      <p>{santri.ayahNama || '—'}</p>
-                      <p className="text-stone-400">{santri.ibuNama || '—'}</p>
+                    <td className="hidden px-4 py-3 text-xs leading-relaxed text-stone-600 md:table-cell lg:hidden xl:table-cell">
+                      {santri.ayahNama ? <p>{santri.ayahNama}</p> : null}
+                      {santri.ibuNama ? (
+                        <p className="text-stone-400">{santri.ibuNama}</p>
+                      ) : null}
+                      {!santri.ayahNama && !santri.ibuNama ? (
+                        <span className="text-stone-400">—</span>
+                      ) : null}
                     </td>
-                    <td className="px-4 py-3 text-xs text-stone-600">
-                      <p>{formatDate(santri.tanggalLahir)}</p>
-                      <p className="text-stone-400">{santri.tempatLahir || '—'}</p>
+                    <td className="hidden px-4 py-3 text-xs leading-relaxed text-stone-600 xl:table-cell">
+                      <p className="tabular">{formatDate(santri.tanggalLahir)}</p>
+                      {santri.tempatLahir ? (
+                        <p className="text-stone-400">{santri.tempatLahir}</p>
+                      ) : null}
                     </td>
-                    <td className="px-4 py-3 text-xs whitespace-nowrap text-stone-600">
+                    <td className="tabular hidden px-4 py-3 text-xs whitespace-nowrap text-stone-600 lg:table-cell">
                       {formatPhone(santri.noHp)}
                     </td>
-                    <td className="px-4 py-3 text-xs text-stone-600">{santri.tahunMasuk ?? '—'}</td>
-                    <td className="px-4 py-3">
-                      <Badge tone={santri.aktif ? 'success' : 'neutral'}>
-                        {santri.aktif ? 'Aktif' : 'Alumni'}
-                      </Badge>
+                    <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
+                      {santri.tahunMasuk ?? '—'}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setEditing(santri)}
-                          aria-label={`Edit ${santri.nama}`}
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
+                      <Badge tone={santri.aktif ? 'success' : 'neutral'}>
+                        <span className="whitespace-nowrap">
+                          {santri.aktif ? 'Aktif' : 'Alumni'}
+                        </span>
+                      </Badge>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="flex justify-end gap-0.5">
+                        <RowAction label={`Edit ${santri.nama}`} onClick={() => setEditing(santri)}>
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                        </RowAction>
+                        <RowAction
+                          label={`Hapus ${santri.nama}`}
+                          tone="danger"
                           onClick={() => setPendingDelete(santri)}
-                          aria-label={`Hapus ${santri.nama}`}
                         >
-                          <Trash2 className="h-3.5 w-3.5 text-red-500" />
-                        </Button>
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </RowAction>
                       </div>
                     </td>
                   </tr>
@@ -247,7 +312,7 @@ function SantriAdminPage() {
               </tbody>
             </table>
           </div>
-          <div className="border-t border-line px-4 py-3">
+          <div className="border-t border-line px-4 py-2.5">
             <Pagination
               total={total}
               limit={limit}
@@ -259,7 +324,7 @@ function SantriAdminPage() {
               }
             />
           </div>
-        </div>
+        </Panel>
       )}
 
       <Modal
