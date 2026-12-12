@@ -142,42 +142,44 @@ function SantriAdminPage() {
         <div className="grid grid-cols-2 gap-2 sm:flex">
           <Select
             value={search.program ?? 'all'}
-            onChange={(event) =>
+            onChange={(next) =>
               void navigate({
                 search: (prev) => ({
                   ...prev,
-                  program: event.target.value as Search['program'],
+                  program: next as Search['program'],
                   page: undefined,
                 }),
                 replace: true,
               })
             }
             aria-label="Filter program"
-            className="sm:w-[150px]"
-          >
-            <option value="all">Semua program</option>
-            <option value="pptq">PPTQ</option>
-            <option value="tpq">TPQ</option>
-          </Select>
+            className="sm:w-[172px]"
+            options={[
+              { value: 'all', label: 'Semua program' },
+              { value: 'pptq', label: 'PPTQ' },
+              { value: 'tpq', label: 'TPQ' },
+            ]}
+          />
           <Select
             value={search.aktif ?? 'all'}
-            onChange={(event) =>
+            onChange={(next) =>
               void navigate({
                 search: (prev) => ({
                   ...prev,
-                  aktif: event.target.value as Search['aktif'],
+                  aktif: next as Search['aktif'],
                   page: undefined,
                 }),
                 replace: true,
               })
             }
             aria-label="Filter status"
-            className="sm:w-[150px]"
-          >
-            <option value="all">Semua status</option>
-            <option value="true">Aktif</option>
-            <option value="false">Tidak aktif</option>
-          </Select>
+            className="sm:w-[172px]"
+            options={[
+              { value: 'all', label: 'Semua status' },
+              { value: 'true', label: 'Aktif' },
+              { value: 'false', label: 'Tidak aktif' },
+            ]}
+          />
         </div>
         {filtered ? (
           <Button variant="ghost" size="sm" onClick={resetFilters} className="sm:ml-1">

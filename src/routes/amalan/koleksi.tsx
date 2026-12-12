@@ -22,6 +22,7 @@ import {
   Input,
   Modal,
   PageHero,
+  Select,
 } from '@/components/ui'
 import { db, ensureDbReady, removeSaved } from '@/lib/offline/db'
 import {
@@ -346,18 +347,17 @@ function KoleksiPage() {
           </Field>
           {(folders ?? []).length > 0 ? (
             <Field label="Induk folder">
-              <select
-                value={parentId ?? ''}
-                onChange={(event) => setParentId(event.target.value ? Number(event.target.value) : null)}
-                className="h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm"
-              >
-                <option value="">Koleksi utama</option>
-                {(folders ?? []).map((folder) => (
-                  <option key={folder.id} value={folder.id}>
-                    {getFolderPath(folder, folders ?? [])}
-                  </option>
-                ))}
-              </select>
+              <Select
+                value={String(parentId ?? '')}
+                onChange={(next) => setParentId(next ? Number(next) : null)}
+                options={[
+                  { value: '', label: 'Koleksi utama' },
+                  ...(folders ?? []).map((folder) => ({
+                    value: String(folder.id),
+                    label: getFolderPath(folder, folders ?? []),
+                  })),
+                ]}
+              />
             </Field>
           ) : null}
         </div>

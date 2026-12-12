@@ -98,16 +98,16 @@ export function FolderPicker({
           {options.length > 0 ? (
             <Field label="Induk folder" className="mt-3">
               <Select
-                value={parentId ?? ''}
-                onChange={(event) => setParentId(event.target.value ? Number(event.target.value) : null)}
-              >
-                <option value="">Folder utama</option>
-                {options.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.label}
-                  </option>
-                ))}
-              </Select>
+                value={String(parentId ?? '')}
+                onChange={(next) => setParentId(next ? Number(next) : null)}
+                options={[
+                  { value: '', label: 'Folder utama' },
+                  ...options.map((option) => ({
+                    value: String(option.id),
+                    label: option.label,
+                  })),
+                ]}
+              />
             </Field>
           ) : null}
         </div>

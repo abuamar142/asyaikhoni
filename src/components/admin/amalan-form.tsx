@@ -208,11 +208,12 @@ export function AmalanForm({
             <Select
               id="aktif"
               value={values.aktif ? 'true' : 'false'}
-              onChange={(event) => set('aktif', event.target.value === 'true')}
-            >
-              <option value="true">Tampil di situs</option>
-              <option value="false">Draft / disembunyikan</option>
-            </Select>
+              onChange={(next) => set('aktif', next === 'true')}
+              options={[
+                { value: 'true', label: 'Tampil di situs' },
+                { value: 'false', label: 'Draft / disembunyikan' },
+              ]}
+            />
           </Field>
           <Field label="Label kategori" htmlFor="kategori">
             <Input

@@ -106,21 +106,23 @@ export function SantriForm({
             <Select
               id="program"
               value={values.program}
-              onChange={(event) => set('program', event.target.value as Program)}
-            >
-              <option value="pptq">PPTQ (mondok)</option>
-              <option value="tpq">TPQ (belajar)</option>
-            </Select>
+              onChange={(next) => set('program', next as Program)}
+              options={[
+                { value: 'pptq', label: 'PPTQ (mondok)' },
+                { value: 'tpq', label: 'TPQ (belajar)' },
+              ]}
+            />
           </Field>
           <Field label="Status" htmlFor="aktif">
             <Select
               id="aktif"
               value={values.aktif ? 'true' : 'false'}
-              onChange={(event) => set('aktif', event.target.value === 'true')}
-            >
-              <option value="true">Aktif</option>
-              <option value="false">Tidak aktif / alumni</option>
-            </Select>
+              onChange={(next) => set('aktif', next === 'true')}
+              options={[
+                { value: 'true', label: 'Aktif' },
+                { value: 'false', label: 'Tidak aktif / alumni' },
+              ]}
+            />
           </Field>
         </div>
 
@@ -164,12 +166,13 @@ export function SantriForm({
             <Select
               id="jenis_kelamin"
               value={values.jenis_kelamin}
-              onChange={(event) => set('jenis_kelamin', event.target.value as FormState['jenis_kelamin'])}
-            >
-              <option value="">Belum diisi</option>
-              <option value="L">Laki-laki</option>
-              <option value="P">Perempuan</option>
-            </Select>
+              onChange={(next) => set('jenis_kelamin', next as FormState['jenis_kelamin'])}
+              options={[
+                { value: '', label: 'Belum diisi' },
+                { value: 'L', label: 'Laki-laki' },
+                { value: 'P', label: 'Perempuan' },
+              ]}
+            />
           </Field>
         </div>
 
@@ -188,13 +191,14 @@ export function SantriForm({
             <Select
               id="ayah_status"
               value={values.ayah_status}
-              onChange={(event) => set('ayah_status', event.target.value)}
-            >
-              <option value="kepala_keluarga">Kepala keluarga</option>
-              <option value="istri">Istri</option>
-              <option value="wafat">Wafat</option>
-              <option value="">Belum diisi</option>
-            </Select>
+              onChange={(next) => set('ayah_status', next)}
+              options={[
+                { value: 'kepala_keluarga', label: 'Kepala keluarga' },
+                { value: 'istri', label: 'Istri' },
+                { value: 'wafat', label: 'Wafat' },
+                { value: '', label: 'Belum diisi' },
+              ]}
+            />
           </Field>
           <Field label="Nama ibu" htmlFor="ibu_nama">
             <Input
@@ -207,13 +211,14 @@ export function SantriForm({
             <Select
               id="ibu_status"
               value={values.ibu_status}
-              onChange={(event) => set('ibu_status', event.target.value)}
-            >
-              <option value="istri">Istri</option>
-              <option value="kepala_keluarga">Kepala keluarga</option>
-              <option value="wafat">Wafat</option>
-              <option value="">Belum diisi</option>
-            </Select>
+              onChange={(next) => set('ibu_status', next)}
+              options={[
+                { value: 'istri', label: 'Istri' },
+                { value: 'kepala_keluarga', label: 'Kepala keluarga' },
+                { value: 'wafat', label: 'Wafat' },
+                { value: '', label: 'Belum diisi' },
+              ]}
+            />
           </Field>
         </div>
       </FormSection>

@@ -140,11 +140,11 @@ function AmalanAdminPage() {
         </div>
         <Select
           value={search.aktif ?? 'all'}
-          onChange={(event) =>
+          onChange={(next) =>
             void navigate({
               search: (prev) => ({
                 ...prev,
-                aktif: event.target.value as Search['aktif'],
+                aktif: next as Search['aktif'],
                 page: undefined,
               }),
               replace: true,
@@ -152,11 +152,12 @@ function AmalanAdminPage() {
           }
           aria-label="Filter status"
           className="sm:w-[170px]"
-        >
-          <option value="all">Semua status</option>
-          <option value="true">Tampil</option>
-          <option value="false">Draft</option>
-        </Select>
+          options={[
+            { value: 'all', label: 'Semua status' },
+            { value: 'true', label: 'Tampil' },
+            { value: 'false', label: 'Draft' },
+          ]}
+        />
         {filtered ? (
           <Button variant="ghost" size="sm" onClick={resetFilters} className="sm:ml-1">
             Reset
