@@ -14,7 +14,7 @@ import appCss from '@/styles.css?url'
 
 const SITE_NAME = "PPTQ Asy-Syaikhoni"
 const DESCRIPTION =
-  "Pondok Pesantren Tahfidzul Qur'an Asy-Syaikhoni — pusat pendidikan Islam dengan program tahfidz Al-Qur'an di Nganjuk, Jawa Timur."
+  "Pondok Pesantren Tahfidzul Qur'an Asy-Syaikhoni, pusat pendidikan Islam dengan program tahfidz Al-Qur'an di Nganjuk, Jawa Timur."
 
 export const Route = createRootRoute({
   head: () => ({

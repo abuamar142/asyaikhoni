@@ -273,7 +273,7 @@ function SantriAdminPage() {
                         <p className="text-stone-400">{santri.ibuNama}</p>
                       ) : null}
                       {!santri.ayahNama && !santri.ibuNama ? (
-                        <span className="text-stone-400">—</span>
+                        <span className="text-stone-400">-</span>
                       ) : null}
                     </td>
                     <td className="hidden px-4 py-3 text-xs leading-relaxed text-stone-600 xl:table-cell">
@@ -286,7 +286,7 @@ function SantriAdminPage() {
                       {formatPhone(santri.noHp)}
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
-                      {santri.tahunMasuk ?? '—'}
+                      {santri.tahunMasuk ?? '-'}
                     </td>
                     <td className="px-4 py-3">
                       <Badge tone={santri.aktif ? 'success' : 'neutral'}>

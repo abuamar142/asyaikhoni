@@ -37,7 +37,7 @@ import { publishShare } from '@/lib/offline/share'
 export const Route = createFileRoute('/amalan/koleksi')({
   head: () => ({
     meta: [
-      { title: 'Koleksi Saya — PPTQ Asy-Syaikhoni' },
+      { title: 'Koleksi Saya · PPTQ Asy-Syaikhoni' },
       { name: 'description', content: 'Amalan yang disimpan untuk dibaca tanpa koneksi.' },
       { name: 'robots', content: 'noindex' },
     ],

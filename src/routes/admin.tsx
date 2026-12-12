@@ -32,7 +32,7 @@ export const Route = createFileRoute('/admin')({
   },
   head: () => ({
     meta: [
-      { title: 'Admin — PPTQ Asy-Syaikhoni' },
+      { title: 'Admin · PPTQ Asy-Syaikhoni' },
       { name: 'robots', content: 'noindex, nofollow' },
     ],
   }),
@@ -165,7 +165,7 @@ function Brand({ compact }: { compact?: boolean }) {
         'flex items-center gap-2.5 focus-visible:ring-2 focus-visible:ring-amber-300/60 focus-visible:outline-none',
         compact ? '' : 'px-5 pt-5 pb-4',
       )}
-      aria-label="Asy-Syaikhoni — buka situs"
+      aria-label="Buka situs Asy-Syaikhoni"
     >
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-paper p-[3px]">
         <img src="/logo.svg" alt="" width={30} height={30} className="h-full w-full" />

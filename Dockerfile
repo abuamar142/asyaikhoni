@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Asy-Syaikhoni — TanStack Start (Bun + srvx) + Postgres/Drizzle.
+# Asy-Syaikhoni: TanStack Start (Bun + srvx) + Postgres/Drizzle.
 
 FROM oven/bun:1.4-slim AS deps
 WORKDIR /app
@@ -11,7 +11,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # Nilai dummy: build hanya merender / dan /sejarah. Server bundle di-import
-# saat prerender, jadi modul auth butuh secret — bukan koneksi database.
+# saat prerender, jadi modul auth butuh secret, bukan koneksi database.
 ENV DATABASE_URL=postgres://build:build@127.0.0.1:5432/build \
     BETTER_AUTH_SECRET=build-only-secret-0123456789abcdef \
     BETTER_AUTH_URL=http://localhost:8094 \

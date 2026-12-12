@@ -74,7 +74,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line px-5 py-5 text-center text-[11px] text-stone-500 sm:px-6">
         <p>© {new Date().getFullYear()} {pondok.name}. Semua hak dilindungi.</p>
-        <p className="mt-1">بَارَكَ اللهُ فِيْكُمْ — dibuat untuk khidmah ilmu.</p>
+        <p className="mt-1">بَارَكَ اللهُ فِيْكُمْ · dibuat untuk khidmah ilmu.</p>
       </div>
     </footer>
   )

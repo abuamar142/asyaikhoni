@@ -16,7 +16,7 @@ export const Route = createFileRoute('/login')({
   },
   head: () => ({
     meta: [
-      { title: 'Masuk admin — PPTQ Asy-Syaikhoni' },
+      { title: 'Masuk admin · PPTQ Asy-Syaikhoni' },
       { name: 'robots', content: 'noindex, nofollow' },
     ],
   }),

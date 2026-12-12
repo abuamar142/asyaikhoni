@@ -72,7 +72,7 @@ async function seedAmalan() {
 async function seedSantri() {
   const file = Bun.file('seed/santri.json')
   if (!(await file.exists())) {
-    console.log('santri: seed/santri.json tidak ada — dilewati')
+    console.log('santri: seed/santri.json tidak ada, dilewati')
     return
   }
 
@@ -125,11 +125,11 @@ async function seedAdmin() {
   const password = process.env.ADMIN_PASSWORD
 
   if (!email || !password) {
-    console.log('admin: ADMIN_EMAIL/ADMIN_PASSWORD tidak di-set — dilewati')
+    console.log('admin: ADMIN_EMAIL/ADMIN_PASSWORD tidak di-set, dilewati')
     return
   }
   if (process.env.ALLOW_SIGNUP !== 'true') {
-    console.log('admin: butuh ALLOW_SIGNUP=true untuk membuat akun pertama — dilewati')
+    console.log('admin: butuh ALLOW_SIGNUP=true untuk membuat akun pertama, dilewati')
     return
   }
 

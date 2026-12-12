@@ -244,7 +244,7 @@ function AmalanAdminPage() {
                       {amalan.slug}
                     </td>
                     <td className="hidden px-4 py-3 text-xs text-stone-600 md:table-cell">
-                      {amalan.kategori || '—'}
+                      {amalan.kategori || '-'}
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
                       {amalan.lyrics.length}

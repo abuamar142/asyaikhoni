@@ -1,4 +1,4 @@
-# 🕌 Asy-Syaikhoni — satu app fullstack
+# 🕌 Asy-Syaikhoni: satu app fullstack
 
 Landing page, katalog amalan offline, dan panel admin (santri, amalan, kategori)
 dalam **satu repo, satu container, satu database**. Menggantikan kombinasi
@@ -23,7 +23,7 @@ Vue + Go service + CMS untuk project ini.
   lirik + upload ikon, CRUD kategori.
 - **SEO:** SSR untuk halaman dari database, prerender `/` dan `/sejarah`,
   sitemap dinamis, robots (admin `noindex`).
-- **PWA:** manifest + service worker; cache hanya halaman publik/asset —
+- **PWA:** manifest + service worker; cache hanya halaman publik/asset:
   `/admin`, `/login`, `/api`, dan `/uploads` tidak pernah masuk cache.
 - **Privasi:** NIK dan nomor HP santri hanya lewat server function yang lolos
   `requireAdminSession()`; tidak ada endpoint publik untuk data santri.
@@ -91,7 +91,7 @@ bun run db:seed admin
 
 ### Data santri
 
-- Sumber awal: `docs/*.docx` (PII — **gitignored**).
+- Sumber awal: `docs/*.docx` (PII, **gitignored**).
 - `seed/santri.json` juga gitignored. Impor dengan `bun run db:seed santri`.
 - 41 baris awal: 25 punya NIK, 16 baru nama. Enam baris diberi catatan
   konfirmasi (NIK vs tanggal lahir, HP mirip, nama ibu kosong).

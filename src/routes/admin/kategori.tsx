@@ -122,7 +122,7 @@ function KategoriAdminPage() {
                       {category.slug}
                     </td>
                     <td className="hidden max-w-[52ch] px-4 py-3 text-xs leading-relaxed text-stone-500 md:table-cell">
-                      {category.deskripsi || '—'}
+                      {category.deskripsi || '-'}
                     </td>
                     <td className="px-3 py-3">
                       <div className="flex justify-end gap-0.5">

@@ -8,7 +8,7 @@ import { sejarah } from '@/data/sejarah'
 export const Route = createFileRoute('/sejarah')({
   head: () => ({
     meta: [
-      { title: 'Sejarah — PPTQ Asy-Syaikhoni' },
+      { title: 'Sejarah · PPTQ Asy-Syaikhoni' },
       {
         name: 'description',
         content:
@@ -34,7 +34,7 @@ function SejarahPage() {
               Sejarah <em className="font-light text-emerald-800 italic">PPTQ Asy-Syaikhoni</em>
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-base">
-              Perjalanan pondok dari asrama pertama pada 2008 sampai era digital — dijaga dengan visi
+              Perjalanan pondok dari asrama pertama pada 2008 sampai era digital, dijaga dengan visi
               yang sama: mencetak generasi Qur&apos;ani yang berakhlak mulia.
             </p>
           </div>

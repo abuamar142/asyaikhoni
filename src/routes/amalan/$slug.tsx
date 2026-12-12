@@ -29,7 +29,7 @@ export const Route = createFileRoute('/amalan/$slug')({
     const judul = loaderData?.amalan?.judul
     return {
       meta: [
-        { title: judul ? `${judul} — PPTQ Asy-Syaikhoni` : 'Amalan — PPTQ Asy-Syaikhoni' },
+        { title: judul ? `${judul} · PPTQ Asy-Syaikhoni` : 'Amalan · PPTQ Asy-Syaikhoni' },
         {
           name: 'description',
           content: loaderData?.amalan?.ringkasan || 'Amalan dan lirik dari PPTQ Asy-Syaikhoni.',

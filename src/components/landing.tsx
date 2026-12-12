@@ -239,7 +239,7 @@ export function SejarahTeaser() {
             Perjalanan <em className="font-light text-amber-300 italic">khidmah</em> yang terus tumbuh.
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-emerald-100/80">
-            Dari asrama pertama hingga program digital — setiap tahap dijaga dengan visi yang sama:
+            Dari asrama pertama hingga program digital, setiap tahap dijaga dengan visi yang sama:
             mencetak generasi Qur&apos;ani.
           </p>
         </div>

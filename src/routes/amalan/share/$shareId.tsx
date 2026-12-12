@@ -18,7 +18,7 @@ export const Route = createFileRoute('/amalan/share/$shareId')({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData?.bundle ? `${loaderData.bundle.title} — PPTQ Asy-Syaikhoni` : 'Koleksi dibagikan' },
+      { title: loaderData?.bundle ? `${loaderData.bundle.title} · PPTQ Asy-Syaikhoni` : 'Koleksi dibagikan' },
       { name: 'robots', content: 'noindex' },
     ],
   }),

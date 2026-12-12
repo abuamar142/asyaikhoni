@@ -74,7 +74,7 @@ input:-webkit-autofill:focus {
   outline-offset: 2px;
 }
 
-/* Panel admin: dua gerak saja — dialog masuk dan drawer mobile. Keduanya
+/* Panel admin: dua gerak saja: dialog masuk dan drawer mobile. Keduanya
    berhenti total bila pengguna meminta gerak dikurangi. */
 @keyframes admin-pop {
   from {

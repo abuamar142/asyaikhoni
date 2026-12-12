@@ -47,7 +47,7 @@ export const Route = createFileRoute('/amalan/')({
   },
   head: () => ({
     meta: [
-      { title: 'Amalan — PPTQ Asy-Syaikhoni' },
+      { title: 'Amalan · PPTQ Asy-Syaikhoni' },
       {
         name: 'description',
         content: 'Daftar amalan, doa, wirid, dan sholawat yang diamalkan di PPTQ Asy-Syaikhoni.',
@@ -102,7 +102,7 @@ function AmalanListPage() {
           eyebrowAccent="Nganjuk · Est 2008"
           title="Kumpulan"
           titleAccent="Amalan"
-          description="Doa, wirid, dan sholawat yang diamalkan di lingkungan pondok — tersusun rapi untuk dibaca, dihafal, dan disimpan offline."
+          description="Doa, wirid, dan sholawat yang diamalkan di lingkungan pondok, tersusun rapi untuk dibaca, dihafal, dan disimpan offline."
           actions={
             <>
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 py-1 pr-3 pl-1 text-[13px] font-medium text-emerald-900">

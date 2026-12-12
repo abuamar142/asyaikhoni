@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]): string {
 }
 
 export function formatDate(iso: string | null | undefined): string {
-  if (!iso) return '—'
+  if (!iso) return '-'
   const date = new Date(`${iso}T00:00:00`)
   if (Number.isNaN(date.getTime())) return iso
   return new Intl.DateTimeFormat('id-ID', {
@@ -17,7 +17,7 @@ export function formatDate(iso: string | null | undefined): string {
 }
 
 export function formatPhone(raw: string): string {
-  if (!raw) return '—'
+  if (!raw) return '-'
   if (raw.length < 8) return raw
   return `${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8)}`
 }

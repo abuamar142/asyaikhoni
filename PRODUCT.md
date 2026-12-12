@@ -1,4 +1,4 @@
-# PRODUCT — Asy-Syaikhoni
+# PRODUCT: Asy-Syaikhoni
 
 Landing, katalog amalan offline, dan panel admin dalam satu app TanStack Start.
 Menggantikan Vue landing + `asyaikhoni-service` (Go) + bagian Asy-Syaikhoni di
@@ -8,7 +8,7 @@ CMS. Project lain di CMS tidak berubah.
 
 - **Framework:** TanStack Start 1.x (Vite 8, React 19, SSR + prerender)
 - **Data:** PostgreSQL 17, Drizzle ORM + Drizzle migrations
-- **Auth:** Better Auth 1.7 — email/password, cookie HttpOnly, plugin admin
+- **Auth:** Better Auth 1.7: email/password, cookie HttpOnly, plugin admin
 - **Offline:** Dexie 4 (`AsyaikhoniOfflineDB` v1), service worker
 - **UI:** Tailwind CSS v4, Fraunces/DM Sans/Amiri, lucide-react
 - **Runtime:** Bun 1.4 + srvx (Docker), nginx reverse proxy
@@ -67,7 +67,7 @@ Aturan: setiap fungsi yang menyentuh data admin memanggil
 | `santris` | `id`, `program` (pptq/tpq), `nama`, `nik` unik nullable, lahir, orang tua, `no_hp`, `tahun_masuk`, `aktif`, `catatan`, `deleted_at` |
 | `user/session/account/verification` | dibuat Better Auth CLI |
 
-Lirik disimpan sebagai JSONB (`{arab, latin}`) — bukan tabel baris — karena
+Lirik disimpan sebagai JSONB (`{arab, latin}`), bukan tabel baris, karena
 selalu dibaca utuh per amalan dan ikut dibekukan di share bundle.
 
 ## Auth
