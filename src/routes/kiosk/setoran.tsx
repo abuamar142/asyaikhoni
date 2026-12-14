@@ -1,17 +1,34 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { CheckCircle2, ChevronRight, UserRound } from 'lucide-react'
-import { useMemo, useState, type FormEvent } from 'react'
+import { useMemo, useRef, useState, type FormEvent } from 'react'
 
 import { Button, EmptyState, Field, Input, SearchInput, Select } from '@/components/ui'
-import { SURAH, findSurah, validateSetoranRange } from '@/lib/quran'
-import type { SantriKiosk, Setoran } from '@/lib/types'
+import {
+  findSurah,
+  formatSetoranRange,
+  searchSurah,
+  suggestSetoran,
+  validateSetoranRange,
+} from '@/lib/quran'
+import type { SantriKiosk, Setoran, SetoranTerakhir } from '@/lib/types'
 import { formatDateTime } from '@/lib/utils'
 import { getSession } from '@/server/auth-fns'
-import { createSetoran, listSantriKiosk } from '@/server/setoran'
+import { createSetoran, getSetoranTerakhir, listSantriKiosk } from '@/server/setoran'
 
 const PROGRAM_LABEL: Record<SantriKiosk['program'], string> = {
   pptq: 'PPTQ',
   tpq: 'TPQ',
+}
+
+function opsiSurah(query: string, terpilih: number): { value: string; label: string }[] {
+  const cocok = searchSurah(query)
+  const dipilih = terpilih ? findSurah(terpilih) : undefined
+  const daftar =
+    dipilih && !cocok.some((surah) => surah.no === dipilih.no) ? [dipilih, ...cocok] : cocok
+  return daftar.map((surah) => ({
+    value: String(surah.no),
+    label: `${surah.no}. ${surah.nama}`,
+  }))
 }
 
 type Langkah = 'pilih' | 'isi' | 'sukses'
@@ -39,12 +56,18 @@ function KioskSetoranPage() {
   const [selected, setSelected] = useState<SantriKiosk | null>(null)
   const [query, setQuery] = useState('')
   const [surahQuery, setSurahQuery] = useState('')
+  const [surahAkhirQuery, setSurahAkhirQuery] = useState('')
   const [surah, setSurah] = useState('')
-  const [dari, setDari] = useState('')
-  const [sampai, setSampai] = useState('')
+  const [surahSampai, setSurahSampai] = useState('')
+  const [ayatDari, setAyatDari] = useState('')
+  const [ayatSampai, setAyatSampai] = useState('')
+  const [last, setLast] = useState<SetoranTerakhir | null>(null)
+  const [memuat, setMemuat] = useState(false)
+  const [catatan, setCatatan] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [saved, setSaved] = useState<Setoran | null>(null)
+  const requestRef = useRef(0)
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase()
@@ -53,65 +76,144 @@ function KioskSetoranPage() {
   }, [query, santri])
 
   const surahNo = Number(surah)
+  const surahSampaiNo = Number(surahSampai)
   const surahDipilih = surahNo ? findSurah(surahNo) : undefined
+  const surahAkhirDipilih = surahSampaiNo ? findSurah(surahSampaiNo) : undefined
 
-  const surahOptions = useMemo(() => {
-    const term = surahQuery.trim().toLowerCase()
-    const cocok = term
-      ? SURAH.filter(
-          (surah) =>
-            surah.nama.toLowerCase().includes(term) ||
-            String(surah.no) === term ||
-            String(surah.no).startsWith(term),
-        )
-      : SURAH
-    const daftar =
-      surahDipilih && !cocok.some((item) => item.no === surahDipilih.no)
-        ? [surahDipilih, ...cocok]
-        : cocok
-    return daftar.map((surah) => ({
-      value: String(surah.no),
-      label: `${surah.no}. ${surah.nama}`,
-    }))
-  }, [surahQuery, surahDipilih])
+  const opsiSurahAwal = useMemo(
+    () => opsiSurah(surahQuery, surahNo),
+    [surahQuery, surahNo],
+  )
+  const opsiSurahAkhir = useMemo(
+    () => opsiSurah(surahAkhirQuery, surahSampaiNo),
+    [surahAkhirQuery, surahSampaiNo],
+  )
 
-  function pilihSantri(item: SantriKiosk) {
+  async function pilihSantri(item: SantriKiosk) {
+    const request = requestRef.current + 1
+    requestRef.current = request
     setSelected(item)
     setLangkah('isi')
     setSurahQuery('')
+    setSurahAkhirQuery('')
     setSurah('')
-    setDari('')
-    setSampai('')
+    setSurahSampai('')
+    setAyatDari('')
+    setAyatSampai('')
+    setLast(null)
+    setCatatan(null)
     setError(null)
     setSaved(null)
+    setMemuat(true)
+
+    try {
+      const terakhir = await getSetoranTerakhir({ data: { santri_id: item.id } })
+      if (requestRef.current !== request) return
+      setLast(terakhir)
+
+      const saran = suggestSetoran(
+        terakhir ? { surah: terakhir.surahSampai, ayat: terakhir.ayatSampai } : null,
+      )
+      if (saran) {
+        setSurah(String(saran.surah))
+        setSurahSampai(String(saran.surahSampai))
+        setAyatDari(String(saran.ayatDari))
+        setAyatSampai(String(saran.ayatSampai))
+        if (!terakhir) {
+          setCatatan('Belum ada setoran sebelumnya. Mulai dari Al-Fatihah 1.')
+        }
+      } else {
+        setCatatan('Setoran sebelumnya sudah sampai An-Nas 6. Pilih surah dan ayat manual.')
+      }
+    } catch (cause) {
+      if (requestRef.current === request) {
+        setError(cause instanceof Error ? cause.message : 'Gagal memuat setoran sebelumnya.')
+      }
+    } finally {
+      if (requestRef.current === request) setMemuat(false)
+    }
   }
 
   function reset() {
+    requestRef.current += 1
     setLangkah('pilih')
     setSelected(null)
     setQuery('')
     setSurahQuery('')
+    setSurahAkhirQuery('')
     setSurah('')
-    setDari('')
-    setSampai('')
+    setSurahSampai('')
+    setAyatDari('')
+    setAyatSampai('')
+    setLast(null)
+    setMemuat(false)
+    setCatatan(null)
     setError(null)
     setSaved(null)
+  }
+
+  function pilihSurahAwal(next: string) {
+    if (next === surah) return
+    setSurah(next)
+    setError(null)
+    const surahBaru = findSurah(Number(next))
+    if (!surahBaru) return
+    setAyatDari('1')
+    if (!surahSampai || surahSampai === surah) {
+      setSurahSampai(next)
+      setAyatSampai(String(Math.min(surahBaru.ayat, 2)))
+    }
+  }
+
+  function pilihSurahAkhir(next: string) {
+    if (next === surahSampai) return
+    setSurahSampai(next)
+    setError(null)
+    if (next === surah) {
+      const ayatAwal = Number(ayatDari) || 1
+      const surahAwal = findSurah(Number(surah))
+      setAyatSampai(String(Math.min(surahAwal?.ayat ?? ayatAwal, ayatAwal + 1)))
+    } else {
+      setAyatSampai('1')
+    }
+  }
+
+  function ubahAyatDari(next: string) {
+    const bersih = next.replace(/\D/g, '').slice(0, 3)
+    setAyatDari(bersih)
+    setError(null)
+    const surahAwal = findSurah(Number(surah))
+    const ayat = Number(bersih)
+    if (
+      surahAwal &&
+      ayat >= 1 &&
+      ayat <= surahAwal.ayat &&
+      surahSampai === surah &&
+      Number(ayatSampai) < ayat
+    ) {
+      setAyatSampai(String(Math.min(surahAwal.ayat, ayat + 1)))
+    }
+  }
+
+  function ubahAyatSampai(next: string) {
+    setAyatSampai(next.replace(/\D/g, '').slice(0, 3))
+    setError(null)
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!selected) return
-    if (!surah) {
-      setError('Pilih surah terlebih dahulu.')
+    if (!surah || !surahSampai) {
+      setError('Pilih surah awal dan surah akhir.')
       return
     }
-    if (!dari || !sampai) {
+    if (!ayatDari || !ayatSampai) {
       setError('Isi ayat awal dan ayat akhir.')
       return
     }
-    const awal = Number(dari)
-    const akhir = Number(sampai)
-    const rangeError = validateSetoranRange(surahNo, awal, akhir)
+    const awal = Number(ayatDari)
+    const akhir = Number(ayatSampai)
+    const rangeError = validateSetoranRange(surahNo, awal, surahSampaiNo, akhir)
     if (rangeError) {
       setError(rangeError)
       return
@@ -125,6 +227,7 @@ function KioskSetoranPage() {
           santri_id: selected.id,
           surah: surahNo,
           ayat_dari: awal,
+          surah_sampai: surahSampaiNo,
           ayat_sampai: akhir,
         },
       })
@@ -209,7 +312,7 @@ function KioskSetoranPage() {
                     <li key={item.id}>
                       <button
                         type="button"
-                        onClick={() => pilihSantri(item)}
+                        onClick={() => void pilihSantri(item)}
                         className="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3 text-left shadow-sm transition-colors hover:border-emerald-300 hover:bg-emerald-50/40 focus-visible:ring-2 focus-visible:ring-emerald-600/30 focus-visible:outline-none"
                       >
                         <span className="min-w-0">
@@ -257,6 +360,26 @@ function KioskSetoranPage() {
               </span>
             </div>
 
+            <div className="mt-3 rounded-xl border border-line bg-white px-4 py-3 text-[12px] text-stone-600">
+              {memuat ? (
+                'Memuat setoran sebelumnya…'
+              ) : last ? (
+                <>
+                  Setoran sebelumnya:{' '}
+                  <span className="font-semibold text-stone-900">
+                    {formatSetoranRange(
+                      last.surah,
+                      last.ayatDari,
+                      last.surahSampai,
+                      last.ayatSampai,
+                    )}
+                  </span>
+                </>
+              ) : (
+                'Belum ada setoran sebelumnya.'
+              )}
+            </div>
+
             <p className="mt-6 text-[10.5px] font-semibold tracking-[0.18em] text-emerald-800 uppercase">
               Langkah 2 dari 2
             </p>
@@ -267,77 +390,120 @@ function KioskSetoranPage() {
               Setoran hari ini
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Pilih surah, lalu isi ayat awal dan ayat akhir.
+              Awal sudah diisi dari setoran sebelumnya. Ubah kalau perlu, lalu tentukan ayat
+              terakhir.
             </p>
 
             <form
               onSubmit={handleSubmit}
               className="mt-5 space-y-4 rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-6"
             >
-              <Field
-                label="Cari surah"
-                htmlFor="surah_q"
-                hint="Ketik nama atau nomor surah, lalu pilih dari daftar."
-              >
-                <Input
-                  id="surah_q"
-                  value={surahQuery}
-                  onChange={(event) => setSurahQuery(event.target.value)}
-                  autoComplete="off"
-                  placeholder="Contoh: Al-Baqarah atau 2"
-                />
-              </Field>
+              {catatan ? (
+                <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12.5px] leading-relaxed text-amber-900">
+                  {catatan}
+                </p>
+              ) : null}
 
-              <Field
-                label="Surah"
-                htmlFor="surah"
-                hint={
-                  surahDipilih
-                    ? `${surahDipilih.nama} memiliki ${surahDipilih.ayat} ayat.`
-                    : 'Pilih surah yang disetorkan.'
-                }
-              >
-                <Select
-                  id="surah"
-                  value={surah}
-                  options={surahOptions}
-                  onChange={(next) => {
-                    setSurah(next)
-                    setError(null)
-                  }}
-                  placeholder={surahOptions.length ? 'Pilih surah' : 'Surah tidak ditemukan'}
-                  aria-label="Surah"
-                  disabled={surahOptions.length === 0}
-                />
-              </Field>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-4">
+                  <Field
+                    label="Cari surah awal"
+                    htmlFor="surah_q"
+                    hint="Ketik nama atau nomor surah."
+                  >
+                    <Input
+                      id="surah_q"
+                      value={surahQuery}
+                      onChange={(event) => setSurahQuery(event.target.value)}
+                      autoComplete="off"
+                      placeholder="Contoh: Al-Baqarah atau 2"
+                      disabled={memuat}
+                    />
+                  </Field>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Dari ayat" htmlFor="ayat_dari">
-                  <Input
-                    id="ayat_dari"
-                    value={dari}
-                    onChange={(event) => {
-                      setDari(event.target.value.replace(/\D/g, '').slice(0, 3))
-                      setError(null)
-                    }}
-                    inputMode="numeric"
-                    autoComplete="off"
-                    placeholder="5"
-                  />
-                </Field>
-                <Field label="Sampai ayat" htmlFor="ayat_sampai">
-                  <Input
-                    id="ayat_sampai"
-                    value={sampai}
-                    onChange={(event) => {
-                      setSampai(event.target.value.replace(/\D/g, '').slice(0, 3))
-                      setError(null)
-                    }}
-                    inputMode="numeric"
-                    autoComplete="off"
-                    placeholder="10"
-                  />
-                </Field>
+                  <Field
+                    label="Dari surah"
+                    htmlFor="surah"
+                    hint={
+                      surahDipilih
+                        ? `${surahDipilih.nama} memiliki ${surahDipilih.ayat} ayat.`
+                        : 'Pilih surah awal.'
+                    }
+                  >
+                    <Select
+                      id="surah"
+                      value={surah}
+                      options={opsiSurahAwal}
+                      onChange={pilihSurahAwal}
+                      placeholder={opsiSurahAwal.length ? 'Pilih surah' : 'Surah tidak ditemukan'}
+                      aria-label="Dari surah"
+                      disabled={memuat || opsiSurahAwal.length === 0}
+                    />
+                  </Field>
+
+                  <Field label="Dari ayat" htmlFor="ayat_dari">
+                    <Input
+                      id="ayat_dari"
+                      value={ayatDari}
+                      onChange={(event) => ubahAyatDari(event.target.value)}
+                      inputMode="numeric"
+                      autoComplete="off"
+                      placeholder="1"
+                      disabled={memuat}
+                    />
+                  </Field>
+                </div>
+
+                <div className="space-y-4">
+                  <Field
+                    label="Cari surah akhir"
+                    htmlFor="surah_akhir_q"
+                    hint="Cari bila setoran berpindah surah."
+                  >
+                    <Input
+                      id="surah_akhir_q"
+                      value={surahAkhirQuery}
+                      onChange={(event) => setSurahAkhirQuery(event.target.value)}
+                      autoComplete="off"
+                      placeholder="Contoh: Ali Imran atau 3"
+                      disabled={memuat}
+                    />
+                  </Field>
+
+                  <Field
+                    label="Sampai surah"
+                    htmlFor="surah_sampai"
+                    hint={
+                      surahAkhirDipilih
+                        ? `${surahAkhirDipilih.nama} memiliki ${surahAkhirDipilih.ayat} ayat.`
+                        : 'Pilih surah akhir.'
+                    }
+                  >
+                    <Select
+                      id="surah_sampai"
+                      value={surahSampai}
+                      options={opsiSurahAkhir}
+                      onChange={pilihSurahAkhir}
+                      placeholder={
+                        opsiSurahAkhir.length ? 'Pilih surah' : 'Surah tidak ditemukan'
+                      }
+                      aria-label="Sampai surah"
+                      disabled={memuat || opsiSurahAkhir.length === 0}
+                    />
+                  </Field>
+
+                  <Field label="Sampai ayat" htmlFor="ayat_sampai">
+                    <Input
+                      id="ayat_sampai"
+                      value={ayatSampai}
+                      onChange={(event) => ubahAyatSampai(event.target.value)}
+                      inputMode="numeric"
+                      autoComplete="off"
+                      placeholder="2"
+                      disabled={memuat}
+                    />
+                  </Field>
+                </div>
               </div>
 
               {error ? (
@@ -349,7 +515,7 @@ function KioskSetoranPage() {
                 </p>
               ) : null}
 
-              <Button type="submit" size="lg" block disabled={busy}>
+              <Button type="submit" size="lg" block disabled={busy || memuat}>
                 {busy ? 'Menyimpan…' : 'Simpan setoran'}
               </Button>
             </form>
@@ -379,7 +545,12 @@ function KioskSetoranPage() {
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-stone-500">Setoran</dt>
                 <dd className="text-right font-semibold text-stone-900">
-                  {saved.surahNama} {saved.ayatDari}-{saved.ayatSampai}
+                  {formatSetoranRange(
+                    saved.surah,
+                    saved.ayatDari,
+                    saved.surahSampai,
+                    saved.ayatSampai,
+                  )}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">

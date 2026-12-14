@@ -129,18 +129,95 @@ export function findSurah(no: number): Surah | undefined {
   return SURAH[no - 1]
 }
 
+function normalNama(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, '')
+}
+
+/** Cari surah dengan nama longgar: "Ali Imran" cocok dengan "Ali 'Imran". */
+export function searchSurah(query: string): Surah[] {
+  const term = query.trim()
+  if (!term) return [...SURAH]
+  const kata = normalNama(term)
+  return SURAH.filter(
+    (surah) =>
+      normalNama(surah.nama).includes(kata) ||
+      String(surah.no) === term ||
+      String(surah.no).startsWith(term),
+  )
+}
+
+export type AyatPoint = { surah: number; ayat: number }
+
+/** Ayat berikutnya, pindah ke surah berikutnya bila sudah di akhir surah. */
+export function nextAyah(surahNo: number, ayat: number): AyatPoint | null {
+  const surah = findSurah(surahNo)
+  if (!surah || !Number.isInteger(ayat) || ayat < 1 || ayat > surah.ayat) return null
+  if (ayat < surah.ayat) return { surah: surahNo, ayat: ayat + 1 }
+  if (surahNo < SURAH.length) return { surah: surahNo + 1, ayat: 1 }
+  return null
+}
+
+export type SetoranSuggestion = {
+  surah: number
+  ayatDari: number
+  surahSampai: number
+  ayatSampai: number
+}
+
+/**
+ * Saran awal setoran: lanjut satu ayat dari titik akhir setoran sebelumnya.
+ * Tanpa setoran sebelumnya, mulai dari Al-Fatihah 1. Bila sudah di An-Nas 6,
+ * tidak ada saran (null) dan santri memilih sendiri.
+ */
+export function suggestSetoran(last: AyatPoint | null): SetoranSuggestion | null {
+  const mulai = last ? nextAyah(last.surah, last.ayat) : { surah: 1, ayat: 1 }
+  if (!mulai) return null
+  const surah = findSurah(mulai.surah)
+  if (!surah) return null
+  return {
+    surah: mulai.surah,
+    ayatDari: mulai.ayat,
+    surahSampai: mulai.surah,
+    ayatSampai: Math.min(surah.ayat, mulai.ayat + 1),
+  }
+}
+
 /**
  * Mengembalikan pesan kesalahan pertama, atau null bila rentang valid.
  * Dipakai di klien untuk umpan balik cepat dan di server sebagai guard.
  */
-export function validateSetoranRange(no: number, dari: number, sampai: number): string | null {
-  const surah = findSurah(no)
-  if (!surah) return 'Surah tidak dikenal.'
-  if (!Number.isInteger(dari) || !Number.isInteger(sampai)) {
+export function validateSetoranRange(
+  surahDari: number,
+  ayatDari: number,
+  surahSampai: number,
+  ayatSampai: number,
+): string | null {
+  const awal = findSurah(surahDari)
+  if (!awal) return 'Surah awal tidak dikenal.'
+  const akhir = findSurah(surahSampai)
+  if (!akhir) return 'Surah akhir tidak dikenal.'
+  if (!Number.isInteger(ayatDari) || !Number.isInteger(ayatSampai)) {
     return 'Ayat harus berupa angka bulat.'
   }
-  if (dari < 1 || sampai < 1) return 'Nomor ayat dimulai dari 1.'
-  if (sampai > surah.ayat) return `${surah.nama} hanya memiliki ${surah.ayat} ayat.`
-  if (dari > sampai) return 'Ayat awal tidak boleh melebihi ayat akhir.'
+  if (ayatDari < 1 || ayatSampai < 1) return 'Nomor ayat dimulai dari 1.'
+  if (ayatDari > awal.ayat) return `${awal.nama} hanya memiliki ${awal.ayat} ayat.`
+  if (ayatSampai > akhir.ayat) return `${akhir.nama} hanya memiliki ${akhir.ayat} ayat.`
+  if (surahDari > surahSampai) return 'Surah awal tidak boleh setelah surah akhir.'
+  if (surahDari === surahSampai && ayatDari > ayatSampai) {
+    return 'Ayat awal tidak boleh melebihi ayat akhir pada surah yang sama.'
+  }
   return null
+}
+
+export function formatSetoranRange(
+  surahDari: number,
+  ayatDari: number,
+  surahSampai: number,
+  ayatSampai: number,
+): string {
+  const awal = findSurah(surahDari)
+  const akhir = findSurah(surahSampai)
+  if (!awal || !akhir) return `${surahDari}:${ayatDari} - ${surahSampai}:${ayatSampai}`
+  if (surahDari === surahSampai) return `${awal.nama} ${ayatDari}-${ayatSampai}`
+  return `${awal.nama} ${ayatDari} - ${akhir.nama} ${ayatSampai}`
 }

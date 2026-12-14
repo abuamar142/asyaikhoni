@@ -11,6 +11,7 @@ import {
   Pagination,
   SearchInput,
 } from '@/components/ui'
+import { formatSetoranRange } from '@/lib/quran'
 import type { Setoran } from '@/lib/types'
 import { formatDateTime } from '@/lib/utils'
 import { deleteSetoran, listSetoran } from '@/server/setoran'
@@ -110,7 +111,7 @@ function SetoranAdminPage() {
             value={query}
             onChange={setQuery}
             label="Cari setoran"
-            placeholder="Cari nama santri, surah, atau nomor surah"
+            placeholder="Cari nama santri atau surah"
           />
         </div>
         {filtered ? (
@@ -182,10 +183,12 @@ function SetoranAdminPage() {
                       {item.program === 'pptq' ? 'PPTQ' : 'TPQ'}
                     </td>
                     <td className="px-4 py-3 text-stone-700">
-                      <span className="font-medium text-stone-900">{item.surahNama}</span>{' '}
-                      <span className="whitespace-nowrap">
-                        {item.ayatDari}-{item.ayatSampai}
-                      </span>
+                      {formatSetoranRange(
+                        item.surah,
+                        item.ayatDari,
+                        item.surahSampai,
+                        item.ayatSampai,
+                      )}
                     </td>
                     <td className="px-3 py-3 text-right">
                       <RowAction
@@ -225,7 +228,12 @@ function SetoranAdminPage() {
         title="Hapus setoran ini?"
         description={
           deleting
-            ? `${deleting.santriNama}: ${deleting.surahNama} ${deleting.ayatDari}-${deleting.ayatSampai}. Baris yang dihapus tidak bisa dikembalikan.`
+            ? `${deleting.santriNama}: ${formatSetoranRange(
+                deleting.surah,
+                deleting.ayatDari,
+                deleting.surahSampai,
+                deleting.ayatSampai,
+              )}. Baris yang dihapus tidak bisa dikembalikan.`
             : ''
         }
         busy={busy}

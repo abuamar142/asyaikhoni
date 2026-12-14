@@ -139,6 +139,8 @@ export const setorans = pgTable(
     surah: smallint('surah').notNull(),
     surahNama: text('surah_nama').notNull(),
     ayatDari: smallint('ayat_dari').notNull(),
+    surahSampai: smallint('surah_sampai').notNull(),
+    surahSampaiNama: text('surah_sampai_nama').notNull(),
     ayatSampai: smallint('ayat_sampai').notNull(),
     dicatatOleh: text('dicatat_oleh'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import { SURAH, findSurah, validateSetoranRange } from '../src/lib/quran'
+import {
+  SURAH,
+  findSurah,
+  formatSetoranRange,
+  nextAyah,
+  searchSurah,
+  suggestSetoran,
+  validateSetoranRange,
+} from '../src/lib/quran'
 
 describe('data surah', () => {
   it('memuat 114 surah berurutan', () => {
@@ -22,29 +30,138 @@ describe('data surah', () => {
   })
 })
 
+describe('searchSurah', () => {
+  it('mencari nama tanpa peduli apostrof dan tanda hubung', () => {
+    expect(searchSurah('ali imran').map((surah) => surah.no)).toEqual([3])
+    expect(searchSurah("ali 'imran").map((surah) => surah.no)).toEqual([3])
+    expect(searchSurah('al-baqarah').map((surah) => surah.no)).toEqual([2])
+    expect(searchSurah('ya sin').map((surah) => surah.no)).toEqual([36])
+  })
+
+  it('mencari dengan nomor dan awalan nomor', () => {
+    expect(searchSurah('2').map((surah) => surah.no)).toContain(2)
+    expect(searchSurah('2').map((surah) => surah.no)).toContain(20)
+    expect(searchSurah('2').map((surah) => surah.no)).not.toContain(40)
+  })
+
+  it('mengembalikan semua surah untuk kueri kosong', () => {
+    expect(searchSurah('')).toHaveLength(114)
+  })
+})
+
+describe('nextAyah', () => {
+  it('maju satu ayat dalam surah yang sama', () => {
+    expect(nextAyah(2, 5)).toEqual({ surah: 2, ayat: 6 })
+  })
+
+  it('pindah surah setelah ayat terakhir', () => {
+    expect(nextAyah(1, 7)).toEqual({ surah: 2, ayat: 1 })
+    expect(nextAyah(2, 286)).toEqual({ surah: 3, ayat: 1 })
+    expect(nextAyah(114, 5)).toEqual({ surah: 114, ayat: 6 })
+  })
+
+  it('berhenti di akhir mushaf', () => {
+    expect(nextAyah(114, 6)).toBeNull()
+    expect(nextAyah(115, 1)).toBeNull()
+    expect(nextAyah(2, 287)).toBeNull()
+  })
+})
+
+describe('suggestSetoran', () => {
+  it('tanpa setoran sebelumnya mulai dari Al-Fatihah 1', () => {
+    expect(suggestSetoran(null)).toEqual({
+      surah: 1,
+      ayatDari: 1,
+      surahSampai: 1,
+      ayatSampai: 2,
+    })
+  })
+
+  it('melanjutkan satu ayat dari akhir setoran sebelumnya', () => {
+    expect(suggestSetoran({ surah: 2, ayat: 5 })).toEqual({
+      surah: 2,
+      ayatDari: 6,
+      surahSampai: 2,
+      ayatSampai: 7,
+    })
+  })
+
+  it('menjepit akhir ayat bila mulai di ayat terakhir surah', () => {
+    expect(suggestSetoran({ surah: 2, ayat: 285 })).toEqual({
+      surah: 2,
+      ayatDari: 286,
+      surahSampai: 2,
+      ayatSampai: 286,
+    })
+  })
+
+  it('ganti surah bila setoran sebelumnya berakhir di akhir surah', () => {
+    expect(suggestSetoran({ surah: 2, ayat: 286 })).toEqual({
+      surah: 3,
+      ayatDari: 1,
+      surahSampai: 3,
+      ayatSampai: 2,
+    })
+    expect(suggestSetoran({ surah: 1, ayat: 7 })).toEqual({
+      surah: 2,
+      ayatDari: 1,
+      surahSampai: 2,
+      ayatSampai: 2,
+    })
+  })
+
+  it('tidak menyarankan apa pun setelah An-Nas 6', () => {
+    expect(suggestSetoran({ surah: 114, ayat: 6 })).toBeNull()
+  })
+})
+
 describe('validateSetoranRange', () => {
-  it('menerima rentang yang wajar', () => {
-    expect(validateSetoranRange(2, 5, 10)).toBeNull()
-    expect(validateSetoranRange(1, 1, 7)).toBeNull()
+  it('menerima rentang dalam satu surah', () => {
+    expect(validateSetoranRange(2, 5, 2, 10)).toBeNull()
+    expect(validateSetoranRange(1, 1, 1, 7)).toBeNull()
+  })
+
+  it('menerima rentang yang berpindah surah', () => {
+    expect(validateSetoranRange(2, 286, 3, 1)).toBeNull()
+    expect(validateSetoranRange(1, 7, 2, 5)).toBeNull()
+  })
+
+  it('menerima satu ayat', () => {
+    expect(validateSetoranRange(2, 5, 2, 5)).toBeNull()
   })
 
   it('menolak surah yang tidak ada', () => {
-    expect(validateSetoranRange(0, 1, 1)).toContain('tidak dikenal')
-    expect(validateSetoranRange(115, 1, 1)).toContain('tidak dikenal')
+    expect(validateSetoranRange(0, 1, 1, 1)).toContain('Surah awal')
+    expect(validateSetoranRange(1, 1, 115, 1)).toContain('Surah akhir')
   })
 
   it('menolak ayat di luar jumlah surah', () => {
-    expect(validateSetoranRange(1, 1, 8)).toContain('7 ayat')
-    expect(validateSetoranRange(114, 1, 7)).toContain('6 ayat')
+    expect(validateSetoranRange(1, 1, 1, 8)).toContain('7 ayat')
+    expect(validateSetoranRange(114, 1, 114, 7)).toContain('6 ayat')
+    expect(validateSetoranRange(2, 287, 3, 1)).toContain('286 ayat')
   })
 
-  it('menolak urutan terbalik dan nomor nol', () => {
-    expect(validateSetoranRange(2, 10, 5)).toContain('tidak boleh melebihi')
-    expect(validateSetoranRange(2, 0, 5)).toContain('dimulai dari 1')
-    expect(validateSetoranRange(2, 1, 0)).toContain('dimulai dari 1')
+  it('menolak urutan surah terbalik', () => {
+    expect(validateSetoranRange(3, 1, 2, 5)).toContain('setelah surah akhir')
   })
 
-  it('menolak angka pecahan', () => {
-    expect(validateSetoranRange(2, 1.5, 5)).toContain('angka bulat')
+  it('menolak urutan ayat terbalik pada surah yang sama', () => {
+    expect(validateSetoranRange(2, 10, 2, 5)).toContain('tidak boleh melebihi')
+  })
+
+  it('menolak nomor nol dan angka pecahan', () => {
+    expect(validateSetoranRange(2, 0, 2, 5)).toContain('dimulai dari 1')
+    expect(validateSetoranRange(2, 1, 2, 0)).toContain('dimulai dari 1')
+    expect(validateSetoranRange(2, 1.5, 2, 5)).toContain('angka bulat')
+  })
+})
+
+describe('formatSetoranRange', () => {
+  it('meringkas rentang satu surah', () => {
+    expect(formatSetoranRange(2, 5, 2, 10)).toBe('Al-Baqarah 5-10')
+  })
+
+  it('menampilkan kedua surah untuk rentang lintas surah', () => {
+    expect(formatSetoranRange(2, 286, 3, 1)).toBe("Al-Baqarah 286 - Ali 'Imran 1")
   })
 })

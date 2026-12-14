@@ -105,6 +105,16 @@ export type Setoran = {
   surah: number
   surahNama: string
   ayatDari: number
+  surahSampai: number
+  surahSampaiNama: string
+  ayatSampai: number
+  createdAt: string
+}
+
+export type SetoranTerakhir = {
+  surah: number
+  ayatDari: number
+  surahSampai: number
   ayatSampai: number
   createdAt: string
 }

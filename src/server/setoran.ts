@@ -6,13 +6,14 @@ import { createServerFn } from '@tanstack/react-start'
 import { db } from '@/db/client'
 import { santris, setorans } from '@/db/schema'
 import { findSurah, validateSetoranRange } from '@/lib/quran'
-import type { ListResult, SantriKiosk, Setoran } from '@/lib/types'
+import type { ListResult, SantriKiosk, Setoran, SetoranTerakhir } from '@/lib/types'
 import { requireAdminSession } from '@/server/session.server'
 
 const createSchema = z.object({
   santri_id: z.string().trim().min(1),
   surah: z.number().int().min(1).max(114),
   ayat_dari: z.number().int().min(1),
+  surah_sampai: z.number().int().min(1).max(114),
   ayat_sampai: z.number().int().min(1),
 })
 
@@ -23,6 +24,7 @@ const listSchema = z.object({
 })
 
 const deleteSchema = z.object({ id: z.string().min(1) })
+const lastSchema = z.object({ santri_id: z.string().trim().min(1) })
 
 function present(
   row: typeof setorans.$inferSelect,
@@ -36,6 +38,8 @@ function present(
     surah: row.surah,
     surahNama: row.surahNama,
     ayatDari: row.ayatDari,
+    surahSampai: row.surahSampai,
+    surahSampaiNama: row.surahSampaiNama,
     ayatSampai: row.ayatSampai,
     createdAt: row.createdAt.toISOString(),
   }
@@ -46,9 +50,13 @@ function searchFilter(q?: string) {
   if (!term) return undefined
   const like = `%${term}%`
   const numeric = Number(term)
-  const parts = [ilike(santris.nama, like), ilike(setorans.surahNama, like)]
+  const parts = [
+    ilike(santris.nama, like),
+    ilike(setorans.surahNama, like),
+    ilike(setorans.surahSampaiNama, like),
+  ]
   if (Number.isInteger(numeric) && numeric >= 1 && numeric <= 114) {
-    parts.push(eq(setorans.surah, numeric))
+    parts.push(eq(setorans.surah, numeric), eq(setorans.surahSampai, numeric))
   }
   return or(...parts)
 }
@@ -71,6 +79,27 @@ export const listSantriKiosk = createServerFn({ method: 'GET' }).handler(
   },
 )
 
+/** Titik akhir setoran terakhir, untuk mengisi awal setoran berikutnya. */
+export const getSetoranTerakhir = createServerFn({ method: 'GET' })
+  .validator(lastSchema)
+  .handler(async ({ data }): Promise<SetoranTerakhir | null> => {
+    await requireAdminSession()
+    const [row] = await db
+      .select({
+        surah: setorans.surah,
+        ayatDari: setorans.ayatDari,
+        surahSampai: setorans.surahSampai,
+        ayatSampai: setorans.ayatSampai,
+        createdAt: setorans.createdAt,
+      })
+      .from(setorans)
+      .where(eq(setorans.santriId, data.santri_id))
+      .orderBy(desc(setorans.createdAt))
+      .limit(1)
+    if (!row) return null
+    return { ...row, createdAt: row.createdAt.toISOString() }
+  })
+
 export const createSetoran = createServerFn({ method: 'POST' })
   .validator(createSchema)
   .handler(async ({ data }): Promise<Setoran> => {
@@ -86,9 +115,16 @@ export const createSetoran = createServerFn({ method: 'POST' })
 
     if (!santri) throw new Error('Santri tidak ditemukan atau sudah tidak aktif.')
 
-    const surah = findSurah(data.surah)
-    if (!surah) throw new Error('Surah tidak dikenal.')
-    const rangeError = validateSetoranRange(data.surah, data.ayat_dari, data.ayat_sampai)
+    const awal = findSurah(data.surah)
+    if (!awal) throw new Error('Surah awal tidak dikenal.')
+    const akhir = findSurah(data.surah_sampai)
+    if (!akhir) throw new Error('Surah akhir tidak dikenal.')
+    const rangeError = validateSetoranRange(
+      data.surah,
+      data.ayat_dari,
+      data.surah_sampai,
+      data.ayat_sampai,
+    )
     if (rangeError) throw new Error(rangeError)
 
     const [row] = await db
@@ -96,9 +132,11 @@ export const createSetoran = createServerFn({ method: 'POST' })
       .values({
         id: crypto.randomUUID(),
         santriId: santri.id,
-        surah: surah.no,
-        surahNama: surah.nama,
+        surah: awal.no,
+        surahNama: awal.nama,
         ayatDari: data.ayat_dari,
+        surahSampai: akhir.no,
+        surahSampaiNama: akhir.nama,
         ayatSampai: data.ayat_sampai,
         dicatatOleh: session.user.id,
       })
@@ -127,6 +165,8 @@ export const listSetoran = createServerFn({ method: 'GET' })
           surah: setorans.surah,
           surahNama: setorans.surahNama,
           ayatDari: setorans.ayatDari,
+          surahSampai: setorans.surahSampai,
+          surahSampaiNama: setorans.surahSampaiNama,
           ayatSampai: setorans.ayatSampai,
           createdAt: setorans.createdAt,
         })
@@ -152,6 +192,8 @@ export const listSetoran = createServerFn({ method: 'GET' })
         surah: row.surah,
         surahNama: row.surahNama,
         ayatDari: row.ayatDari,
+        surahSampai: row.surahSampai,
+        surahSampaiNama: row.surahSampaiNama,
         ayatSampai: row.ayatSampai,
         createdAt: row.createdAt.toISOString(),
       })),
