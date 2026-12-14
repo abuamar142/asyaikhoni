@@ -821,11 +821,20 @@ export function Modal({
   wide?: boolean
 }) {
   const panelRef = useRef<HTMLDivElement>(null)
+  const onCloseRef = useRef(onClose)
+
+  // Callback disimpan di ref supaya efek di bawah hanya berjalan saat modal
+  // dibuka. Kalau `onClose` ikut jadi dependency, pemanggil yang mendefinisikan
+  // callback inline akan memicu efek ini tiap render, dan fokus field di dalam
+  // modal pindah ke panel setiap kali pengguna mengetik satu karakter.
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') onCloseRef.current()
     }
     document.addEventListener('keydown', onKey)
     const previous = document.body.style.overflow
@@ -835,7 +844,7 @@ export function Modal({
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = previous
     }
-  }, [open, onClose])
+  }, [open])
 
   if (!open) return null
 
