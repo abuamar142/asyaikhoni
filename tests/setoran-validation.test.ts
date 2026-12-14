@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  JUZ,
   SURAH,
   findSurah,
   formatSetoranRange,
+  juzFor,
   nextAyah,
-  searchSurah,
   suggestSetoran,
   validateSetoranRange,
 } from '../src/lib/quran'
@@ -30,22 +31,39 @@ describe('data surah', () => {
   })
 })
 
-describe('searchSurah', () => {
-  it('mencari nama tanpa peduli apostrof dan tanda hubung', () => {
-    expect(searchSurah('ali imran').map((surah) => surah.no)).toEqual([3])
-    expect(searchSurah("ali 'imran").map((surah) => surah.no)).toEqual([3])
-    expect(searchSurah('al-baqarah').map((surah) => surah.no)).toEqual([2])
-    expect(searchSurah('ya sin').map((surah) => surah.no)).toEqual([36])
+describe('data juz', () => {
+  it('memuat 30 juz dengan batas yang naik', () => {
+    expect(JUZ).toHaveLength(30)
+    JUZ.forEach((juz, index) => {
+      expect(juz.no).toBe(index + 1)
+      const sebelumnya = JUZ[index - 1]
+      if (!sebelumnya) return
+      const naik =
+        juz.surah > sebelumnya.surah ||
+        (juz.surah === sebelumnya.surah && juz.ayat > sebelumnya.ayat)
+      expect(naik).toBe(true)
+    })
+    expect(JUZ[0]).toMatchObject({ no: 1, surah: 1, ayat: 1 })
+    expect(JUZ[1]).toMatchObject({ no: 2, surah: 2, ayat: 142 })
+    expect(JUZ[29]).toMatchObject({ no: 30, surah: 78, ayat: 1 })
   })
 
-  it('mencari dengan nomor dan awalan nomor', () => {
-    expect(searchSurah('2').map((surah) => surah.no)).toContain(2)
-    expect(searchSurah('2').map((surah) => surah.no)).toContain(20)
-    expect(searchSurah('2').map((surah) => surah.no)).not.toContain(40)
+  it('menentukan juz dari posisi ayat', () => {
+    expect(juzFor(1, 1)?.no).toBe(1)
+    expect(juzFor(2, 141)?.no).toBe(1)
+    expect(juzFor(2, 142)?.no).toBe(2)
+    expect(juzFor(2, 253)?.no).toBe(3)
+    expect(juzFor(3, 92)?.no).toBe(3)
+    expect(juzFor(3, 93)?.no).toBe(4)
+    expect(juzFor(114, 6)?.no).toBe(30)
   })
 
-  it('mengembalikan semua surah untuk kueri kosong', () => {
-    expect(searchSurah('')).toHaveLength(114)
+  it('menolak posisi di luar mushaf', () => {
+    expect(juzFor(0, 1)).toBeUndefined()
+    expect(juzFor(115, 1)).toBeUndefined()
+    expect(juzFor(2, 287)).toBeUndefined()
+    expect(juzFor(2, 0)).toBeUndefined()
+    expect(juzFor(2, 1.5)).toBeUndefined()
   })
 })
 

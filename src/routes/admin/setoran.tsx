@@ -11,7 +11,7 @@ import {
   Pagination,
   SearchInput,
 } from '@/components/ui'
-import { formatSetoranRange } from '@/lib/quran'
+import { formatSetoranRange, juzFor } from '@/lib/quran'
 import type { Setoran } from '@/lib/types'
 import { formatDateTime } from '@/lib/utils'
 import { deleteSetoran, listSetoran } from '@/server/setoran'
@@ -173,34 +173,44 @@ function SetoranAdminPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {items.map((item) => (
-                  <tr key={item.id} className="transition-colors hover:bg-stone-50/70">
-                    <td className="px-4 py-3 whitespace-nowrap text-stone-500">
-                      <time dateTime={item.createdAt}>{formatDateTime(item.createdAt)}</time>
-                    </td>
-                    <td className="px-4 py-3 font-medium text-stone-900">{item.santriNama}</td>
-                    <td className="hidden px-4 py-3 text-stone-600 sm:table-cell">
-                      {item.program === 'pptq' ? 'PPTQ' : 'TPQ'}
-                    </td>
-                    <td className="px-4 py-3 text-stone-700">
-                      {formatSetoranRange(
-                        item.surah,
-                        item.ayatDari,
-                        item.surahSampai,
-                        item.ayatSampai,
-                      )}
-                    </td>
-                    <td className="px-3 py-3 text-right">
-                      <RowAction
-                        label={`Hapus setoran ${item.santriNama}`}
-                        tone="danger"
-                        onClick={() => setDeleting(item)}
-                      >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                      </RowAction>
-                    </td>
-                  </tr>
-                ))}
+                {items.map((item) => {
+                  const juz = juzFor(item.surah, item.ayatDari)
+                  return (
+                    <tr key={item.id} className="transition-colors hover:bg-stone-50/70">
+                      <td className="px-4 py-3 whitespace-nowrap text-stone-500">
+                        <time dateTime={item.createdAt}>{formatDateTime(item.createdAt)}</time>
+                      </td>
+                      <td className="px-4 py-3 font-medium text-stone-900">{item.santriNama}</td>
+                      <td className="hidden px-4 py-3 text-stone-600 sm:table-cell">
+                        {item.program === 'pptq' ? 'PPTQ' : 'TPQ'}
+                      </td>
+                      <td className="px-4 py-3 text-stone-700">
+                        <span className="block">
+                          {formatSetoranRange(
+                            item.surah,
+                            item.ayatDari,
+                            item.surahSampai,
+                            item.ayatSampai,
+                          )}
+                        </span>
+                        {juz ? (
+                          <span className="mt-0.5 block text-[11px] text-stone-500">
+                            Juz {juz.no}
+                          </span>
+                        ) : null}
+                      </td>
+                      <td className="px-3 py-3 text-right">
+                        <RowAction
+                          label={`Hapus setoran ${item.santriNama}`}
+                          tone="danger"
+                          onClick={() => setDeleting(item)}
+                        >
+                          <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        </RowAction>
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>

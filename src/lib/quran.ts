@@ -125,25 +125,59 @@ export const SURAH: readonly Surah[] = [
   { no: 114, nama: 'An-Nas', ayat: 6 },
 ]
 
+export type Juz = { no: number; surah: number; ayat: number }
+
+/**
+ * Awal setiap juz pada pembagian mushaf standar. Juz tidak disimpan di database:
+ * nilainya diturunkan dari posisi ayat, jadi tidak bisa berbeda dari setoran.
+ */
+export const JUZ: readonly Juz[] = [
+  { no: 1, surah: 1, ayat: 1 },
+  { no: 2, surah: 2, ayat: 142 },
+  { no: 3, surah: 2, ayat: 253 },
+  { no: 4, surah: 3, ayat: 93 },
+  { no: 5, surah: 4, ayat: 24 },
+  { no: 6, surah: 4, ayat: 148 },
+  { no: 7, surah: 5, ayat: 82 },
+  { no: 8, surah: 6, ayat: 111 },
+  { no: 9, surah: 7, ayat: 88 },
+  { no: 10, surah: 8, ayat: 41 },
+  { no: 11, surah: 9, ayat: 93 },
+  { no: 12, surah: 11, ayat: 6 },
+  { no: 13, surah: 12, ayat: 53 },
+  { no: 14, surah: 15, ayat: 1 },
+  { no: 15, surah: 17, ayat: 1 },
+  { no: 16, surah: 18, ayat: 75 },
+  { no: 17, surah: 21, ayat: 1 },
+  { no: 18, surah: 23, ayat: 1 },
+  { no: 19, surah: 25, ayat: 21 },
+  { no: 20, surah: 27, ayat: 56 },
+  { no: 21, surah: 29, ayat: 46 },
+  { no: 22, surah: 33, ayat: 31 },
+  { no: 23, surah: 36, ayat: 28 },
+  { no: 24, surah: 39, ayat: 32 },
+  { no: 25, surah: 41, ayat: 47 },
+  { no: 26, surah: 46, ayat: 1 },
+  { no: 27, surah: 51, ayat: 31 },
+  { no: 28, surah: 58, ayat: 1 },
+  { no: 29, surah: 67, ayat: 1 },
+  { no: 30, surah: 78, ayat: 1 },
+]
+
 export function findSurah(no: number): Surah | undefined {
   return SURAH[no - 1]
 }
 
-function normalNama(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]/g, '')
-}
-
-/** Cari surah dengan nama longgar: "Ali Imran" cocok dengan "Ali 'Imran". */
-export function searchSurah(query: string): Surah[] {
-  const term = query.trim()
-  if (!term) return [...SURAH]
-  const kata = normalNama(term)
-  return SURAH.filter(
-    (surah) =>
-      normalNama(surah.nama).includes(kata) ||
-      String(surah.no) === term ||
-      String(surah.no).startsWith(term),
-  )
+/** Juz yang memuat posisi ayat, atau undefined bila posisi tidak valid. */
+export function juzFor(surahNo: number, ayat: number): Juz | undefined {
+  const surah = findSurah(surahNo)
+  if (!surah || !Number.isInteger(ayat) || ayat < 1 || ayat > surah.ayat) return undefined
+  for (let index = JUZ.length - 1; index >= 0; index -= 1) {
+    const juz = JUZ[index]
+    if (!juz) continue
+    if (surahNo > juz.surah || (surahNo === juz.surah && ayat >= juz.ayat)) return juz
+  }
+  return undefined
 }
 
 type AyatPoint = { surah: number; ayat: number }
