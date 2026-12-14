@@ -60,6 +60,7 @@ export const amalans = pgTable(
     uniqueIndex('amalans_slug_key').on(t.slug),
     index('idx_amalans_public').on(t.aktif, t.deletedAt),
     index('idx_amalans_urutan').on(t.urutan, t.createdAt),
+    index('idx_amalans_kategori').using('gin', t.kategoriIds),
   ],
 )
 
@@ -122,6 +123,16 @@ export const santris = pgTable(
   (t) => [
     index('idx_santris_list').on(t.program, t.aktif, t.nama),
     index('idx_santris_deleted').on(t.deletedAt),
+    index('idx_santris_admin')
+      .on(t.program, t.nama)
+      .where(sql`${t.deletedAt} is null`),
+    index('idx_santris_publik')
+      .on(t.nama, t.id)
+      .where(sql`${t.deletedAt} is null and ${t.sembunyikanPublik} = false`),
+    index('idx_santris_kiosk')
+      .on(t.nama)
+      .where(sql`${t.aktif} and ${t.deletedAt} is null`),
+    index('idx_santris_nama_trgm').using('gin', sql`${t.nama} gin_trgm_ops`),
   ],
 )
 
@@ -148,6 +159,8 @@ export const setorans = pgTable(
   (t) => [
     index('idx_setorans_santri').on(t.santriId, t.createdAt),
     index('idx_setorans_created').on(t.createdAt),
+    index('idx_setorans_surah').on(t.surah, t.createdAt),
+    index('idx_setorans_surah_sampai').on(t.surahSampai, t.createdAt),
   ],
 )
 

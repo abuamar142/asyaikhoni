@@ -6,6 +6,7 @@ import {
   findSurah,
   formatSetoranRange,
   juzFor,
+  matchSurah,
   nextAyah,
   suggestSetoran,
   validateSetoranRange,
@@ -28,6 +29,25 @@ describe('data surah', () => {
     expect(findSurah(1)).toMatchObject({ nama: 'Al-Fatihah', ayat: 7 })
     expect(findSurah(114)).toMatchObject({ nama: 'An-Nas', ayat: 6 })
     expect(findSurah(115)).toBeUndefined()
+  })
+})
+
+describe('matchSurah', () => {
+  it('mencari nama tanpa peduli apostrof dan tanda hubung', () => {
+    expect(matchSurah('baq').map((surah) => surah.no)).toEqual([2])
+    expect(matchSurah('ali imran').map((surah) => surah.no)).toEqual([3])
+    expect(matchSurah("ali 'imran").map((surah) => surah.no)).toEqual([3])
+    expect(matchSurah('ya-sin').map((surah) => surah.no)).toEqual([36])
+  })
+
+  it('mencocokkan nomor surah secara persis', () => {
+    expect(matchSurah('2').map((surah) => surah.no)).toEqual([2])
+    expect(matchSurah('114').map((surah) => surah.no)).toEqual([114])
+    expect(matchSurah('115')).toEqual([])
+  })
+
+  it('tidak mencari nama dengan satu huruf', () => {
+    expect(matchSurah('a')).toEqual([])
   })
 })
 

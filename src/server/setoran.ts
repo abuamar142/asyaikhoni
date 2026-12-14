@@ -1,11 +1,11 @@
-import { and, asc, desc, eq, ilike, isNull, or, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, ilike, inArray, isNull, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
 
 import { createServerFn } from '@tanstack/react-start'
 
 import { db } from '@/db/client'
 import { santris, setorans } from '@/db/schema'
-import { findSurah, validateSetoranRange } from '@/lib/quran'
+import { findSurah, matchSurah, validateSetoranRange } from '@/lib/quran'
 import type { ListResult, SantriKiosk, Setoran, SetoranTerakhir } from '@/lib/types'
 import { requireAdminSession } from '@/server/session.server'
 
@@ -48,15 +48,11 @@ function present(
 function searchFilter(q?: string) {
   const term = q?.trim()
   if (!term) return undefined
-  const like = `%${term}%`
-  const numeric = Number(term)
-  const parts = [
-    ilike(santris.nama, like),
-    ilike(setorans.surahNama, like),
-    ilike(setorans.surahSampaiNama, like),
-  ]
-  if (Number.isInteger(numeric) && numeric >= 1 && numeric <= 114) {
-    parts.push(eq(setorans.surah, numeric), eq(setorans.surahSampai, numeric))
+  const like = `%${term.replace(/[%_\\]/g, '\\$&')}%`
+  const parts = [ilike(santris.nama, like)]
+  const cocok = matchSurah(term).map((surah) => surah.no)
+  if (cocok.length) {
+    parts.push(inArray(setorans.surah, cocok), inArray(setorans.surahSampai, cocok))
   }
   return or(...parts)
 }
@@ -155,6 +151,14 @@ export const listSetoran = createServerFn({ method: 'GET' })
     const limit = data.limit ?? 25
     const offset = data.offset ?? 0
 
+    const countQuery = filter
+      ? db
+          .select({ count: sql<number>`count(*)::int` })
+          .from(setorans)
+          .innerJoin(santris, eq(setorans.santriId, santris.id))
+          .where(filter)
+      : db.select({ count: sql<number>`count(*)::int` }).from(setorans)
+
     const [rows, totals] = await Promise.all([
       db
         .select({
@@ -176,11 +180,7 @@ export const listSetoran = createServerFn({ method: 'GET' })
         .orderBy(desc(setorans.createdAt))
         .limit(limit)
         .offset(offset),
-      db
-        .select({ count: sql<number>`count(*)::int` })
-        .from(setorans)
-        .innerJoin(santris, eq(setorans.santriId, santris.id))
-        .where(filter),
+      countQuery,
     ])
 
     return {

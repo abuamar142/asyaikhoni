@@ -168,6 +168,24 @@ export function findSurah(no: number): Surah | undefined {
   return SURAH[no - 1]
 }
 
+function normalNama(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, '')
+}
+
+/** Surah yang cocok untuk pencarian teks; nomor dicocokkan persis. */
+export function matchSurah(query: string): Surah[] {
+  const term = query.trim()
+  if (!term) return []
+  const numeric = Number(term)
+  if (Number.isInteger(numeric) && numeric >= 1 && numeric <= 114) {
+    const surah = findSurah(numeric)
+    return surah ? [surah] : []
+  }
+  const kata = normalNama(term)
+  if (kata.length < 2) return []
+  return SURAH.filter((surah) => normalNama(surah.nama).includes(kata))
+}
+
 /** Juz yang memuat posisi ayat, atau undefined bila posisi tidak valid. */
 export function juzFor(surahNo: number, ayat: number): Juz | undefined {
   const surah = findSurah(surahNo)
