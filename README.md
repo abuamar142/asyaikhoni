@@ -19,11 +19,12 @@ Vue + Go service + CMS untuk project ini.
 
 - **Publik:** beranda, sejarah, katalog amalan (cari + filter kategori), detail
   lirik Arab/Latin (ukuran huruf & toggle Latin), koleksi offline, share bundle,
-  daftar santri di `/santri` (bisa dimatikan) dengan pencarian nama; klik satu
-  baris untuk membuka detail lewat NIK.
-- **Admin** (`/login` → `/admin`): CRUD santri (PPTQ/TPQ, termasuk sembunyikan
-  santri dari daftar publik), CRUD amalan + editor lirik + upload ikon, CRUD
-  kategori, pengaturan publikasi situs.
+  form pendaftaran `/daftar`, daftar santri di `/santri` (bisa dimatikan) dengan
+  pencarian nama; klik satu baris untuk membuka detail lewat NIK.
+- **Admin** (`/login` → `/admin`): antrean pendaftaran, CRUD santri (PPTQ/TPQ,
+  termasuk sembunyikan santri dari daftar publik), kiosk setoran hafalan + daftar
+  setoran, CRUD amalan + editor lirik + upload ikon, CRUD kategori, pengaturan
+  publikasi situs.
 - **SEO:** SSR untuk halaman dari database, prerender `/` dan `/sejarah`,
   sitemap dinamis, robots (admin `noindex`).
 - **PWA:** manifest + service worker; cache hanya halaman publik/asset:
@@ -46,16 +47,18 @@ src/
 │  ├─ amalan/$slug.tsx     # detail + fallback IndexedDB saat offline
 │  ├─ amalan/koleksi.tsx   # koleksi offline (client-only)
 │  ├─ amalan/share/$shareId.tsx
+│  ├─ daftar.tsx           # form pendaftaran publik
 │  ├─ santri.tsx           # daftar santri publik (toggle di pengaturan)
 │  ├─ login.tsx
 │  ├─ admin.tsx            # guard + shell
-│  ├─ admin/{santri,amalan,kategori,pendaftaran,pengaturan}.tsx
+│  ├─ admin/{santri,amalan,kategori,pendaftaran,pengaturan,setoran}.tsx
+│  ├─ kiosk/setoran.tsx    # input setoran hafalan (admin)
 │  ├─ api/auth/$.ts        # Better Auth handler
 │  ├─ api/upload.ts        # upload ikon (admin)
 │  ├─ api/health.ts
 │  ├─ uploads/$file.ts     # serve file upload
 │  └─ sitemap[.]xml.ts
-├─ server/                 # server functions (santri, santri-publik, pengaturan, amalan, kategori, share, auth)
+├─ server/                 # server functions (santri, santri-publik, pengaturan, pendaftaran, setoran, amalan, kategori, share, auth)
 ├─ db/                     # schema, auth-schema, client, migrate, seed
 ├─ lib/                    # types, utils, validasi, offline Dexie, share
 ├─ components/             # UI, landing, admin, amalan
@@ -79,7 +82,7 @@ Perintah lain:
 
 ```bash
 bun run typecheck
-bun run test                  # vitest (validasi NIK/HP/tanggal)
+bun run test                  # vitest (validasi pendaftaran, NIK/HP, logika setoran)
 bun run build                 # SSR + prerender / dan /sejarah
 bun run db:generate           # setelah mengubah src/db/schema.ts
 ```
