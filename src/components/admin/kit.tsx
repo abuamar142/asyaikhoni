@@ -120,3 +120,65 @@ export function FormSection({
     </fieldset>
   )
 }
+
+/**
+ * Sakelar on/off. Memakai role="switch" supaya pembaca layar mengumumkan
+ * statusnya, bukan sekadar tombol biasa.
+ */
+export function Switch({
+  id,
+  checked,
+  onChange,
+  label,
+  description,
+  disabled,
+  className,
+}: {
+  id: string
+  checked: boolean
+  onChange: (next: boolean) => void
+  label: string
+  description?: string
+  disabled?: boolean
+  className?: string
+}) {
+  return (
+    <div className={cn('flex items-start justify-between gap-5', className)}>
+      <div className="min-w-0">
+        <label
+          id={`${id}-label`}
+          htmlFor={id}
+          className="block cursor-pointer text-[13px] font-semibold text-stone-800"
+        >
+          {label}
+        </label>
+        {description ? (
+          <p className="mt-0.5 max-w-[62ch] text-[12px] leading-relaxed text-stone-500">
+            {description}
+          </p>
+        ) : null}
+      </div>
+      <button
+        id={id}
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-labelledby={`${id}-label`}
+        disabled={disabled}
+        onClick={() => onChange(!checked)}
+        className={cn(
+          'relative mt-0.5 h-6 w-11 shrink-0 rounded-full border transition-colors focus-visible:ring-2 focus-visible:ring-emerald-600/30 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60',
+          checked ? 'border-emerald-700 bg-emerald-700' : 'border-stone-300 bg-stone-200',
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            'absolute top-0.5 left-0.5 h-[18px] w-[18px] rounded-full bg-white shadow-sm transition-transform',
+            checked && 'translate-x-5',
+          )}
+        />
+      </button>
+    </div>
+  )
+}

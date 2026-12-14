@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import { useToast } from '@/components/providers'
-import { FormSection } from '@/components/admin/kit'
+import { FormSection, Switch } from '@/components/admin/kit'
 import { Button, DatePicker, Field, Input, Select, Textarea } from '@/components/ui'
 import type { Gender, Program, Santri } from '@/lib/types'
 import { createSantri, updateSantri } from '@/server/santri'
@@ -20,6 +20,7 @@ type FormState = {
   no_hp: string
   tahun_masuk: string
   aktif: boolean
+  sembunyikan_publik: boolean
   catatan: string
 }
 
@@ -38,6 +39,7 @@ function initialState(santri: Santri | null): FormState {
     no_hp: santri?.noHp ?? '',
     tahun_masuk: santri?.tahunMasuk != null ? String(santri.tahunMasuk) : '',
     aktif: santri?.aktif ?? true,
+    sembunyikan_publik: santri?.sembunyikanPublik ?? false,
     catatan: santri?.catatan ?? '',
   }
 }
@@ -83,6 +85,7 @@ export function SantriForm({
         no_hp: values.no_hp,
         tahun_masuk: values.tahun_masuk ? Number(values.tahun_masuk) : null,
         aktif: values.aktif,
+        sembunyikan_publik: values.sembunyikan_publik,
         catatan: values.catatan,
       }
 
@@ -260,6 +263,16 @@ export function SantriForm({
             placeholder="Data yang masih perlu dikonfirmasi, dsb."
           />
         </Field>
+      </FormSection>
+
+      <FormSection title="Publikasi" description="Atur tampilnya santri di daftar publik.">
+        <Switch
+          id="sembunyikan_publik"
+          checked={values.sembunyikan_publik}
+          onChange={(next) => set('sembunyikan_publik', next)}
+          label="Sembunyikan dari daftar publik"
+          description="Aktifkan bila nama santri ini tidak boleh muncul di halaman daftar santri publik. Data di panel admin tidak berubah."
+        />
       </FormSection>
 
       {error ? (

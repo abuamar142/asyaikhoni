@@ -113,6 +113,7 @@ export const santris = pgTable(
     noHp: text('no_hp').notNull().default(''),
     tahunMasuk: smallint('tahun_masuk'),
     aktif: boolean('aktif').notNull().default(true),
+    sembunyikanPublik: boolean('sembunyikan_publik').notNull().default(false),
     catatan: text('catatan').notNull().default(''),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -123,6 +124,16 @@ export const santris = pgTable(
     index('idx_santris_deleted').on(t.deletedAt),
   ],
 )
+
+/**
+ * Pengaturan global situs. Nilai disimpan sebagai JSON bertipe supaya
+ * penambahan setting baru tidak selalu menuntut migrasi kolom.
+ */
+export const pengaturan = pgTable('pengaturan', {
+  key: text('key').primaryKey(),
+  value: jsonb('value').$type<unknown>().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
 
 export type PendaftaranStatus = 'baru' | 'disetujui' | 'ditolak'
 

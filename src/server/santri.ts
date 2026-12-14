@@ -27,6 +27,7 @@ const santriFields = {
   no_hp: z.string().trim().max(24).optional(),
   tahun_masuk: z.number().int().min(1900).max(2100).optional().nullable(),
   aktif: z.boolean().optional(),
+  sembunyikan_publik: z.boolean().optional(),
   catatan: z.string().trim().max(1000).optional(),
 }
 
@@ -46,6 +47,7 @@ const updateSchema = z.object({
   no_hp: z.string().trim().max(24).optional(),
   tahun_masuk: z.number().int().min(1900).max(2100).optional().nullable(),
   aktif: z.boolean().optional(),
+  sembunyikan_publik: z.boolean().optional(),
   catatan: z.string().trim().max(1000).optional(),
 })
 
@@ -70,6 +72,7 @@ function present(row: typeof santris.$inferSelect): Santri {
     noHp: row.noHp,
     tahunMasuk: row.tahunMasuk,
     aktif: row.aktif,
+    sembunyikanPublik: row.sembunyikanPublik,
     catatan: row.catatan,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
@@ -159,6 +162,7 @@ export const createSantri = createServerFn({ method: 'POST' })
           noHp: normalizePhone(data.no_hp),
           tahunMasuk: data.tahun_masuk ?? null,
           aktif: data.aktif ?? true,
+          sembunyikanPublik: data.sembunyikan_publik ?? false,
           catatan: data.catatan ?? '',
         })
         .returning()
@@ -190,6 +194,7 @@ export const updateSantri = createServerFn({ method: 'POST' })
     if (data.no_hp !== undefined) patch.noHp = normalizePhone(data.no_hp)
     if (data.tahun_masuk !== undefined) patch.tahunMasuk = data.tahun_masuk ?? null
     if (data.aktif !== undefined) patch.aktif = data.aktif
+    if (data.sembunyikan_publik !== undefined) patch.sembunyikanPublik = data.sembunyikan_publik
     if (data.catatan !== undefined) patch.catatan = data.catatan
 
     try {

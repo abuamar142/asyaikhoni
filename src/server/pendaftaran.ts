@@ -2,7 +2,6 @@ import { and, asc, desc, eq, gte, ilike, or, sql, type SQL } from 'drizzle-orm'
 import { z } from 'zod'
 
 import { createServerFn } from '@tanstack/react-start'
-import { getRequestHeaders } from '@tanstack/react-start/server'
 
 import { db } from '@/db/client'
 import {
@@ -14,6 +13,7 @@ import {
 import { birthDateError, generateKode, hitWithinLimit } from '@/lib/pendaftaran-validation'
 import { normalizeDate, normalizeNik, normalizePhone } from '@/lib/santri-validation'
 import type { ListResult, Pendaftaran } from '@/lib/types'
+import { assertSameOrigin, getClientIp } from '@/server/request.server'
 import { requireAdminSession } from '@/server/session.server'
 
 const PROGRAMS = ['pptq', 'tpq'] as const
@@ -28,33 +28,6 @@ const MAX_PER_HP_DAY = 3
 
 /** Jendela pembatas laju per IP, cukup untuk satu container app. */
 const hitsByIp = new Map<string, number[]>()
-
-function clientIp(): string {
-  const headers = getRequestHeaders()
-  const forwarded = headers.get('x-forwarded-for')
-  if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim()
-    if (first) return first
-  }
-  return headers.get('x-real-ip') ?? 'lokal'
-}
-
-/**
- * Server function adalah endpoint HTTP, jadi permintaan POST dari origin lain
- * ditolak walau tidak memakai cookie sesi.
- */
-function assertSameOrigin(): void {
-  const headers = getRequestHeaders()
-  const origin = headers.get('origin')
-  if (!origin) return
-  let host: string
-  try {
-    host = new URL(origin).host
-  } catch {
-    throw new Error('Permintaan ditolak.')
-  }
-  if (host !== headers.get('host')) throw new Error('Permintaan ditolak.')
-}
 
 /**
  * Drizzle membungkus error Postgres sebagai `cause`, dan nama constraint ada di
@@ -123,7 +96,7 @@ export const submitPendaftaran = createServerFn({ method: 'POST' })
       return { kode: generateKode(), nama: data.nama }
     }
 
-    const ip = clientIp()
+    const ip = getClientIp()
     const now = Date.now()
     const limited = hitWithinLimit(hitsByIp.get(ip) ?? [], now, HOUR_MS, MAX_PER_IP_HOUR)
     hitsByIp.set(ip, limited.hits)

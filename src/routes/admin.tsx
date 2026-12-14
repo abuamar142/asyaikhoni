@@ -13,6 +13,7 @@ import {
   GraduationCap,
   LogOut,
   Menu,
+  Settings2,
   Tags,
   X,
   type LucideIcon,
@@ -61,6 +62,10 @@ const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
       { to: '/admin/amalan', label: 'Amalan', icon: BookOpen },
       { to: '/admin/kategori', label: 'Kategori', icon: Tags },
     ],
+  },
+  {
+    label: 'Sistem',
+    items: [{ to: '/admin/pengaturan', label: 'Pengaturan', icon: Settings2 }],
   },
 ]
 

@@ -15,6 +15,13 @@
       "when": 1797067500450,
       "tag": "0001_loud_whiplash",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797217540827,
+      "tag": "0002_confused_giant_girl",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router'
-import { Pencil, Plus, Search, Trash2, UsersRound } from 'lucide-react'
+import { EyeOff, Pencil, Plus, Search, Trash2, UsersRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { PageHeader, Panel, RowAction, Toolbar } from '@/components/admin/kit'
@@ -256,6 +256,12 @@ function SantriAdminPage() {
                   >
                     <td className="px-4 py-3">
                       <p className="font-semibold text-stone-800">{santri.nama}</p>
+                      {santri.sembunyikanPublik ? (
+                        <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-stone-500">
+                          <EyeOff className="h-3 w-3" aria-hidden="true" />
+                          Disembunyikan dari publik
+                        </p>
+                      ) : null}
                       {santri.catatan ? (
                         <p className="mt-0.5 max-w-[24ch] text-[11px] leading-relaxed text-amber-700">
                           {santri.catatan}

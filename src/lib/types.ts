@@ -48,10 +48,46 @@ export type Santri = {
   noHp: string
   tahunMasuk: number | null
   aktif: boolean
+  sembunyikanPublik: boolean
   catatan: string
   createdAt: string
   updatedAt: string
 }
+
+/** Baris yang boleh dikirim ke halaman publik. Tanpa NIK, HP, atau data orang tua. */
+export type SantriPublik = {
+  id: string
+  nama: string
+  program: Program
+  tahunMasuk: number | null
+  aktif: boolean
+}
+
+export type SantriPublikResult =
+  | { enabled: false }
+  | {
+      enabled: true
+      items: SantriPublik[]
+      total: number
+      page: number
+      pageSize: number
+    }
+
+/** Detail untuk pencarian NIK; tanpa nomor HP, orang tua, atau catatan admin. */
+export type SantriPublikDetail = {
+  nama: string
+  program: Program
+  tahunMasuk: number | null
+  aktif: boolean
+  jenisKelamin: Gender | null
+  tempatLahir: string
+  tanggalLahir: string | null
+}
+
+export type SantriPublikDetailResult =
+  | { enabled: false }
+  | { found: false }
+  | { found: true; santri: SantriPublikDetail }
 
 export type PendaftaranStatus = 'baru' | 'disetujui' | 'ditolak'
 

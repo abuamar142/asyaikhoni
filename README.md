@@ -18,15 +18,22 @@ Vue + Go service + CMS untuk project ini.
 ## Fitur
 
 - **Publik:** beranda, sejarah, katalog amalan (cari + filter kategori), detail
-  lirik Arab/Latin (ukuran huruf & toggle Latin), koleksi offline, share bundle.
-- **Admin** (`/login` → `/admin`): CRUD santri (PPTQ/TPQ), CRUD amalan + editor
-  lirik + upload ikon, CRUD kategori.
+  lirik Arab/Latin (ukuran huruf & toggle Latin), koleksi offline, share bundle,
+  daftar santri di `/santri` (bisa dimatikan) dengan pencarian nama; klik satu
+  baris untuk membuka detail lewat NIK.
+- **Admin** (`/login` → `/admin`): CRUD santri (PPTQ/TPQ, termasuk sembunyikan
+  santri dari daftar publik), CRUD amalan + editor lirik + upload ikon, CRUD
+  kategori, pengaturan publikasi situs.
 - **SEO:** SSR untuk halaman dari database, prerender `/` dan `/sejarah`,
   sitemap dinamis, robots (admin `noindex`).
 - **PWA:** manifest + service worker; cache hanya halaman publik/asset:
-  `/admin`, `/login`, `/api`, dan `/uploads` tidak pernah masuk cache.
-- **Privasi:** NIK dan nomor HP santri hanya lewat server function yang lolos
-  `requireAdminSession()`; tidak ada endpoint publik untuk data santri.
+  `/admin`, `/login`, `/daftar`, `/santri`, `/api`, dan `/uploads` tidak pernah
+  masuk cache.
+- **Privasi:** data santri penuh (NIK, HP, orang tua, catatan) hanya lewat server
+  function yang lolos `requireAdminSession()`. Halaman publik `/santri` hanya
+  menerima nama, program, tahun masuk, dan status; cek detail lewat NIK
+  mengembalikan data kelahiran tanpa HP/orang tua/catatan, dan hanya aktif bila
+  pengurus menyalakannya di `/admin/pengaturan`.
 
 ## Struktur
 
@@ -39,15 +46,16 @@ src/
 │  ├─ amalan/$slug.tsx     # detail + fallback IndexedDB saat offline
 │  ├─ amalan/koleksi.tsx   # koleksi offline (client-only)
 │  ├─ amalan/share/$shareId.tsx
+│  ├─ santri.tsx           # daftar santri publik (toggle di pengaturan)
 │  ├─ login.tsx
 │  ├─ admin.tsx            # guard + shell
-│  ├─ admin/{santri,amalan,kategori}.tsx
+│  ├─ admin/{santri,amalan,kategori,pendaftaran,pengaturan}.tsx
 │  ├─ api/auth/$.ts        # Better Auth handler
 │  ├─ api/upload.ts        # upload ikon (admin)
 │  ├─ api/health.ts
 │  ├─ uploads/$file.ts     # serve file upload
 │  └─ sitemap[.]xml.ts
-├─ server/                 # server functions (santri, amalan, kategori, share, auth)
+├─ server/                 # server functions (santri, santri-publik, pengaturan, amalan, kategori, share, auth)
 ├─ db/                     # schema, auth-schema, client, migrate, seed
 ├─ lib/                    # types, utils, validasi, offline Dexie, share
 ├─ components/             # UI, landing, admin, amalan
@@ -171,5 +179,10 @@ Uji restore ke container scratch sebelum mengandalkannya.
 - `trustedOrigins` Better Auth dibatasi ke domain produksi + localhost.
 - Rate limit login aktif; share dibatasi 12 permintaan/menit per IP (per
   instance).
-- NIK tidak dipakai sebagai kata kunci pencarian (menghindari PII di query log).
+- Pencarian daftar admin tidak memakai NIK. Lookup NIK publik hanya untuk baris
+  yang dipilih, memakai POST (NIK tidak masuk URL), tidak menulis NIK ke log,
+  dibatasi 8 percobaan per 10 menit per IP, dan mengembalikan "tidak ditemukan"
+  yang seragam.
+- Santri dengan `sembunyikan_publik = true` tidak muncul di daftar maupun hasil
+  lookup NIK.
 - Dokumen sumber dan CSV/JSON santri tidak boleh masuk git.
