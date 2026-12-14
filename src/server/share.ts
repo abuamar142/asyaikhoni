@@ -11,7 +11,15 @@ const itemSchema = z.object({
   amalan_id: z.string().min(1).max(64),
   title: z.string().min(1).max(200),
   slug: z.string().max(120).optional(),
-  lyrics: z.array(z.object({ id: z.string().optional(), arab: z.string(), latin: z.string().nullable().optional() })).max(500),
+  lyrics: z
+    .array(
+      z.object({
+        id: z.string().max(64).optional(),
+        arab: z.string().max(6000),
+        latin: z.string().max(6000).nullable().optional(),
+      }),
+    )
+    .max(500),
   folder_path: z.string().max(300).nullable().optional(),
   sort_order: z.number().int().min(0).max(10000).optional(),
   version_at_share: z.number().int().min(1).max(1000).optional(),
