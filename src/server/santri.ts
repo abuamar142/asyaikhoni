@@ -6,6 +6,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { db } from '@/db/client'
 import { santris, type Gender, type Program } from '@/db/schema'
 import type { ListResult, Santri } from '@/lib/types'
+import { uniqueViolation } from '@/server/db-errors.server'
 import { normalizeDate, normalizeNik, normalizePhone } from '@/lib/santri-validation'
 import { requireAdminSession } from '@/server/session.server'
 
@@ -50,11 +51,6 @@ const updateSchema = z.object({
   sembunyikan_publik: z.boolean().optional(),
   catatan: z.string().trim().max(1000).optional(),
 })
-
-function isDuplicate(error: unknown): boolean {
-  const e = error as { code?: string; cause?: { code?: string } } | null
-  return e?.code === '23505' || e?.cause?.code === '23505'
-}
 
 function present(row: typeof santris.$inferSelect): Santri {
   return {
@@ -160,7 +156,7 @@ export const createSantri = createServerFn({ method: 'POST' })
       if (!row) throw new Error('Gagal menyimpan santri')
       return present(row)
     } catch (error) {
-      if (isDuplicate(error)) throw new Error('NIK sudah dipakai santri lain')
+      if (uniqueViolation(error) !== null) throw new Error('NIK sudah dipakai santri lain')
       throw error
     }
   })
@@ -193,7 +189,7 @@ export const updateSantri = createServerFn({ method: 'POST' })
       if (!row) throw new Error('Santri tidak ditemukan')
       return present(row)
     } catch (error) {
-      if (isDuplicate(error)) throw new Error('NIK sudah dipakai santri lain')
+      if (uniqueViolation(error) !== null) throw new Error('NIK sudah dipakai santri lain')
       throw error
     }
   })

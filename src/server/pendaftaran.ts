@@ -13,6 +13,7 @@ import {
 import { birthDateError, generateKode, hitWithinLimit } from '@/lib/pendaftaran-validation'
 import { normalizeDate, normalizeNik, normalizePhone } from '@/lib/santri-validation'
 import type { ListResult, Pendaftaran } from '@/lib/types'
+import { uniqueViolation } from '@/server/db-errors.server'
 import { assertSameOrigin, getClientIp } from '@/server/request.server'
 import { requireAdminSession } from '@/server/session.server'
 
@@ -28,23 +29,6 @@ const MAX_PER_HP_DAY = 3
 
 /** Jendela pembatas laju per IP, cukup untuk satu container app. */
 const hitsByIp = new Map<string, number[]>()
-
-/**
- * Drizzle membungkus error Postgres sebagai `cause`, dan nama constraint ada di
- * `constraint_name` (bukan `constraint`). Telusuri rantai cause supaya pelanggaran
- * unik bisa dibedakan: NIK duplikat ditolak, kode bentrok dicoba ulang.
- */
-function uniqueViolation(error: unknown): string | null {
-  let node: unknown = error
-  for (let depth = 0; depth < 5 && node; depth += 1) {
-    const e = node as
-      | { code?: string; constraint?: string; constraint_name?: string; cause?: unknown }
-      | null
-    if (e?.code === '23505') return e.constraint_name ?? e.constraint ?? ''
-    node = e?.cause
-  }
-  return null
-}
 
 function present(row: typeof pendaftaranSantri.$inferSelect): Pendaftaran {
   return {
