@@ -56,6 +56,7 @@ function present(row: typeof shareBundles.$inferSelect): ShareBundleView {
 const buckets = new Map<string, { count: number; resetAt: number }>()
 const WINDOW_MS = 60_000
 const MAX_PER_WINDOW = 12
+const MAX_PAYLOAD_BYTES = 2_000_000
 
 function clientIp(): string {
   const headers = getRequestHeaders()
@@ -66,6 +67,11 @@ function clientIp(): string {
 function allowShare(): boolean {
   const ip = clientIp()
   const now = Date.now()
+  if (buckets.size > 1_000) {
+    for (const [key, item] of buckets) {
+      if (item.resetAt <= now) buckets.delete(key)
+    }
+  }
   const bucket = buckets.get(ip)
   if (!bucket || bucket.resetAt <= now) {
     buckets.set(ip, { count: 1, resetAt: now + WINDOW_MS })
@@ -81,6 +87,9 @@ export const createShare = createServerFn({ method: 'POST' })
   .handler(async ({ data }): Promise<ShareBundleView> => {
     if (!allowShare()) {
       throw new Error('Terlalu banyak membuat link. Coba lagi sebentar.')
+    }
+    if (JSON.stringify(data).length > MAX_PAYLOAD_BYTES) {
+      throw new Error('Koleksi terlalu besar. Kurangi jumlah atau panjang lirik.')
     }
 
     const publicShareId = crypto.randomUUID().replace(/-/g, '').slice(0, 8)
