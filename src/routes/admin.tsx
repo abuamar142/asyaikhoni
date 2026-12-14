@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+import { useToast } from '@/components/providers'
 import { authClient } from '@/lib/auth-client'
 import { getSession } from '@/server/auth-fns'
 import { countPendaftaranBaru } from '@/server/pendaftaran'
@@ -208,6 +209,7 @@ function AdminLayout() {
   const { pendaftaranBaru } = Route.useLoaderData()
   const navigate = useNavigate()
   const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const { push, clear } = useToast()
   const [navOpen, setNavOpen] = useState(false)
 
   useEffect(() => {
@@ -229,8 +231,18 @@ function AdminLayout() {
   }, [navOpen])
 
   async function handleLogout() {
-    await authClient.signOut()
-    await navigate({ to: '/login', search: { redirect: undefined } })
+    try {
+      const result = await authClient.signOut()
+      clear()
+      if (result.error) {
+        push(result.error.message ?? 'Gagal keluar', 'error')
+        return
+      }
+      push('Berhasil keluar', 'success')
+      await navigate({ to: '/login', search: { redirect: undefined } })
+    } catch (error) {
+      push(error instanceof Error ? error.message : 'Gagal keluar', 'error')
+    }
   }
 
   const email = context.session.user.email

@@ -23,7 +23,10 @@ export function PwaRegister() {
         const announce = () => {
           if (announced) return
           announced = true
-          push('Versi baru tersedia. Muat ulang untuk memakainya.', 'info')
+          push('Versi baru tersedia.', 'info', {
+            label: 'Muat ulang',
+            onClick: () => window.location.reload(),
+          })
         }
         if (registration.waiting && navigator.serviceWorker.controller) announce()
         registration.addEventListener('updatefound', () => {

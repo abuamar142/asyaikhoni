@@ -2,6 +2,7 @@ import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
 import { ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 
+import { useToast } from '@/components/providers'
 import { Button, Field, Input } from '@/components/ui'
 import { authClient } from '@/lib/auth-client'
 import { getSession } from '@/server/auth-fns'
@@ -25,6 +26,7 @@ export const Route = createFileRoute('/login')({
 
 function LoginPage() {
   const navigate = useNavigate()
+  const { push, clear } = useToast()
   const { redirect: redirectTo } = Route.useSearch()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -41,6 +43,8 @@ function LoginPage() {
         setError(result.error.message ?? 'Email atau password salah')
         return
       }
+      clear()
+      push('Berhasil masuk. Selamat datang.', 'success')
       await navigate({ to: redirectTo ?? '/admin/santri' })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Gagal masuk')

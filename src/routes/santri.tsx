@@ -2,6 +2,7 @@ import { createFileRoute, notFound, useNavigate } from '@tanstack/react-router'
 import { Search, ShieldCheck, UsersRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+import { useToast } from '@/components/providers'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { Badge, Button, EmptyState, Field, Input, Modal, Pagination, Select } from '@/components/ui'
@@ -61,6 +62,7 @@ function SantriPublikPage() {
   const { items, total, page, pageSize } = Route.useLoaderData()
   const search = Route.useSearch()
   const navigate = useNavigate({ from: '/santri' })
+  const { push } = useToast()
   const [query, setQuery] = useState(search.q ?? '')
   const [lookupOpen, setLookupOpen] = useState(false)
   const [nik, setNik] = useState('')
@@ -119,7 +121,10 @@ function SantriPublikPage() {
         setNikError('Halaman daftar santri publik sedang dimatikan.')
         return
       }
-      if (result.found) setDetail(result.santri)
+      if (result.found) {
+        setDetail(result.santri)
+        push('Data santri ditemukan', 'success')
+      }
     } catch (error) {
       setNikError(
         error instanceof Error
