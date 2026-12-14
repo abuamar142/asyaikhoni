@@ -187,16 +187,27 @@ export function Select({
       setOpen(false)
       triggerRef.current?.focus()
     }
-    const onReflow = () => setOpen(false)
+    const onResize = () => setOpen(false)
+    /**
+     * Gulir halaman menutup dropdown, tetapi gulir di dalam daftar opsi tidak.
+     * Daftar berisi 114 surah dan harus bisa digulir; hover atau tombol panah
+     * memanggil scrollIntoView pada opsi aktif, dan event scroll itu tidak
+     * boleh dianggap sebagai halaman yang bergeser.
+     */
+    const onScroll = (event: Event) => {
+      const target = event.target
+      if (target instanceof Node && listRef.current?.contains(target)) return
+      setOpen(false)
+    }
     document.addEventListener('pointerdown', onPointerDown, true)
     document.addEventListener('keydown', onKey)
-    window.addEventListener('resize', onReflow)
-    window.addEventListener('scroll', onReflow, true)
+    window.addEventListener('resize', onResize)
+    window.addEventListener('scroll', onScroll, true)
     return () => {
       document.removeEventListener('pointerdown', onPointerDown, true)
       document.removeEventListener('keydown', onKey)
-      window.removeEventListener('resize', onReflow)
-      window.removeEventListener('scroll', onReflow, true)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('scroll', onScroll, true)
     }
   }, [open])
 

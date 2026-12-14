@@ -415,6 +415,11 @@ function KioskSetoranPage() {
                       id="surah_q"
                       value={surahQuery}
                       onChange={(event) => setSurahQuery(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key !== 'Enter') return
+                        event.preventDefault()
+                        document.getElementById('surah')?.focus()
+                      }}
                       autoComplete="off"
                       placeholder="Contoh: Al-Baqarah atau 2"
                       disabled={memuat}
@@ -464,6 +469,11 @@ function KioskSetoranPage() {
                       id="surah_akhir_q"
                       value={surahAkhirQuery}
                       onChange={(event) => setSurahAkhirQuery(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key !== 'Enter') return
+                        event.preventDefault()
+                        document.getElementById('surah_sampai')?.focus()
+                      }}
                       autoComplete="off"
                       placeholder="Contoh: Ali Imran atau 3"
                       disabled={memuat}
