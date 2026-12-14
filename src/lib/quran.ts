@@ -146,7 +146,7 @@ export function searchSurah(query: string): Surah[] {
   )
 }
 
-export type AyatPoint = { surah: number; ayat: number }
+type AyatPoint = { surah: number; ayat: number }
 
 /** Ayat berikutnya, pindah ke surah berikutnya bila sudah di akhir surah. */
 export function nextAyah(surahNo: number, ayat: number): AyatPoint | null {
@@ -157,7 +157,7 @@ export function nextAyah(surahNo: number, ayat: number): AyatPoint | null {
   return null
 }
 
-export type SetoranSuggestion = {
+type SetoranSuggestion = {
   surah: number
   ayatDari: number
   surahSampai: number
