@@ -262,7 +262,13 @@ function KioskSetoranPage() {
       <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <img src="/logo.svg" alt="" className="h-8 w-8 shrink-0" />
+            <img
+              src="/logo-mark.png"
+              alt=""
+              width={32}
+              height={32}
+              className="h-8 w-8 shrink-0 object-contain"
+            />
             <span className="min-w-0">
               <span className="block truncate font-serif text-[15px] leading-tight font-semibold">
                 PPTQ Asy-Syaikhoni

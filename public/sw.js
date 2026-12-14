@@ -6,7 +6,7 @@
  * - /admin, /login, /api, /uploads: tidak pernah disentuh. Halaman admin dan
  *   respons auth berisi data pribadi dan tidak boleh tersimpan di cache.
  */
-const VERSION = 'asyaikhoni-1'
+const VERSION = 'asyaikhoni-2'
 const PAGES = `${VERSION}-pages`
 const ASSETS = `${VERSION}-assets`
 const OFFLINE_URL = '/offline.html'
@@ -14,7 +14,7 @@ const OFFLINE_URL = '/offline.html'
 const PRECACHE = [
   OFFLINE_URL,
   '/manifest.webmanifest',
-  '/logo.svg',
+  '/logo-mark.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
 ]

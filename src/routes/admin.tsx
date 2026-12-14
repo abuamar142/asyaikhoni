@@ -192,7 +192,7 @@ function Brand({ compact }: { compact?: boolean }) {
       aria-label="Buka situs Asy-Syaikhoni"
     >
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-paper p-[3px]">
-        <img src="/logo.svg" alt="" width={30} height={30} className="h-full w-full" />
+        <img src="/logo-mark.png" alt="" width={30} height={30} className="h-full w-full" />
       </span>
       <span className="min-w-0">
         <span className="block font-serif text-[15.5px] leading-tight font-semibold tracking-[-0.01em] text-white">

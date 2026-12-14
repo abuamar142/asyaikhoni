@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1280px] gap-8 px-5 py-12 sm:px-6 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
-            <img src="/logo.svg" alt="" width={40} height={40} className="h-10 w-10" />
+            <img src="/logo-mark.png" alt="" width={40} height={40} className="h-10 w-10" />
             <div>
               <p className="text-sm font-semibold text-emerald-900">{pondok.shortName}</p>
               <p className="text-xs text-stone-500">Nganjuk, Jawa Timur</p>

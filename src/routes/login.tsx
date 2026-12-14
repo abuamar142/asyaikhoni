@@ -57,7 +57,7 @@ function LoginPage() {
     <main className="flex min-h-dvh items-center justify-center bg-paper px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-6 text-center">
-          <img src="/logo.svg" alt="" width={56} height={56} className="mx-auto h-14 w-14" />
+          <img src="/logo-mark.png" alt="" width={56} height={56} className="mx-auto h-14 w-14" />
           <h1 className="mt-3 font-serif text-2xl font-semibold text-ink">Masuk admin</h1>
           <p className="mt-1 text-xs text-stone-500">
             Panel pengelolaan santri dan konten Asy-Syaikhoni.
