@@ -15,8 +15,8 @@ import {
   Pagination,
   Select,
 } from '@/components/ui'
-import type { Amalan } from '@/lib/types'
-import { deleteAmalan, listAmalanAdmin } from '@/server/amalan'
+import type { Amalan, AmalanSummary } from '@/lib/types'
+import { deleteAmalan, getAmalanById, listAmalanAdmin } from '@/server/amalan'
 import { listKategori } from '@/server/kategori'
 
 const PAGE_SIZE = 25
@@ -64,7 +64,7 @@ function AmalanAdminPage() {
   const { push } = useToast()
   const [query, setQuery] = useState(search.q ?? '')
   const [editing, setEditing] = useState<Amalan | null | undefined>(undefined)
-  const [pendingDelete, setPendingDelete] = useState<Amalan | null>(null)
+  const [pendingDelete, setPendingDelete] = useState<AmalanSummary | null>(null)
   const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
@@ -90,6 +90,19 @@ function AmalanAdminPage() {
       search: () => ({ page: undefined }),
       replace: true,
     })
+  }
+
+  async function openEdit(item: AmalanSummary) {
+    try {
+      const full = await getAmalanById({ data: { id: item.id } })
+      if (!full) {
+        push('Amalan tidak ditemukan', 'error')
+        return
+      }
+      setEditing(full)
+    } catch (cause) {
+      push(cause instanceof Error ? cause.message : 'Gagal memuat amalan', 'error')
+    }
   }
 
   async function handleDelete() {
@@ -247,7 +260,7 @@ function AmalanAdminPage() {
                       {amalan.kategori || '-'}
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
-                      {amalan.lyrics.length}
+                      {amalan.lyricCount}
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
                       {amalan.urutan}
@@ -259,7 +272,7 @@ function AmalanAdminPage() {
                     </td>
                     <td className="px-3 py-3">
                       <div className="flex justify-end gap-0.5">
-                        <RowAction label={`Edit ${amalan.judul}`} onClick={() => setEditing(amalan)}>
+                        <RowAction label={`Edit ${amalan.judul}`} onClick={() => void openEdit(amalan)}>
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         </RowAction>
                         <RowAction

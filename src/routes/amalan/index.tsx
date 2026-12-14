@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { Bookmark, Filter, Library, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
@@ -6,6 +7,7 @@ import { AmalanCard } from '@/components/amalan/amalan-card'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { Button, EmptyState, PageHero, Pagination, SearchInput } from '@/components/ui'
+import { db, ensureDbReady } from '@/lib/offline/db'
 import { cn } from '@/lib/utils'
 import { listAmalan } from '@/server/amalan'
 import { listKategori } from '@/server/kategori'
@@ -65,6 +67,15 @@ function AmalanListPage() {
   const navigate = useNavigate({ from: '/amalan/' })
   const [query, setQuery] = useState(search.q ?? '')
   const selected = search.kategori ? search.kategori.split(',').filter(Boolean) : []
+  const savedIds = useLiveQuery(
+    async () => {
+      await ensureDbReady()
+      const keys = await db.saved_amalan.orderBy('amalan_id').uniqueKeys()
+      return new Set(keys.map((key) => String(key)))
+    },
+    [],
+    new Set<string>(),
+  )
 
   useEffect(() => {
     setQuery(search.q ?? '')
@@ -202,7 +213,11 @@ function AmalanListPage() {
             <>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((amalan) => (
-                  <AmalanCard key={amalan.id} amalan={amalan} />
+                  <AmalanCard
+                    key={amalan.id}
+                    amalan={amalan}
+                    saved={savedIds.has(amalan.id)}
+                  />
                 ))}
               </div>
               <div className="mt-8">

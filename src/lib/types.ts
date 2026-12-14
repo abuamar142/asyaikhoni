@@ -29,6 +29,9 @@ export type Amalan = {
   updatedAt: string
 }
 
+/** Baris daftar tanpa lirik; lirik diambil saat menyimpan atau mengedit. */
+export type AmalanSummary = Omit<Amalan, 'lyrics'> & { lyricCount: number }
+
 export type AmalanDetail = Amalan & {
   categories: Kategori[]
 }

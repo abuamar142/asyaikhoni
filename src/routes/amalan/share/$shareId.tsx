@@ -7,7 +7,7 @@ import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { Button, EmptyState } from '@/components/ui'
 import { LyricRowView } from '@/components/amalan/lyric-row'
-import { saveAmalan } from '@/lib/offline/db'
+import { saveAmalanBatch } from '@/lib/offline/db'
 import { fetchShareBundle } from '@/lib/offline/share'
 import { useReaderSettings } from '@/lib/use-reader-settings'
 
@@ -35,19 +35,19 @@ function SharePage() {
     if (!bundle) return
     setBusy(true)
     try {
-      for (const item of bundle.items) {
-        await saveAmalan(
-          {
+      await saveAmalanBatch(
+        bundle.items.map((item) => ({
+          source: {
             id: item.amalan_id,
             judul: item.title,
             slug: item.slug,
             ringkasan: null,
             content_version: item.version_at_share,
           },
-          item.lyrics,
-          0,
-        )
-      }
+          lyrics: item.lyrics,
+          folderId: 0,
+        })),
+      )
       push(`${bundle.items.length} amalan disimpan ke koleksi utama`, 'success')
     } catch (error) {
       push(error instanceof Error ? error.message : 'Gagal menyimpan koleksi', 'error')

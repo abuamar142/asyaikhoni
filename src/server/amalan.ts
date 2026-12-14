@@ -1,10 +1,17 @@
-import { and, asc, eq, ilike, isNull, or, sql } from 'drizzle-orm'
+import { and, asc, eq, ilike, inArray, isNull, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { createServerFn } from '@tanstack/react-start'
 
 import { db } from '@/db/client'
 import { amalans, kategoris } from '@/db/schema'
-import type { Amalan, AmalanDetail, Kategori, ListResult, LyricRow } from '@/lib/types'
+import type {
+  Amalan,
+  AmalanDetail,
+  AmalanSummary,
+  Kategori,
+  ListResult,
+  LyricRow,
+} from '@/lib/types'
 import { slugify } from '@/lib/utils'
 import { requireAdminSession } from '@/server/session.server'
 
@@ -41,6 +48,57 @@ function presentKategori(row: typeof kategoris.$inferSelect): Kategori {
   return { id: row.id, nama: row.nama, slug: row.slug, deskripsi: row.deskripsi }
 }
 
+/**
+ * Kolom daftar tanpa JSONB lyrics. `lyricCount` menggantikan array penuh supaya
+ * halaman daftar tidak mengirim ratusan baris lirik yang belum dibutuhkan.
+ */
+const amalanListFields = {
+  id: amalans.id,
+  judul: amalans.judul,
+  slug: amalans.slug,
+  ringkasan: amalans.ringkasan,
+  kategori: amalans.kategori,
+  kategoriIds: amalans.kategoriIds,
+  ikonUrl: amalans.ikonUrl,
+  urutan: amalans.urutan,
+  aktif: amalans.aktif,
+  contentVersion: amalans.contentVersion,
+  lyricCount: sql<number>`jsonb_array_length(${amalans.lyrics})`,
+  updatedAt: amalans.updatedAt,
+}
+
+type AmalanListRow = {
+  id: string
+  judul: string
+  slug: string
+  ringkasan: string
+  kategori: string
+  kategoriIds: string[]
+  ikonUrl: string
+  urutan: number
+  aktif: boolean
+  contentVersion: number
+  lyricCount: number
+  updatedAt: Date
+}
+
+function presentSummary(row: AmalanListRow): AmalanSummary {
+  return {
+    id: row.id,
+    judul: row.judul,
+    slug: row.slug,
+    ringkasan: row.ringkasan,
+    kategori: row.kategori,
+    kategoriIds: row.kategoriIds ?? [],
+    ikonUrl: row.ikonUrl,
+    urutan: row.urutan,
+    aktif: row.aktif,
+    contentVersion: row.contentVersion,
+    lyricCount: Number(row.lyricCount),
+    updatedAt: row.updatedAt.toISOString(),
+  }
+}
+
 function cleanLyrics(rows: z.infer<typeof lyricSchema> | undefined): LyricRow[] {
   if (!rows) return []
   return rows
@@ -70,7 +128,7 @@ const listSchema = z.object({
 
 export const listAmalan = createServerFn({ method: 'GET' })
   .validator(listSchema.optional())
-  .handler(async ({ data }): Promise<ListResult<Amalan>> => {
+  .handler(async ({ data }): Promise<ListResult<AmalanSummary>> => {
     const limit = data?.limit ?? 20
     const offset = data?.offset ?? 0
     const conditions = [eq(amalans.aktif, true), isNull(amalans.deletedAt)]
@@ -86,7 +144,7 @@ export const listAmalan = createServerFn({ method: 'GET' })
     const where = and(...conditions)
     const [rows, countRows] = await Promise.all([
       db
-        .select()
+        .select(amalanListFields)
         .from(amalans)
         .where(where)
         .orderBy(asc(amalans.urutan), asc(amalans.judul))
@@ -95,7 +153,7 @@ export const listAmalan = createServerFn({ method: 'GET' })
       db.select({ total: sql<number>`count(*)::int` }).from(amalans).where(where),
     ])
 
-    return { items: rows.map(present), total: countRows[0]?.total ?? 0, limit, offset }
+    return { items: rows.map(presentSummary), total: countRows[0]?.total ?? 0, limit, offset }
   })
 
 export const getAmalanBySlug = createServerFn({ method: 'GET' })
@@ -111,14 +169,30 @@ export const getAmalanBySlug = createServerFn({ method: 'GET' })
 
     const ids = row.kategoriIds ?? []
     const categories = ids.length
-      ? await db.select().from(kategoris)
+      ? await db
+          .select()
+          .from(kategoris)
+          .where(inArray(kategoris.id, ids))
+          .orderBy(asc(kategoris.nama))
       : []
     return {
       ...present(row),
-      categories: categories
-        .filter((category) => ids.includes(category.id))
-        .map(presentKategori),
+      categories: categories.map(presentKategori),
     }
+  })
+
+/** Detail untuk form edit admin; daftar hanya membawa ringkasan tanpa lirik. */
+export const getAmalanById = createServerFn({ method: 'GET' })
+  .validator(z.object({ id: z.string().min(1) }))
+  .handler(async ({ data }): Promise<Amalan | null> => {
+    await requireAdminSession()
+    const rows = await db
+      .select()
+      .from(amalans)
+      .where(and(eq(amalans.id, data.id), isNull(amalans.deletedAt)))
+      .limit(1)
+    const row = rows[0]
+    return row ? present(row) : null
   })
 
 const adminListSchema = z.object({
@@ -130,7 +204,7 @@ const adminListSchema = z.object({
 
 export const listAmalanAdmin = createServerFn({ method: 'GET' })
   .validator(adminListSchema.optional())
-  .handler(async ({ data }): Promise<ListResult<Amalan>> => {
+  .handler(async ({ data }): Promise<ListResult<AmalanSummary>> => {
     await requireAdminSession()
     const limit = data?.limit ?? 25
     const offset = data?.offset ?? 0
@@ -147,7 +221,7 @@ export const listAmalanAdmin = createServerFn({ method: 'GET' })
     const where = and(...conditions)
     const [rows, countRows] = await Promise.all([
       db
-        .select()
+        .select(amalanListFields)
         .from(amalans)
         .where(where)
         .orderBy(asc(amalans.urutan), asc(amalans.judul))
@@ -156,7 +230,7 @@ export const listAmalanAdmin = createServerFn({ method: 'GET' })
       db.select({ total: sql<number>`count(*)::int` }).from(amalans).where(where),
     ])
 
-    return { items: rows.map(present), total: countRows[0]?.total ?? 0, limit, offset }
+    return { items: rows.map(presentSummary), total: countRows[0]?.total ?? 0, limit, offset }
   })
 
 const amalanFields = {

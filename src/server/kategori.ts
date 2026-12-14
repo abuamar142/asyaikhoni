@@ -1,4 +1,4 @@
-import { asc, eq } from 'drizzle-orm'
+import { asc, eq, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { createServerFn } from '@tanstack/react-start'
 
@@ -77,10 +77,13 @@ export const deleteKategori = createServerFn({ method: 'POST' })
     await requireAdminSession()
 
     const used = await db
-      .select({ id: amalans.id, kategoriIds: amalans.kategoriIds })
+      .select({ id: amalans.id })
       .from(amalans)
-    const inUse = used.find((row) => (row.kategoriIds ?? []).includes(data.id))
-    if (inUse) throw new Error('Kategori masih dipakai amalan; lepaskan dulu dari amalan tersebut')
+      .where(sql`${amalans.kategoriIds} @> ${JSON.stringify([data.id])}::jsonb`)
+      .limit(1)
+    if (used[0]) {
+      throw new Error('Kategori masih dipakai amalan; lepaskan dulu dari amalan tersebut')
+    }
 
     await db.delete(kategoris).where(eq(kategoris.id, data.id))
     return { ok: true }
