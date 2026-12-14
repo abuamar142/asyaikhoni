@@ -3,7 +3,7 @@ import { createShare, getShare } from '@/server/share'
 
 const LOCAL_PREFIX = 'share_bundle:'
 
-export type SharePayload = {
+type SharePayload = {
   title?: string
   description?: string
   items: {
@@ -17,7 +17,7 @@ export type SharePayload = {
   }[]
 }
 
-export type PublishResult = { id: string; isLocal: boolean }
+type PublishResult = { id: string; isLocal: boolean }
 
 function isNetworkFailure(error: unknown): boolean {
   const e = error as { name?: string; message?: string } | null

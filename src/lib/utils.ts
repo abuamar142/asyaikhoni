@@ -45,15 +45,3 @@ export function slugify(value: string): string {
     .replace(/^-+|-+$/g, '')
     .slice(0, 120)
 }
-
-/** Nilai aman untuk `<input type="date">`: YYYY-MM-DD atau ''. */
-export function toDateInput(value: string | null | undefined): string {
-  if (!value) return ''
-  const match = /^\d{4}-\d{2}-\d{2}/.exec(value)
-  return match ? match[0] : ''
-}
-
-export function percent(part: number, total: number): number {
-  if (total <= 0) return 0
-  return Math.round((part / total) * 100)
-}

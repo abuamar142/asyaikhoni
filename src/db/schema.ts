@@ -63,7 +63,7 @@ export const amalans = pgTable(
   ],
 )
 
-export type ShareItem = {
+type ShareItem = {
   amalan_id: string
   title: string
   slug: string
@@ -207,6 +207,3 @@ export type Amalan = typeof amalans.$inferSelect
 export type Kategori = typeof kategoris.$inferSelect
 export type Santri = typeof santris.$inferSelect
 export type Setoran = typeof setorans.$inferSelect
-export type ShareBundle = typeof shareBundles.$inferSelect
-
-export const nowSql = sql`now()`

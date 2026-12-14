@@ -26,7 +26,7 @@ import {
 
 import { cn } from '@/lib/utils'
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'warning'
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
@@ -38,8 +38,6 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     'border-transparent bg-transparent text-stone-600 hover:bg-stone-100 hover:text-stone-900 focus-visible:ring-stone-300',
   danger:
     'border-red-500 bg-red-500 text-white shadow-sm hover:bg-red-600 focus-visible:ring-red-500',
-  warning:
-    'border-amber-300 bg-amber-300 text-emerald-950 shadow-sm hover:bg-amber-200 focus-visible:ring-amber-400',
 }
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
@@ -48,7 +46,7 @@ const BUTTON_SIZES: Record<ButtonSize, string> = {
   lg: 'h-11 px-6 text-sm',
 }
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   size?: ButtonSize
   pill?: boolean
@@ -76,7 +74,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   )
 })
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   invalid?: boolean
 }
 
@@ -112,7 +110,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
   },
 )
 
-export type SelectOption = {
+type SelectOption = {
   value: string
   label: string
   disabled?: boolean
@@ -398,26 +396,6 @@ export function Badge({
       )}
     >
       {children}
-    </span>
-  )
-}
-
-export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn('rounded-2xl border border-line bg-white p-5 shadow-sm', className)}>
-      {children}
-    </div>
-  )
-}
-
-export function Spinner({ label = 'Memuat…' }: { label?: string }) {
-  return (
-    <span className="inline-flex items-center gap-2 text-sm text-stone-500">
-      <span
-        aria-hidden="true"
-        className="h-4 w-4 animate-spin rounded-full border-2 border-stone-300 border-t-emerald-700"
-      />
-      {label}
     </span>
   )
 }
@@ -903,7 +881,6 @@ export function ConfirmDialog({
   open,
   title,
   description,
-  confirmLabel = 'Hapus',
   busy,
   onConfirm,
   onCancel,
@@ -911,7 +888,6 @@ export function ConfirmDialog({
   open: boolean
   title: string
   description: string
-  confirmLabel?: string
   busy?: boolean
   onConfirm: () => void
   onCancel: () => void
@@ -927,7 +903,7 @@ export function ConfirmDialog({
             Batal
           </Button>
           <Button variant="danger" onClick={onConfirm} disabled={busy}>
-            {busy ? 'Memproses…' : confirmLabel}
+            {busy ? 'Memproses…' : 'Hapus'}
           </Button>
         </>
       }

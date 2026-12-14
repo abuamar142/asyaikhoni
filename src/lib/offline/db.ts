@@ -2,7 +2,7 @@ import Dexie, { type Table } from 'dexie'
 
 import type { LyricRow } from '@/lib/types'
 
-export type LocalSavedAmalan = {
+type LocalSavedAmalan = {
   id?: number
   amalan_id: string
   judul: string
@@ -42,19 +42,11 @@ class MyDatabase extends Dexie {
 
 export const db = new MyDatabase()
 
-export function isIndexedDBAvailable(): boolean {
-  try {
-    return typeof indexedDB !== 'undefined'
-  } catch {
-    return false
-  }
-}
-
 export async function ensureDbReady(): Promise<void> {
   if (!db.isOpen()) await db.open()
 }
 
-export type SavedSource = {
+type SavedSource = {
   id?: string
   judul: string
   slug: string
@@ -96,12 +88,6 @@ export async function saveAmalan(
   } else {
     await db.saved_amalan.add(values)
   }
-}
-
-export async function isSaved(amalanId: string, folderId: number): Promise<boolean> {
-  await ensureDbReady()
-  const row = await db.saved_amalan.where('[amalan_id+folder_id]').equals([amalanId, folderId]).first()
-  return Boolean(row)
 }
 
 export async function removeSaved(id: number): Promise<void> {

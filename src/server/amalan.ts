@@ -159,16 +159,6 @@ export const listAmalanAdmin = createServerFn({ method: 'GET' })
     return { items: rows.map(present), total: countRows[0]?.total ?? 0, limit, offset }
   })
 
-export const getAmalanAdmin = createServerFn({ method: 'GET' })
-  .validator(z.object({ id: z.string().min(1) }))
-  .handler(async ({ data }): Promise<Amalan> => {
-    await requireAdminSession()
-    const rows = await db.select().from(amalans).where(eq(amalans.id, data.id)).limit(1)
-    const row = rows[0]
-    if (!row) throw new Error('Amalan tidak ditemukan')
-    return present(row)
-  })
-
 const amalanFields = {
   judul: z.string().trim().min(1, 'Judul wajib diisi').max(200),
   slug: z.string().trim().max(120).optional(),

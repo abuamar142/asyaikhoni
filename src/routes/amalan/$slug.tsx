@@ -259,7 +259,6 @@ function AmalanDetailPage() {
         open={confirmOpen}
         title="Hapus dari koleksi?"
         description="Amalan ini dihapus dari semua folder di perangkat ini."
-        confirmLabel="Hapus"
         busy={removing}
         onCancel={() => setConfirmOpen(false)}
         onConfirm={handleRemove}

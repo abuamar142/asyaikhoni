@@ -48,8 +48,8 @@ memanggil server function, dan server function memakai Drizzle langsung.
 
 | Modul | Fungsi | Akses |
 |---|---|---|
-| `server/santri.ts` | `listSantri`, `getSantri`, `createSantri`, `updateSantri`, `deleteSantri` | admin |
-| `server/amalan.ts` | `listAmalan`, `getAmalanBySlug`, `listAmalanAdmin`, `getAmalanAdmin`, `saveAmalan`, `deleteAmalan` | publik / admin |
+| `server/santri.ts` | `listSantri`, `createSantri`, `updateSantri`, `deleteSantri` | admin |
+| `server/amalan.ts` | `listAmalan`, `getAmalanBySlug`, `listAmalanAdmin`, `saveAmalan`, `deleteAmalan` | publik / admin |
 | `server/kategori.ts` | `listKategori`, `saveKategori`, `deleteKategori` | publik / admin |
 | `server/share.ts` | `createShare`, `getShare` | publik + rate limit |
 | `server/auth-fns.ts` | `getSession` | dipakai guard route |

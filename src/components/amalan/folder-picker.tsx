@@ -5,7 +5,7 @@ import { Button, Field, Input, Modal, Select } from '@/components/ui'
 import { createFolder, getFolderPath } from '@/lib/offline/folders'
 import { db } from '@/lib/offline/db'
 
-export function useFolders() {
+function useFolders() {
   return useLiveQuery(async () => db.folders.orderBy('name').toArray(), [], [])
 }
 
@@ -13,12 +13,10 @@ export function FolderPicker({
   open,
   onClose,
   onSelect,
-  title = 'Simpan ke koleksi',
 }: {
   open: boolean
   onClose: () => void
   onSelect: (folderId: number) => void | Promise<void>
-  title?: string
 }) {
   const folders = useFolders()
   const [newName, setNewName] = useState('')
@@ -46,7 +44,7 @@ export function FolderPicker({
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={title}>
+    <Modal open={open} onClose={onClose} title="Simpan ke koleksi">
       <div className="space-y-4">
         <button
           type="button"

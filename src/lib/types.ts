@@ -143,7 +143,7 @@ export type Pendaftaran = {
   reviewedAt: string | null
 }
 
-export type ShareItemView = {
+type ShareItemView = {
   id: string
   amalan_id: string
   title: string

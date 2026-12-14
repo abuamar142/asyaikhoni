@@ -10,16 +10,11 @@ lerna-debug.log*
 node_modules
 .DS_Store
 dist
-dist-ssr
 coverage
 *.local
 
-/cypress/videos/
-/cypress/screenshots/
-
 # Editor directories and files
 .vscode/*
-!.vscode/extensions.json
 .idea
 *.suo
 *.ntvs*
@@ -29,17 +24,10 @@ coverage
 
 *.tsbuildinfo
 
-# Vercel
-.vercel
-
 # Env files - secrets (never commit real env)
 .env
 .env.*
 !.env.example
-# Hanya folder Supabase lama di root; /src/db adalah source aplikasi.
-/db/
-db/.env*
-.env.local
 
 # PII — data santri mentah jangan pernah masuk git
 docs/*.docx

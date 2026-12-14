@@ -2,7 +2,7 @@ import { getRequestHeaders } from '@tanstack/react-start/server'
 
 import { auth } from './auth'
 
-export type AdminSession = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>>>
+type AdminSession = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>>>
 
 export async function getSessionOrNull(): Promise<AdminSession | null> {
   return auth.api.getSession({ headers: getRequestHeaders() })

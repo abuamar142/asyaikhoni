@@ -129,16 +129,6 @@ export const listSantri = createServerFn({ method: 'GET' })
     return { items: rows.map(present), total: countRows[0]?.total ?? 0, limit, offset }
   })
 
-export const getSantri = createServerFn({ method: 'GET' })
-  .validator(z.object({ id: z.string().min(1) }))
-  .handler(async ({ data }): Promise<Santri> => {
-    await requireAdminSession()
-    const rows = await db.select().from(santris).where(eq(santris.id, data.id)).limit(1)
-    const row = rows[0]
-    if (!row) throw new Error('Santri tidak ditemukan')
-    return present(row)
-  })
-
 export const createSantri = createServerFn({ method: 'POST' })
   .validator(createSchema)
   .handler(async ({ data }): Promise<Santri> => {
