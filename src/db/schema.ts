@@ -126,6 +126,30 @@ export const santris = pgTable(
 )
 
 /**
+ * Setoran hafalan yang diisi santri lewat kiosk admin. Satu baris adalah satu
+ * deklarasi rentang ayat; tidak ada penilaian atau verifikasi di sini.
+ */
+export const setorans = pgTable(
+  'setorans',
+  {
+    id: text('id').primaryKey(),
+    santriId: text('santri_id')
+      .notNull()
+      .references(() => santris.id),
+    surah: smallint('surah').notNull(),
+    surahNama: text('surah_nama').notNull(),
+    ayatDari: smallint('ayat_dari').notNull(),
+    ayatSampai: smallint('ayat_sampai').notNull(),
+    dicatatOleh: text('dicatat_oleh'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('idx_setorans_santri').on(t.santriId, t.createdAt),
+    index('idx_setorans_created').on(t.createdAt),
+  ],
+)
+
+/**
  * Pengaturan global situs. Nilai disimpan sebagai JSON bertipe supaya
  * penambahan setting baru tidak selalu menuntut migrasi kolom.
  */
@@ -180,6 +204,7 @@ export const pendaftaranSantri = pgTable(
 export type Amalan = typeof amalans.$inferSelect
 export type Kategori = typeof kategoris.$inferSelect
 export type Santri = typeof santris.$inferSelect
+export type Setoran = typeof setorans.$inferSelect
 export type ShareBundle = typeof shareBundles.$inferSelect
 
 export const nowSql = sql`now()`

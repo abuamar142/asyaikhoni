@@ -22,11 +22,13 @@ import { Route as AdminKategoriRouteImport } from './routes/admin/kategori'
 import { Route as AdminPendaftaranRouteImport } from './routes/admin/pendaftaran'
 import { Route as AdminPengaturanRouteImport } from './routes/admin/pengaturan'
 import { Route as AdminSantriRouteImport } from './routes/admin/santri'
+import { Route as AdminSetoranRouteImport } from './routes/admin/setoran'
 import { Route as AmalanIndexRouteImport } from './routes/amalan/index'
 import { Route as AmalanSlugRouteImport } from './routes/amalan/$slug'
 import { Route as AmalanKoleksiRouteImport } from './routes/amalan/koleksi'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiUploadRouteImport } from './routes/api/upload'
+import { Route as KioskSetoranRouteImport } from './routes/kiosk/setoran'
 import { Route as UploadsFileRouteImport } from './routes/uploads/$file'
 import { Route as AmalanShareShareIdRouteImport } from './routes/amalan/share/$shareId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -96,6 +98,11 @@ const AdminSantriRoute = AdminSantriRouteImport.update({
   path: '/santri',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSetoranRoute = AdminSetoranRouteImport.update({
+  id: '/setoran',
+  path: '/setoran',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AmalanIndexRoute = AmalanIndexRouteImport.update({
   id: '/amalan/',
   path: '/amalan/',
@@ -119,6 +126,11 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
 const ApiUploadRoute = ApiUploadRouteImport.update({
   id: '/api/upload',
   path: '/api/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KioskSetoranRoute = KioskSetoranRouteImport.update({
+  id: '/kiosk/setoran',
+  path: '/kiosk/setoran',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UploadsFileRoute = UploadsFileRouteImport.update({
@@ -150,10 +162,12 @@ export interface FileRoutesByFullPath {
   '/admin/pendaftaran': typeof AdminPendaftaranRoute
   '/admin/pengaturan': typeof AdminPengaturanRoute
   '/admin/santri': typeof AdminSantriRoute
+  '/admin/setoran': typeof AdminSetoranRoute
   '/amalan/$slug': typeof AmalanSlugRoute
   '/amalan/koleksi': typeof AmalanKoleksiRoute
   '/api/health': typeof ApiHealthRoute
   '/api/upload': typeof ApiUploadRoute
+  '/kiosk/setoran': typeof KioskSetoranRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin/': typeof AdminIndexRoute
   '/amalan/': typeof AmalanIndexRoute
@@ -172,10 +186,12 @@ export interface FileRoutesByTo {
   '/admin/pendaftaran': typeof AdminPendaftaranRoute
   '/admin/pengaturan': typeof AdminPengaturanRoute
   '/admin/santri': typeof AdminSantriRoute
+  '/admin/setoran': typeof AdminSetoranRoute
   '/amalan/$slug': typeof AmalanSlugRoute
   '/amalan/koleksi': typeof AmalanKoleksiRoute
   '/api/health': typeof ApiHealthRoute
   '/api/upload': typeof ApiUploadRoute
+  '/kiosk/setoran': typeof KioskSetoranRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin': typeof AdminIndexRoute
   '/amalan': typeof AmalanIndexRoute
@@ -196,10 +212,12 @@ export interface FileRoutesById {
   '/admin/pendaftaran': typeof AdminPendaftaranRoute
   '/admin/pengaturan': typeof AdminPengaturanRoute
   '/admin/santri': typeof AdminSantriRoute
+  '/admin/setoran': typeof AdminSetoranRoute
   '/amalan/$slug': typeof AmalanSlugRoute
   '/amalan/koleksi': typeof AmalanKoleksiRoute
   '/api/health': typeof ApiHealthRoute
   '/api/upload': typeof ApiUploadRoute
+  '/kiosk/setoran': typeof KioskSetoranRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin/': typeof AdminIndexRoute
   '/amalan/': typeof AmalanIndexRoute
@@ -221,10 +239,12 @@ export interface FileRouteTypes {
     | '/admin/pendaftaran'
     | '/admin/pengaturan'
     | '/admin/santri'
+    | '/admin/setoran'
     | '/amalan/$slug'
     | '/amalan/koleksi'
     | '/api/health'
     | '/api/upload'
+    | '/kiosk/setoran'
     | '/uploads/$file'
     | '/admin/'
     | '/amalan/'
@@ -243,10 +263,12 @@ export interface FileRouteTypes {
     | '/admin/pendaftaran'
     | '/admin/pengaturan'
     | '/admin/santri'
+    | '/admin/setoran'
     | '/amalan/$slug'
     | '/amalan/koleksi'
     | '/api/health'
     | '/api/upload'
+    | '/kiosk/setoran'
     | '/uploads/$file'
     | '/admin'
     | '/amalan'
@@ -266,10 +288,12 @@ export interface FileRouteTypes {
     | '/admin/pendaftaran'
     | '/admin/pengaturan'
     | '/admin/santri'
+    | '/admin/setoran'
     | '/amalan/$slug'
     | '/amalan/koleksi'
     | '/api/health'
     | '/api/upload'
+    | '/kiosk/setoran'
     | '/uploads/$file'
     | '/admin/'
     | '/amalan/'
@@ -289,6 +313,7 @@ export interface RootRouteChildren {
   AmalanKoleksiRoute: typeof AmalanKoleksiRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiUploadRoute: typeof ApiUploadRoute
+  KioskSetoranRoute: typeof KioskSetoranRoute
   UploadsFileRoute: typeof UploadsFileRoute
   AmalanIndexRoute: typeof AmalanIndexRoute
   AmalanShareShareIdRoute: typeof AmalanShareShareIdRoute
@@ -388,6 +413,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSantriRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/setoran': {
+      id: '/admin/setoran'
+      path: '/setoran'
+      fullPath: '/admin/setoran'
+      preLoaderRoute: typeof AdminSetoranRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/amalan/': {
       id: '/amalan/'
       path: '/amalan'
@@ -423,6 +455,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiUploadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kiosk/setoran': {
+      id: '/kiosk/setoran'
+      path: '/kiosk/setoran'
+      fullPath: '/kiosk/setoran'
+      preLoaderRoute: typeof KioskSetoranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uploads/$file': {
       id: '/uploads/$file'
       path: '/uploads/$file'
@@ -453,6 +492,7 @@ interface AdminRouteChildren {
   AdminPendaftaranRoute: typeof AdminPendaftaranRoute
   AdminPengaturanRoute: typeof AdminPengaturanRoute
   AdminSantriRoute: typeof AdminSantriRoute
+  AdminSetoranRoute: typeof AdminSetoranRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -462,6 +502,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminPendaftaranRoute: AdminPendaftaranRoute,
   AdminPengaturanRoute: AdminPengaturanRoute,
   AdminSantriRoute: AdminSantriRoute,
+  AdminSetoranRoute: AdminSetoranRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
@@ -479,6 +520,7 @@ const rootRouteChildren: RootRouteChildren = {
   AmalanKoleksiRoute: AmalanKoleksiRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiUploadRoute: ApiUploadRoute,
+  KioskSetoranRoute: KioskSetoranRoute,
   UploadsFileRoute: UploadsFileRoute,
   AmalanIndexRoute: AmalanIndexRoute,
   AmalanShareShareIdRoute: AmalanShareShareIdRoute,

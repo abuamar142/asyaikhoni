@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router'
 import {
   BookOpen,
+  BookOpenCheck,
   ClipboardList,
   ExternalLink,
   GraduationCap,
@@ -55,6 +56,7 @@ const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     items: [
       { to: '/admin/pendaftaran', label: 'Pendaftaran', icon: ClipboardList },
       { to: '/admin/santri', label: 'Santri', icon: GraduationCap },
+      { to: '/admin/setoran', label: 'Setoran', icon: BookOpenCheck },
     ],
   },
   {

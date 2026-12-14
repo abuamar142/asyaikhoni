@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /kiosk
 Disallow: /login
 Disallow: /api/
 Disallow: /uploads/

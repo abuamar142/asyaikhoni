@@ -89,6 +89,26 @@ export type SantriPublikDetailResult =
   | { found: false }
   | { found: true; santri: SantriPublikDetail }
 
+/** Baris ringan untuk pemilih nama di kiosk; tanpa NIK atau nomor HP. */
+export type SantriKiosk = {
+  id: string
+  nama: string
+  program: Program
+  tahunMasuk: number | null
+}
+
+export type Setoran = {
+  id: string
+  santriId: string
+  santriNama: string
+  program: Program
+  surah: number
+  surahNama: string
+  ayatDari: number
+  ayatSampai: number
+  createdAt: string
+}
+
 export type PendaftaranStatus = 'baru' | 'disetujui' | 'ditolak'
 
 export type Pendaftaran = {
