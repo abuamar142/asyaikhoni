@@ -4,6 +4,7 @@ import {
   AboutSection,
   ContactSection,
   FacilitiesSection,
+  GalleryTeaser,
   Hero,
   ProgramsSection,
   SejarahTeaser,
@@ -22,7 +23,18 @@ export const Route = createFileRoute('/')({
       { property: 'og:description', content: pondok.tagline },
       { property: 'og:url', content: 'https://asyaikhoni.abuamar.online/' },
     ],
-    links: [{ rel: 'canonical', href: 'https://asyaikhoni.abuamar.online/' }],
+    links: [
+      { rel: 'canonical', href: 'https://asyaikhoni.abuamar.online/' },
+      {
+        rel: 'preload',
+        as: 'image',
+        type: 'image/avif',
+        href: '/galeri/gedung-pondok-1024.avif',
+        imageSrcSet:
+          '/galeri/gedung-pondok-640.avif 640w, /galeri/gedung-pondok-1024.avif 1024w, /galeri/gedung-pondok-1600.avif 1600w',
+        imageSizes: '(min-width: 1280px) 540px, (min-width: 1024px) 42vw, (min-width: 640px) 76vw, 92vw',
+      },
+    ],
   }),
   component: HomePage,
 })
@@ -36,6 +48,7 @@ function HomePage() {
         <AboutSection />
         <ProgramsSection />
         <FacilitiesSection />
+        <GalleryTeaser />
         <SejarahTeaser />
         <TestimonialsSection />
         <ContactSection />

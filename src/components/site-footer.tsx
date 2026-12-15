@@ -23,6 +23,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm text-stone-600">
             <li><Link to="/" className="hover:text-emerald-700">Beranda</Link></li>
             <li><Link to="/sejarah" className="hover:text-emerald-700">Sejarah</Link></li>
+            <li><Link to="/galeri" className="hover:text-emerald-700">Galeri</Link></li>
             <li><Link to="/amalan" className="hover:text-emerald-700">Amalan</Link></li>
             <li><Link to="/amalan/koleksi" className="hover:text-emerald-700">Koleksi Saya</Link></li>
             <li><Link to="/santri" className="hover:text-emerald-700">Daftar Santri</Link></li>

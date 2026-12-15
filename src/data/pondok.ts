@@ -54,12 +54,6 @@ export const pondok = {
     { id: 5, name: 'Area Olahraga', description: 'Lapangan untuk kegiatan olahraga dan rekreasi', icon: 'sports' },
     { id: 6, name: 'Kantin', description: 'Menyediakan makanan halal dan bergizi untuk santri', icon: 'restaurant' },
   ],
-  facilityHighlights: [
-    { id: 1, title: 'Kebersihan Terjaga', description: 'Lingkungan pondok selalu bersih dan terawat untuk kenyamanan santri' },
-    { id: 2, title: 'Keamanan 24 Jam', description: 'Sistem keamanan yang baik untuk menjamin keselamatan santri' },
-    { id: 3, title: 'Suasana Tenang', description: 'Lokasi yang tenang dan kondusif untuk konsentrasi belajar' },
-    { id: 4, title: 'Fasilitas Modern', description: 'Dilengkapi fasilitas modern yang mendukung kegiatan santri' },
-  ],
   testimonials: [
     { id: 1, name: 'Ahmad Ibnu Aqil', role: 'Pengunjung', content: 'Pondok hafalan berkualitas, bersih, asri, lokasi cukup luas', rating: 5 },
     { id: 2, name: 'M. Abu Amar Al Badawi', role: 'Pengunjung', content: "Tempat menimba ilmu dan menghafalkan Al-Qur'an dengan tempat yang nyaman", rating: 5 },
@@ -76,6 +70,7 @@ export const pondok = {
 export const navigationMenu = [
   { name: 'Beranda', href: '/', hash: undefined },
   { name: 'Tentang', href: '/', hash: 'about' },
+  { name: 'Galeri', href: '/galeri', hash: undefined },
   { name: 'Amalan', href: '/amalan', hash: undefined },
   { name: 'Koleksi', href: '/amalan/koleksi', hash: undefined },
   { name: 'Kontak', href: '/', hash: 'contact' },

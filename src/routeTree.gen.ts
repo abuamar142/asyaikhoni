@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DaftarRouteImport } from './routes/daftar'
+import { Route as GaleriRouteImport } from './routes/galeri'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as SantriRouteImport } from './routes/santri'
 import { Route as SejarahRouteImport } from './routes/sejarah'
@@ -46,6 +47,11 @@ const AdminRoute = AdminRouteImport.update({
 const DaftarRoute = DaftarRouteImport.update({
   id: '/daftar',
   path: '/daftar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GaleriRoute = GaleriRouteImport.update({
+  id: '/galeri',
+  path: '/galeri',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -153,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/daftar': typeof DaftarRoute
+  '/galeri': typeof GaleriRoute
   '/login': typeof LoginRoute
   '/santri': typeof SantriRoute
   '/sejarah': typeof SejarahRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/daftar': typeof DaftarRoute
+  '/galeri': typeof GaleriRoute
   '/login': typeof LoginRoute
   '/santri': typeof SantriRoute
   '/sejarah': typeof SejarahRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/daftar': typeof DaftarRoute
+  '/galeri': typeof GaleriRoute
   '/login': typeof LoginRoute
   '/santri': typeof SantriRoute
   '/sejarah': typeof SejarahRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/daftar'
+    | '/galeri'
     | '/login'
     | '/santri'
     | '/sejarah'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/daftar'
+    | '/galeri'
     | '/login'
     | '/santri'
     | '/sejarah'
@@ -279,6 +290,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/daftar'
+    | '/galeri'
     | '/login'
     | '/santri'
     | '/sejarah'
@@ -305,6 +317,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   DaftarRoute: typeof DaftarRoute
+  GaleriRoute: typeof GaleriRoute
   LoginRoute: typeof LoginRoute
   SantriRoute: typeof SantriRoute
   SejarahRoute: typeof SejarahRoute
@@ -341,6 +354,13 @@ declare module '@tanstack/react-router' {
       path: '/daftar'
       fullPath: '/daftar'
       preLoaderRoute: typeof DaftarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galeri': {
+      id: '/galeri'
+      path: '/galeri'
+      fullPath: '/galeri'
+      preLoaderRoute: typeof GaleriRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -512,6 +532,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   DaftarRoute: DaftarRoute,
+  GaleriRoute: GaleriRoute,
   LoginRoute: LoginRoute,
   SantriRoute: SantriRoute,
   SejarahRoute: SejarahRoute,
