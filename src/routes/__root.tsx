@@ -28,7 +28,7 @@ export const Route = createRootRoute({
       { property: 'og:type', content: 'website' },
       { property: 'og:title', content: SITE_NAME },
       { property: 'og:description', content: DESCRIPTION },
-      { property: 'og:image', content: 'https://asyaikhoni.abuamar.online/og-image.png' },
+      { property: 'og:image', content: 'https://asyaikhoni.abuamar.online/og-image.jpg' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [
@@ -51,7 +51,6 @@ export const Route = createRootRoute({
       { rel: 'manifest', href: '/manifest.webmanifest' },
       { rel: 'icon', href: '/logo-icon.png', type: 'image/png', sizes: '64x64' },
       { rel: 'apple-touch-icon', href: '/icons/icon-192.png' },
-      { rel: 'canonical', href: 'https://asyaikhoni.abuamar.online/' },
     ],
   }),
   shellComponent: RootShell,

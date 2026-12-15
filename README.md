@@ -17,7 +17,7 @@ Vue + Go service + CMS untuk project ini.
 
 ## Fitur
 
-- **Publik:** beranda, sejarah, katalog amalan (cari + filter kategori), detail
+- **Publik:** beranda, sejarah, galeri foto `/galeri`, katalog amalan (cari + filter kategori), detail
   lirik Arab/Latin (ukuran huruf & toggle Latin), koleksi offline, share bundle,
   form pendaftaran `/daftar`, daftar santri di `/santri` (bisa dimatikan) dengan
   pencarian nama; klik satu baris untuk membuka detail lewat NIK.
@@ -43,6 +43,7 @@ src/
 ├─ routes/                 # file-based routes
 │  ├─ index.tsx            # landing
 │  ├─ sejarah.tsx
+│  ├─ galeri.tsx           # galeri foto + lightbox
 │  ├─ amalan/index.tsx     # katalog (SSR + search params)
 │  ├─ amalan/$slug.tsx     # detail + fallback IndexedDB saat offline
 │  ├─ amalan/koleksi.tsx   # koleksi offline (client-only)
