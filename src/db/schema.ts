@@ -11,7 +11,7 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core'
 
-import type { GaleriKategori, GaleriVarian } from '../lib/types'
+import type { GalleryCategory, GalleryVariant } from '../lib/types'
 
 export type LyricRow = {
   id?: string
@@ -20,38 +20,38 @@ export type LyricRow = {
 }
 
 export type Program = 'pptq' | 'tpq'
-export type Gender = 'L' | 'P'
+export type Gender = 'M' | 'F'
 
 /** Pengelompokan amalan. */
-export const kategoris = pgTable(
-  'kategoris',
+export const categories = pgTable(
+  'categories',
   {
     id: text('id').primaryKey(),
-    nama: text('nama').notNull(),
+    name: text('name').notNull(),
     slug: text('slug').notNull(),
-    deskripsi: text('deskripsi').notNull().default(''),
+    description: text('description').notNull().default(''),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    uniqueIndex('kategoris_slug_key').on(t.slug),
-    index('idx_kategoris_nama').on(t.nama),
+    uniqueIndex('categories_slug_key').on(t.slug),
+    index('idx_categories_name').on(t.name),
   ],
 )
 
 /** Satu entri katalog: doa/wirid beserta liriknya. */
-export const amalans = pgTable(
-  'amalans',
+export const practices = pgTable(
+  'practices',
   {
     id: text('id').primaryKey(),
-    judul: text('judul').notNull(),
+    title: text('title').notNull(),
     slug: text('slug').notNull(),
-    ringkasan: text('ringkasan').notNull().default(''),
-    kategori: text('kategori').notNull().default(''),
-    kategoriIds: jsonb('kategori_ids').$type<string[]>().notNull().default([]),
-    ikonUrl: text('ikon_url').notNull().default(''),
-    urutan: integer('urutan').notNull().default(0),
-    aktif: boolean('aktif').notNull().default(true),
+    summary: text('summary').notNull().default(''),
+    category: text('category').notNull().default(''),
+    categoryIds: jsonb('category_ids').$type<string[]>().notNull().default([]),
+    iconUrl: text('icon_url').notNull().default(''),
+    sortOrder: integer('sort_order').notNull().default(0),
+    active: boolean('active').notNull().default(true),
     contentVersion: integer('content_version').notNull().default(1),
     lyrics: jsonb('lyrics').$type<LyricRow[]>().notNull().default([]),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
@@ -59,15 +59,15 @@ export const amalans = pgTable(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    uniqueIndex('amalans_slug_key').on(t.slug),
-    index('idx_amalans_public').on(t.aktif, t.deletedAt),
-    index('idx_amalans_urutan').on(t.urutan, t.createdAt),
-    index('idx_amalans_kategori').using('gin', t.kategoriIds),
+    uniqueIndex('practices_slug_key').on(t.slug),
+    index('idx_practices_public').on(t.active, t.deletedAt),
+    index('idx_practices_sort_order').on(t.sortOrder, t.createdAt),
+    index('idx_practices_category').using('gin', t.categoryIds),
   ],
 )
 
 type ShareItem = {
-  amalan_id: string
+  practice_id: string
   title: string
   slug: string
   lyrics: LyricRow[]
@@ -94,47 +94,47 @@ export const shareBundles = pgTable(
 /**
  * Data santri. NIK dan nomor HP adalah data pribadi: tidak pernah dirender di
  * halaman publik dan hanya dibaca lewat server function yang sudah lolos
- * `requireAdmin()`.
+ * `requireAdminSession()`.
  *
  * Kolom orang tua sengaja datar (bukan tabel relasi) karena formulir admin
  * generik tidak bisa merender relasi; duplikasi untuk kakak-adik diterima.
  */
-export const santris = pgTable(
-  'santris',
+export const students = pgTable(
+  'students',
   {
     id: text('id').primaryKey(),
     program: text('program').$type<Program>().notNull(),
-    nama: text('nama').notNull(),
+    name: text('name').notNull(),
     nik: text('nik').unique(),
-    tempatLahir: text('tempat_lahir').notNull().default(''),
-    tanggalLahir: text('tanggal_lahir'),
-    jenisKelamin: text('jenis_kelamin').$type<Gender>(),
-    ayahNama: text('ayah_nama').notNull().default(''),
-    ayahStatus: text('ayah_status').notNull().default(''),
-    ibuNama: text('ibu_nama').notNull().default(''),
-    ibuStatus: text('ibu_status').notNull().default(''),
-    noHp: text('no_hp').notNull().default(''),
-    tahunMasuk: smallint('tahun_masuk'),
-    aktif: boolean('aktif').notNull().default(true),
-    sembunyikanPublik: boolean('sembunyikan_publik').notNull().default(false),
-    catatan: text('catatan').notNull().default(''),
+    birthPlace: text('birth_place').notNull().default(''),
+    birthDate: text('birth_date'),
+    gender: text('gender').$type<Gender>(),
+    fatherName: text('father_name').notNull().default(''),
+    fatherStatus: text('father_status').notNull().default(''),
+    motherName: text('mother_name').notNull().default(''),
+    motherStatus: text('mother_status').notNull().default(''),
+    phone: text('phone').notNull().default(''),
+    entryYear: smallint('entry_year'),
+    active: boolean('active').notNull().default(true),
+    hideFromPublic: boolean('hide_from_public').notNull().default(false),
+    notes: text('notes').notNull().default(''),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    index('idx_santris_list').on(t.program, t.aktif, t.nama),
-    index('idx_santris_deleted').on(t.deletedAt),
-    index('idx_santris_admin')
-      .on(t.program, t.nama)
+    index('idx_students_list').on(t.program, t.active, t.name),
+    index('idx_students_deleted').on(t.deletedAt),
+    index('idx_students_admin')
+      .on(t.program, t.name)
       .where(sql`${t.deletedAt} is null`),
-    index('idx_santris_publik')
-      .on(t.nama, t.id)
-      .where(sql`${t.deletedAt} is null and ${t.sembunyikanPublik} = false`),
-    index('idx_santris_kiosk')
-      .on(t.nama)
-      .where(sql`${t.aktif} and ${t.deletedAt} is null`),
-    index('idx_santris_nama_trgm').using('gin', sql`${t.nama} gin_trgm_ops`),
+    index('idx_students_public')
+      .on(t.name, t.id)
+      .where(sql`${t.deletedAt} is null and ${t.hideFromPublic} = false`),
+    index('idx_students_kiosk')
+      .on(t.name)
+      .where(sql`${t.active} and ${t.deletedAt} is null`),
+    index('idx_students_name_trgm').using('gin', sql`${t.name} gin_trgm_ops`),
   ],
 )
 
@@ -142,27 +142,27 @@ export const santris = pgTable(
  * Setoran hafalan yang diisi santri lewat kiosk admin. Satu baris adalah satu
  * deklarasi rentang ayat; tidak ada penilaian atau verifikasi di sini.
  */
-export const setorans = pgTable(
-  'setorans',
+export const submissions = pgTable(
+  'submissions',
   {
     id: text('id').primaryKey(),
-    santriId: text('santri_id')
+    studentId: text('student_id')
       .notNull()
-      .references(() => santris.id),
+      .references(() => students.id),
     surah: smallint('surah').notNull(),
-    surahNama: text('surah_nama').notNull(),
-    ayatDari: smallint('ayat_dari').notNull(),
-    surahSampai: smallint('surah_sampai').notNull(),
-    surahSampaiNama: text('surah_sampai_nama').notNull(),
-    ayatSampai: smallint('ayat_sampai').notNull(),
-    dicatatOleh: text('dicatat_oleh'),
+    surahName: text('surah_name').notNull(),
+    verseFrom: smallint('verse_from').notNull(),
+    surahTo: smallint('surah_to').notNull(),
+    surahToName: text('surah_to_name').notNull(),
+    verseTo: smallint('verse_to').notNull(),
+    recordedBy: text('recorded_by'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    index('idx_setorans_santri').on(t.santriId, t.createdAt),
-    index('idx_setorans_created').on(t.createdAt),
-    index('idx_setorans_surah').on(t.surah, t.createdAt),
-    index('idx_setorans_surah_sampai').on(t.surahSampai, t.createdAt),
+    index('idx_submissions_student').on(t.studentId, t.createdAt),
+    index('idx_submissions_created').on(t.createdAt),
+    index('idx_submissions_surah').on(t.surah, t.createdAt),
+    index('idx_submissions_surah_to').on(t.surahTo, t.createdAt),
   ],
 )
 
@@ -170,7 +170,7 @@ export const setorans = pgTable(
  * Pengaturan global situs. Nilai disimpan sebagai JSON bertipe supaya
  * penambahan setting baru tidak selalu menuntut migrasi kolom.
  */
-export const pengaturan = pgTable('pengaturan', {
+export const settings = pgTable('settings', {
   key: text('key').primaryKey(),
   value: jsonb('value').$type<unknown>().notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -181,72 +181,72 @@ export const pengaturan = pgTable('pengaturan', {
  * (static `public/galeri` untuk foto bawaan, `UPLOAD_DIR` untuk unggahan
  * admin); baris ini menyimpan metadata dan urutan tampilnya.
  */
-export const galeris = pgTable(
-  'galeris',
+export const galleries = pgTable(
+  'galleries',
   {
     id: text('id').primaryKey(),
     caption: text('caption').notNull(),
-    kategori: text('kategori').$type<GaleriKategori>().notNull().default('Kegiatan'),
+    category: text('category').$type<GalleryCategory>().notNull().default('Activity'),
     alt: text('alt').notNull().default(''),
     width: integer('width').notNull(),
     height: integer('height').notNull(),
-    varian: jsonb('varian').$type<GaleriVarian[]>().notNull().default([]),
-    urutan: integer('urutan').notNull().default(0),
-    tampil: boolean('tampil').notNull().default(true),
-    tampilBeranda: boolean('tampil_beranda').notNull().default(false),
+    variants: jsonb('variants').$type<GalleryVariant[]>().notNull().default([]),
+    sortOrder: integer('sort_order').notNull().default(0),
+    visible: boolean('visible').notNull().default(true),
+    showOnHome: boolean('show_on_home').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    index('idx_galeris_publik').on(t.urutan, t.createdAt).where(sql`${t.tampil} = true`),
-    index('idx_galeris_admin').on(t.urutan, t.createdAt),
+    index('idx_galleries_public').on(t.sortOrder, t.createdAt).where(sql`${t.visible} = true`),
+    index('idx_galleries_admin').on(t.sortOrder, t.createdAt),
   ],
 )
 
-export type PendaftaranStatus = 'baru' | 'disetujui' | 'ditolak'
+export type RegistrationStatus = 'pending' | 'approved' | 'rejected'
 
 /**
- * Pendaftaran santri dari form publik. Tabel terpisah dari `santris` supaya
+ * Pendaftaran santri dari form publik. Tabel terpisah dari `students` supaya
  * endpoint publik tidak pernah menulis ke data admin, dan supaya setiap
  * pendaftaran punya jejak tinjauan (status, kode, peninjau).
  */
-export const pendaftaranSantri = pgTable(
-  'pendaftaran_santri',
+export const studentRegistrations = pgTable(
+  'student_registrations',
   {
     id: text('id').primaryKey(),
-    kode: text('kode').notNull(),
+    code: text('code').notNull(),
     program: text('program').$type<Program>().notNull(),
-    nama: text('nama').notNull(),
+    name: text('name').notNull(),
     nik: text('nik'),
-    tempatLahir: text('tempat_lahir').notNull().default(''),
-    tanggalLahir: text('tanggal_lahir'),
-    jenisKelamin: text('jenis_kelamin').$type<Gender>(),
-    ayahNama: text('ayah_nama').notNull().default(''),
-    ayahStatus: text('ayah_status').notNull().default(''),
-    ibuNama: text('ibu_nama').notNull().default(''),
-    ibuStatus: text('ibu_status').notNull().default(''),
-    noHp: text('no_hp').notNull().default(''),
-    catatan: text('catatan').notNull().default(''),
-    status: text('status').$type<PendaftaranStatus>().notNull().default('baru'),
-    catatanAdmin: text('catatan_admin').notNull().default(''),
-    santriId: text('santri_id').references(() => santris.id),
+    birthPlace: text('birth_place').notNull().default(''),
+    birthDate: text('birth_date'),
+    gender: text('gender').$type<Gender>(),
+    fatherName: text('father_name').notNull().default(''),
+    fatherStatus: text('father_status').notNull().default(''),
+    motherName: text('mother_name').notNull().default(''),
+    motherStatus: text('mother_status').notNull().default(''),
+    phone: text('phone').notNull().default(''),
+    notes: text('notes').notNull().default(''),
+    status: text('status').$type<RegistrationStatus>().notNull().default('pending'),
+    adminNotes: text('admin_notes').notNull().default(''),
+    studentId: text('student_id').references(() => students.id),
     reviewedBy: text('reviewed_by'),
     reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    uniqueIndex('pendaftaran_santri_kode_key').on(t.kode),
-    uniqueIndex('pendaftaran_santri_nik_key')
+    uniqueIndex('student_registrations_code_key').on(t.code),
+    uniqueIndex('student_registrations_nik_key')
       .on(t.nik)
-      .where(sql`${t.nik} is not null and ${t.status} <> 'ditolak'`),
-    index('idx_pendaftaran_status').on(t.status, t.createdAt),
-    index('idx_pendaftaran_hp').on(t.noHp),
+      .where(sql`${t.nik} is not null and ${t.status} <> 'rejected'`),
+    index('idx_student_registrations_status').on(t.status, t.createdAt),
+    index('idx_student_registrations_phone').on(t.phone),
   ],
 )
 
-export type Amalan = typeof amalans.$inferSelect
-export type Kategori = typeof kategoris.$inferSelect
-export type Santri = typeof santris.$inferSelect
-export type Setoran = typeof setorans.$inferSelect
-export type Galeri = typeof galeris.$inferSelect
+export type Practice = typeof practices.$inferSelect
+export type Category = typeof categories.$inferSelect
+export type Student = typeof students.$inferSelect
+export type Submission = typeof submissions.$inferSelect
+export type Gallery = typeof galleries.$inferSelect

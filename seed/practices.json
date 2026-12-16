@@ -1,32 +1,32 @@
 {
-  "kategori": [
+  "categories": [
     {
       "id": "7ac65e729851972ca94d0c79",
-      "nama": "Lirik",
+      "name": "Lirik",
       "slug": "lirik",
-      "deskripsi": ""
+      "description": ""
     },
     {
       "id": "6a92aa6e65c0c9136f64b6d8",
-      "nama": "Sholawat",
+      "name": "Sholawat",
       "slug": "sholawat",
-      "deskripsi": "Kumpulan sholawat dan lirik"
+      "description": "Kumpulan sholawat dan lirik"
     }
   ],
-  "amalan": [
+  "practices": [
     {
       "id": "6a92aa6e65c0c9136f64b6d9",
-      "judul": "Nurul Huda Wal Haqq",
+      "title": "Nurul Huda Wal Haqq",
       "slug": "nurul-huda-wal-haqq",
-      "ringkasan": "Sholawat Nurul Huda Wal Haqq, cahaya petunjuk dan kebenaran yang nampak dari Sayyidur Rusul",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Sholawat Nurul Huda Wal Haqq, cahaya petunjuk dan kebenaran yang nampak dari Sayyidur Rusul",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 1,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 1,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a92cf6864932dcd42a8f6d7",
@@ -72,17 +72,17 @@
     },
     {
       "id": "6a92c171e105614ecb28b764",
-      "judul": "حَبِيْبِي يَا رَسُوْلَ الله",
+      "title": "حَبِيْبِي يَا رَسُوْلَ الله",
       "slug": "habibii-ya-rasulallah",
-      "ringkasan": "Sholawat Habibii Ya Rasulallah, Muhammad bin Abdillah, syafaat Ahl al-Bait",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Sholawat Habibii Ya Rasulallah, Muhammad bin Abdillah, syafaat Ahl al-Bait",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 2,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 2,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a92cf6864932dcd42a8f6df",
@@ -128,17 +128,17 @@
     },
     {
       "id": "6a92c171e105614ecb28b765",
-      "judul": "حَلَّ الرَّبِيع",
+      "title": "حَلَّ الرَّبِيع",
       "slug": "hal-ar-rabi",
-      "ringkasan": "Sholawat Hal Ar-Rabi', kehadiran Rabiul Awal, kelahiran Al-Habib",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Sholawat Hal Ar-Rabi', kehadiran Rabiul Awal, kelahiran Al-Habib",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 3,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 3,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a92cf6864932dcd42a8f6e7",
@@ -184,17 +184,17 @@
     },
     {
       "id": "6a92c171e105614ecb28b766",
-      "judul": "نُورُ الْمُصْطَفَى",
+      "title": "نُورُ الْمُصْطَفَى",
       "slug": "nurul-musthofa",
-      "ringkasan": "Sholawat Nurul Musthofa, cahaya Al-Musthofa penuhi alam",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Sholawat Nurul Musthofa, cahaya Al-Musthofa penuhi alam",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 4,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 4,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a92cf6864932dcd42a8f6ef",
@@ -230,17 +230,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf7092",
-      "judul": "Thola'al Badru Alaina",
+      "title": "Thola'al Badru Alaina",
       "slug": "tholal-badru-alaina",
-      "ringkasan": "Lirik sholawat Thola'al Badru Alaina lengkap tulisan Arab dan latin. Syair talbiyah yang dilantunkan penduduk Madinah saat menyambut kedatangan Rasulullah ﷺ ketika hijrah, berisi pujian atas kehadiran Nabi sebagai pembawa perintah yang ditaati.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik sholawat Thola'al Badru Alaina lengkap tulisan Arab dan latin. Syair talbiyah yang dilantunkan penduduk Madinah saat menyambut kedatangan Rasulullah ﷺ ketika hijrah, berisi pujian atas kehadiran Nabi sebagai pembawa perintah yang ditaati.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 5,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 5,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf708e",
@@ -266,17 +266,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf7096",
-      "judul": "Sholawat Nariyah",
+      "title": "Sholawat Nariyah",
       "slug": "sholawat-nariyah",
-      "ringkasan": "Lirik Sholawat Nariyah lengkap tulisan Arab dan latin. Sholawat kamilah yang masyhur diamalkan sebagai wasilah pembuka segala kesulitan, pelancar rezeki, dan pengabul hajat, dengan redaksi yang sangat panjang dan agung.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik Sholawat Nariyah lengkap tulisan Arab dan latin. Sholawat kamilah yang masyhur diamalkan sebagai wasilah pembuka segala kesulitan, pelancar rezeki, dan pengabul hajat, dengan redaksi yang sangat panjang dan agung.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 6,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 6,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf7093",
@@ -297,17 +297,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf709e",
-      "judul": "Sholawat Badar",
+      "title": "Sholawat Badar",
       "slug": "sholawat-badar",
-      "ringkasan": "Lirik Sholawat Badar lengkap tulisan Arab dan latin. Qosidah karya KH Ali Manshur yang memuji Nabi Muhammad ﷺ serta mengenang keutamaan para sahabat pejuang Perang Badar, populer dilantunkan di berbagai acara keagamaan.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik Sholawat Badar lengkap tulisan Arab dan latin. Qosidah karya KH Ali Manshur yang memuji Nabi Muhammad ﷺ serta mengenang keutamaan para sahabat pejuang Perang Badar, populer dilantunkan di berbagai acara keagamaan.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 7,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 7,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf7097",
@@ -348,17 +348,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf70a3",
-      "judul": "Sholawat Thibbil Qulub",
+      "title": "Sholawat Thibbil Qulub",
       "slug": "sholawat-thibbil-qulub",
-      "ringkasan": "Lirik Sholawat Thibbil Qulub lengkap tulisan Arab dan latin. Sholawat yang berisi permohonan kesembuhan hati, kesehatan badan, serta cahaya penglihatan melalui wasilah Nabi Muhammad ﷺ, sering diamalkan sebagai doa kesembuhan.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik Sholawat Thibbil Qulub lengkap tulisan Arab dan latin. Sholawat yang berisi permohonan kesembuhan hati, kesehatan badan, serta cahaya penglihatan melalui wasilah Nabi Muhammad ﷺ, sering diamalkan sebagai doa kesembuhan.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 8,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 8,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf709f",
@@ -384,17 +384,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf70ab",
-      "judul": "Qomarun",
+      "title": "Qomarun",
       "slug": "qomarun",
-      "ringkasan": "Lirik qosidah Qomarun lengkap tulisan Arab dan latin. Qosidah pujian kepada Nabi Muhammad ﷺ yang melukiskan beliau bagaikan rembulan yang bersinar di dalam hati, populer dibawakan oleh grup qosidah modern.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik qosidah Qomarun lengkap tulisan Arab dan latin. Qosidah pujian kepada Nabi Muhammad ﷺ yang melukiskan beliau bagaikan rembulan yang bersinar di dalam hati, populer dibawakan oleh grup qosidah modern.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 9,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 9,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf70a4",
@@ -435,17 +435,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf70b0",
-      "judul": "Ya Nabi Salam Alaika",
+      "title": "Ya Nabi Salam Alaika",
       "slug": "ya-nabi-salam-alaika",
-      "ringkasan": "Lirik sholawat Ya Nabi Salam 'Alaika lengkap tulisan Arab dan latin. Syair salam dan kerinduan kepada Nabi Muhammad ﷺ yang menggambarkan keindahan wajah beliau melebihi bulan purnama, sering dinyanyikan dalam majelis sholawat.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik sholawat Ya Nabi Salam 'Alaika lengkap tulisan Arab dan latin. Syair salam dan kerinduan kepada Nabi Muhammad ﷺ yang menggambarkan keindahan wajah beliau melebihi bulan purnama, sering dinyanyikan dalam majelis sholawat.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 10,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 10,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf70ac",
@@ -471,17 +471,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf70b3",
-      "judul": "Allahumma Sholli Ala Muhammad",
+      "title": "Allahumma Sholli Ala Muhammad",
       "slug": "allahumma-sholli-ala-muhammad",
-      "ringkasan": "Lirik sholawat Allahumma Sholli 'Ala Muhammad lengkap tulisan Arab dan latin. Sholawat pendek yang mudah dihafal, berisi permohonan shalawat dan salam kepada Nabi Muhammad ﷺ, cocok dibaca kapan saja.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik sholawat Allahumma Sholli 'Ala Muhammad lengkap tulisan Arab dan latin. Sholawat pendek yang mudah dihafal, berisi permohonan shalawat dan salam kepada Nabi Muhammad ﷺ, cocok dibaca kapan saja.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 11,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 11,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf70b1",
@@ -497,17 +497,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf70b6",
-      "judul": "Ya Rasulallah Salamun Alaik",
+      "title": "Ya Rasulallah Salamun Alaik",
       "slug": "ya-rasulallah-salamun-alaik",
-      "ringkasan": "Lirik sholawat Ya Rasulallah Salamun 'Alaik lengkap tulisan Arab dan latin. Sholawat berbahasa Arab yang berisi salam serta pujian kepada Rasulullah ﷺ, populer dilantunkan pada peringatan Maulid Nabi dan majelis sholawat.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik sholawat Ya Rasulallah Salamun 'Alaik lengkap tulisan Arab dan latin. Sholawat berbahasa Arab yang berisi salam serta pujian kepada Rasulullah ﷺ, populer dilantunkan pada peringatan Maulid Nabi dan majelis sholawat.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 12,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 12,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf70b4",
@@ -523,17 +523,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf70ba",
-      "judul": "Sholawat Munjiyat",
+      "title": "Sholawat Munjiyat",
       "slug": "sholawat-munjiyat",
-      "ringkasan": "Lirik Sholawat Munjiyat lengkap tulisan Arab dan latin. Sholawat penyelamat yang diamalkan untuk memohon perlindungan dari segala marabahaya, terkabulnya hajat, serta derajat yang tinggi di sisi Allah.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik Sholawat Munjiyat lengkap tulisan Arab dan latin. Sholawat penyelamat yang diamalkan untuk memohon perlindungan dari segala marabahaya, terkabulnya hajat, serta derajat yang tinggi di sisi Allah.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 13,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 13,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf70b7",
@@ -554,17 +554,17 @@
     },
     {
       "id": "6a9a73188e66faeb37bf70bd",
-      "judul": "Sholawat Ibrahimiyah",
+      "title": "Sholawat Ibrahimiyah",
       "slug": "sholawat-ibrahimiyah",
-      "ringkasan": "Lirik Sholawat Ibrahimiyah lengkap tulisan Arab dan latin. Sholawat yang dibaca dalam tasyahud akhir setiap sholat, berisi permohonan shalawat dan keberkahan kepada Nabi Muhammad ﷺ sebagaimana diberikan kepada Nabi Ibrahim 'alaihissalam.",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "Lirik Sholawat Ibrahimiyah lengkap tulisan Arab dan latin. Sholawat yang dibaca dalam tasyahud akhir setiap sholat, berisi permohonan shalawat dan keberkahan kepada Nabi Muhammad ﷺ sebagaimana diberikan kepada Nabi Ibrahim 'alaihissalam.",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 14,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 14,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6a9a73188e66faeb37bf70bb",
@@ -580,17 +580,17 @@
     },
     {
       "id": "7906958be7208a6943b6b78f",
-      "judul": "Anal Faqiru",
+      "title": "Anal Faqiru",
       "slug": "anal-faqiru",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 15,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 15,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "74db2fafe4b5585fb775d7f4",
@@ -651,17 +651,17 @@
     },
     {
       "id": "d6a76170f088b1e4044fbc98",
-      "judul": "(Suluk) Yaa Robbi Yaa 'Alimal Hal",
+      "title": "(Suluk) Yaa Robbi Yaa 'Alimal Hal",
       "slug": "suluk-yaa-robbi-yaa-alimal-hal",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 16,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 16,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "52a3fc849ff8c42c0493a238",
@@ -747,17 +747,17 @@
     },
     {
       "id": "7287dd7ada14375ad03a2776",
-      "judul": "'Alaika Shollalloh",
+      "title": "'Alaika Shollalloh",
       "slug": "alaika-shollalloh",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 17,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 17,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "1aab32e6c599420b80e105e8",
@@ -843,17 +843,17 @@
     },
     {
       "id": "5dd9676c95e96b62d5796eae",
-      "judul": "Abal Qosim",
+      "title": "Abal Qosim",
       "slug": "abal-qosim",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 18,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 18,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "bb2f4e8001cf859c4583f072",
@@ -889,17 +889,17 @@
     },
     {
       "id": "d7eddbe6e30e8f9a2b095cfa",
-      "judul": "Assalamualaik",
+      "title": "Assalamualaik",
       "slug": "assalamualaik",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 19,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 19,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "6be8371f198f5703dc60fe1b",
@@ -960,17 +960,17 @@
     },
     {
       "id": "bc6a3829d336f7b172d825be",
-      "judul": "Al Hijrotu",
+      "title": "Al Hijrotu",
       "slug": "al-hijrotu",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 20,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 20,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "ce793f0038ac2a79d9049a51",
@@ -1041,17 +1041,17 @@
     },
     {
       "id": "740f72c8bde7041075a4bda2",
-      "judul": "Ala Yaa Rosulalloh",
+      "title": "Ala Yaa Rosulalloh",
       "slug": "ala-yaa-rosulalloh",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 21,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 21,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "efce3c2bff28ad43baa68287",
@@ -1117,17 +1117,17 @@
     },
     {
       "id": "df046faef8554f75123525ac",
-      "judul": "Ahwal Habib",
+      "title": "Ahwal Habib",
       "slug": "ahwal-habib",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 22,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 22,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "e792c4e3869d1a5ffc461fc1",
@@ -1183,17 +1183,17 @@
     },
     {
       "id": "267f2088bd208c79c83c8134",
-      "judul": "Al Qolbu Mutayyam",
+      "title": "Al Qolbu Mutayyam",
       "slug": "al-qolbu-mutayyam",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 23,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 23,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "fc3d5ae48140e0b39f9009c6",
@@ -1239,17 +1239,17 @@
     },
     {
       "id": "b480368902e31484fef9faf8",
-      "judul": "Al 'Aqlu",
+      "title": "Al 'Aqlu",
       "slug": "al-aqlu",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 24,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 24,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "80594d59cc0ca452bd7c8c63",
@@ -1275,17 +1275,17 @@
     },
     {
       "id": "83ea8c85d218436067f83698",
-      "judul": "Al Misku Fah",
+      "title": "Al Misku Fah",
       "slug": "al-misku-fah",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 25,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 25,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "b7a3eba4a7337e9ba96370b1",
@@ -1306,17 +1306,17 @@
     },
     {
       "id": "079ac46be11b3e2326da86e2",
-      "judul": "(Suluk) Najaka Qolbi",
+      "title": "(Suluk) Najaka Qolbi",
       "slug": "suluk-najaka-qolbi",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 26,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 26,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "5425939bb03eea22e875ae9b",
@@ -1337,17 +1337,17 @@
     },
     {
       "id": "aa1ba476e29e62eb3df86c03",
-      "judul": "(Suluk) Dzaka Kubabun",
+      "title": "(Suluk) Dzaka Kubabun",
       "slug": "suluk-dzaka-kubabun",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 27,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 27,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "9c4b3f37867a6d26ea5fc2af",
@@ -1463,17 +1463,17 @@
     },
     {
       "id": "5c7f096a0f084790bd24d5f0",
-      "judul": "(Suluk) Yaa Hujrotan",
+      "title": "(Suluk) Yaa Hujrotan",
       "slug": "suluk-yaa-hujrotan",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 28,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 28,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "4ecf87ec05b447ae9fe18946",
@@ -1499,17 +1499,17 @@
     },
     {
       "id": "75eccb4f8d4163e55df84e94",
-      "judul": "Ajmala Dzikro",
+      "title": "Ajmala Dzikro",
       "slug": "ajmala-dzikro",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 29,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 29,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "e572c865ddbc1218aab8206f",
@@ -1555,17 +1555,17 @@
     },
     {
       "id": "e45a85b23e551b251c8be919",
-      "judul": "Adhfaita",
+      "title": "Adhfaita",
       "slug": "adhfaita",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 30,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 30,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "1a5f0dd07e3834ee6e69e8b5",
@@ -1616,17 +1616,17 @@
     },
     {
       "id": "218ecfe5e573b6fda4a18583",
-      "judul": "Anta Lii Nurun",
+      "title": "Anta Lii Nurun",
       "slug": "anta-lii-nurun",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 32,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 32,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "9cb93ccc6a6f3984c209c6a4",
@@ -1672,17 +1672,17 @@
     },
     {
       "id": "fcd623325a3af8908c0063c0",
-      "judul": "Aktsir Ukhoyya",
+      "title": "Aktsir Ukhoyya",
       "slug": "aktsir-ukhoyya",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 33,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 33,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "12b193bbccd0fd6ac90b62fa",
@@ -1738,17 +1738,17 @@
     },
     {
       "id": "b0070d3a7a8c83408e6243ab",
-      "judul": "Ashikhi Lii",
+      "title": "Ashikhi Lii",
       "slug": "ashikhi-lii",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 34,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 34,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "1225f9fb0d93a8ab43bd8892",
@@ -1829,17 +1829,17 @@
     },
     {
       "id": "059fb591b6bb5f130064bbb7",
-      "judul": "A'buduka Robbi",
+      "title": "A'buduka Robbi",
       "slug": "a-buduka-robbi",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 35,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 35,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "ca02723f7594921fa744da25",
@@ -1890,17 +1890,17 @@
     },
     {
       "id": "b6f7eecfacde8426cdc2edeb",
-      "judul": "Al Murottilu",
+      "title": "Al Murottilu",
       "slug": "al-murottilu",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 36,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 36,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "06147adbd551a35f5db04cfe",
@@ -1966,17 +1966,17 @@
     },
     {
       "id": "18d02cea1532d34c00821fc8",
-      "judul": "Ahlul Iman",
+      "title": "Ahlul Iman",
       "slug": "ahlul-iman",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 37,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 37,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "17c01b42d8dfd131cbd2194d",
@@ -2017,17 +2017,17 @@
     },
     {
       "id": "5e51b715b197232ca7e047e0",
-      "judul": "Anta Qomaruna",
+      "title": "Anta Qomaruna",
       "slug": "anta-qomaruna",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 38,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 38,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "362d2589e56b8dc00c2c29b1",
@@ -2098,17 +2098,17 @@
     },
     {
       "id": "2d5e699260f57c6ac672e689",
-      "judul": "Abati 'Allimni",
+      "title": "Abati 'Allimni",
       "slug": "abati-allimni",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 39,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 39,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "2ede8972228e2e2f7055372b",
@@ -2154,17 +2154,17 @@
     },
     {
       "id": "a965f341748fa1baf5e6cd90",
-      "judul": "(Suluk) Adimissholata",
+      "title": "(Suluk) Adimissholata",
       "slug": "suluk-adimissholata",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 40,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 40,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "1f7370513ef7e11ebc9ed983",
@@ -2230,17 +2230,17 @@
     },
     {
       "id": "ffcfce8c1ab26ea40a7280f8",
-      "judul": "Adimissholata",
+      "title": "Adimissholata",
       "slug": "adimissholata",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 41,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 41,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "249f00f33f327a5622d79634",
@@ -2306,17 +2306,17 @@
     },
     {
       "id": "dd5ca13b97bb8ff474e60405",
-      "judul": "'Izzatul Insani",
+      "title": "'Izzatul Insani",
       "slug": "izzatul-insani",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 42,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 42,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "2e30eb41edd020bee33023dd",
@@ -2362,17 +2362,17 @@
     },
     {
       "id": "f9f0f860fa6ebdb05416d9eb",
-      "judul": "(Suluk) Anal Faqiru",
+      "title": "(Suluk) Anal Faqiru",
       "slug": "suluk-anal-faqiru",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 43,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 43,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "0defd702cf88c611fa98884e",
@@ -2448,17 +2448,17 @@
     },
     {
       "id": "09bc8689fd348624f0364a3a",
-      "judul": "Alhamdulillah Alfunnur",
+      "title": "Alhamdulillah Alfunnur",
       "slug": "alhamdulillah-alfunnur",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 44,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 44,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "01294a7c71c05857cd4b3143",
@@ -2489,17 +2489,17 @@
     },
     {
       "id": "513cdf32d59b3a4fd3e39cc2",
-      "judul": "Alkaunu Bil Insani",
+      "title": "Alkaunu Bil Insani",
       "slug": "alkaunu-bil-insani",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 45,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 45,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "f37c71ed044693f685ba1bed",
@@ -2530,17 +2530,17 @@
     },
     {
       "id": "ead2d644cf92107564f9dc2b",
-      "judul": "Ala Ya allah Yaa Rabb",
+      "title": "Ala Ya allah Yaa Rabb",
       "slug": "ala-ya-allah-yaa-rabb",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 46,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 46,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "1ae89b439b4fc17f3b18e3f5",
@@ -2611,17 +2611,17 @@
     },
     {
       "id": "940f62bfbc6441449df02ca0",
-      "judul": "Allahu Binurihi Tajalla",
+      "title": "Allahu Binurihi Tajalla",
       "slug": "allahu-binurihi-tajalla",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 47,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 47,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "c2b295d08728f44c7aa79505",
@@ -2727,17 +2727,17 @@
     },
     {
       "id": "9df01c8b419f19f49cdd8372",
-      "judul": "Alfa Salam",
+      "title": "Alfa Salam",
       "slug": "alfa-salam",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 48,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 48,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "3f023d56289a473d6f587e54",
@@ -2908,17 +2908,17 @@
     },
     {
       "id": "1801a3b9475f7b7cc5f6d700",
-      "judul": "Ashlul Jamal",
+      "title": "Ashlul Jamal",
       "slug": "ashlul-jamal",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 49,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 49,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "d30befcd2f79bbc46d10f2fd",
@@ -2964,17 +2964,17 @@
     },
     {
       "id": "967ccfc40e69d1b64268504c",
-      "judul": "Anastunnur",
+      "title": "Anastunnur",
       "slug": "anastunnur",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 50,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 50,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "66cf621b054cc258e74e4b8a",
@@ -3010,17 +3010,17 @@
     },
     {
       "id": "440d3491a17d5a238c4c66d5",
-      "judul": "Antudkhilana",
+      "title": "Antudkhilana",
       "slug": "antudkhilana",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 51,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 51,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "075f24bc261f94ac577a4199",
@@ -3076,17 +3076,17 @@
     },
     {
       "id": "ac26f6378bbf37296c4d425e",
-      "judul": "Addinu Lana",
+      "title": "Addinu Lana",
       "slug": "addinu-lana",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 52,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 52,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "39de52b64d02eab103fbb475",
@@ -3137,17 +3137,17 @@
     },
     {
       "id": "de3f4f6b2f496f5804b34dbd",
-      "judul": "Annafsu Tabki",
+      "title": "Annafsu Tabki",
       "slug": "annafsu-tabki",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 53,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 53,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "ce48bd08995456908541984a",
@@ -3183,17 +3183,17 @@
     },
     {
       "id": "66b23ec7c77bb17393554594",
-      "judul": "Alkaunu Adhoa",
+      "title": "Alkaunu Adhoa",
       "slug": "alkaunu-adhoa",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 54,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 54,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "a9376cb04eba4cc21ce59222",
@@ -3249,17 +3249,17 @@
     },
     {
       "id": "d90549d40c9a3c3aa6b0490b",
-      "judul": "Anta Syamsun",
+      "title": "Anta Syamsun",
       "slug": "anta-syamsun",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 55,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 55,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "d5d3d2259c137ec6fce83274",
@@ -3315,17 +3315,17 @@
     },
     {
       "id": "0a51f2779d7843b9f9cb5f58",
-      "judul": "Arofal Kaunu",
+      "title": "Arofal Kaunu",
       "slug": "arofal-kaunu",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 56,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 56,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "9c266f3764a8d8f3c092f0c7",
@@ -3361,17 +3361,17 @@
     },
     {
       "id": "ae3c3cb07961db3c66434b69",
-      "judul": "Ana Antami",
+      "title": "Ana Antami",
       "slug": "ana-antami",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 57,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 57,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "3faeb8236280f95b72f30934",
@@ -3432,17 +3432,17 @@
     },
     {
       "id": "734a85a761c86563b3a09bea",
-      "judul": "AL ISLAM AULADUM MUSTHOFA",
+      "title": "AL ISLAM AULADUM MUSTHOFA",
       "slug": "al-islam-auladum-musthofa",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 58,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 58,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "f21103392b6b085668f5fdec",
@@ -3478,17 +3478,17 @@
     },
     {
       "id": "325ca49771de18ce53330b4f",
-      "judul": "As'adul Ayyam",
+      "title": "As'adul Ayyam",
       "slug": "asadul-ayyam",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 59,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 59,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "dd74bef461b14892158750ba",
@@ -3569,17 +3569,17 @@
     },
     {
       "id": "257674cc7d9f993612d1686b",
-      "judul": "Aana Bi'tizazin",
+      "title": "Aana Bi'tizazin",
       "slug": "aana-bitizazin",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 60,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 60,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "ba3825c5634d795359e190dc",
@@ -3625,17 +3625,17 @@
     },
     {
       "id": "b2498eea634a7f5ea656d4cd",
-      "judul": "'Alal Muqoddam",
+      "title": "'Alal Muqoddam",
       "slug": "alal-muqoddam",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 61,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 61,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "520cac6e3f10b7077804b14d",
@@ -3666,17 +3666,17 @@
     },
     {
       "id": "0f9eedcea955f9c0bd963ff2",
-      "judul": "Abi Bakrin Mubin",
+      "title": "Abi Bakrin Mubin",
       "slug": "abi-bakrin-mubin",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 62,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 62,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "954fbec31f7b3876144ac1ec",
@@ -3722,17 +3722,17 @@
     },
     {
       "id": "6650ba37c65999ab4d3358e9",
-      "judul": "Ahlan Biduyufin",
+      "title": "Ahlan Biduyufin",
       "slug": "ahlan-biduyufin",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 63,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 63,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "4e33904aefee0b10c9a7b74c",
@@ -3778,17 +3778,17 @@
     },
     {
       "id": "372f6dce298eb2749d6a8329",
-      "judul": "Allah Allah Lamma Nadani",
+      "title": "Allah Allah Lamma Nadani",
       "slug": "allah-allah-lamma-nadani",
-      "ringkasan": "",
-      "kategori": "Sholawat",
-      "kategori_ids": [
+      "summary": "",
+      "category": "Sholawat",
+      "categoryIds": [
         "6a92aa6e65c0c9136f64b6d8"
       ],
-      "ikon_url": "",
-      "urutan": 64,
-      "aktif": true,
-      "content_version": 1,
+      "iconUrl": "",
+      "sortOrder": 64,
+      "active": true,
+      "contentVersion": 1,
       "lyrics": [
         {
           "id": "b07bfa17e5c5c264845f3842",

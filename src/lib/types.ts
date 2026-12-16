@@ -5,173 +5,173 @@ export type LyricRow = {
 }
 
 export type Program = 'pptq' | 'tpq'
-export type Gender = 'L' | 'P'
+export type Gender = 'M' | 'F'
 
-export type Kategori = {
+export type Category = {
   id: string
-  nama: string
+  name: string
   slug: string
-  deskripsi: string
+  description: string
 }
 
-export type Amalan = {
+export type Practice = {
   id: string
-  judul: string
+  title: string
   slug: string
-  ringkasan: string
-  kategori: string
-  kategoriIds: string[]
-  ikonUrl: string
-  urutan: number
-  aktif: boolean
+  summary: string
+  category: string
+  categoryIds: string[]
+  iconUrl: string
+  sortOrder: number
+  active: boolean
   contentVersion: number
   lyrics: LyricRow[]
   updatedAt: string
 }
 
 /** Baris daftar tanpa lirik; lirik diambil saat menyimpan atau mengedit. */
-export type AmalanSummary = Omit<Amalan, 'lyrics'> & { lyricCount: number }
+export type PracticeSummary = Omit<Practice, 'lyrics'> & { lyricCount: number }
 
-export type AmalanDetail = Amalan & {
-  categories: Kategori[]
+export type PracticeDetail = Practice & {
+  categories: Category[]
 }
 
-export type Santri = {
+export type Student = {
   id: string
   program: Program
-  nama: string
+  name: string
   nik: string | null
-  tempatLahir: string
-  tanggalLahir: string | null
-  jenisKelamin: Gender | null
-  ayahNama: string
-  ayahStatus: string
-  ibuNama: string
-  ibuStatus: string
-  noHp: string
-  tahunMasuk: number | null
-  aktif: boolean
-  sembunyikanPublik: boolean
-  catatan: string
+  birthPlace: string
+  birthDate: string | null
+  gender: Gender | null
+  fatherName: string
+  fatherStatus: string
+  motherName: string
+  motherStatus: string
+  phone: string
+  entryYear: number | null
+  active: boolean
+  hideFromPublic: boolean
+  notes: string
   createdAt: string
   updatedAt: string
 }
 
 /** Baris yang boleh dikirim ke halaman publik. Tanpa NIK, HP, atau data orang tua. */
-export type SantriPublik = {
+export type PublicStudent = {
   id: string
-  nama: string
+  name: string
   program: Program
-  tahunMasuk: number | null
-  aktif: boolean
+  entryYear: number | null
+  active: boolean
 }
 
-export type SantriPublikResult =
+export type PublicStudentListResult =
   | { enabled: false }
   | {
       enabled: true
-      items: SantriPublik[]
+      items: PublicStudent[]
       total: number
       page: number
       pageSize: number
     }
 
 /** Detail untuk pencarian NIK; tanpa nomor HP, orang tua, atau catatan admin. */
-export type SantriPublikDetail = {
-  nama: string
+export type PublicStudentDetail = {
+  name: string
   program: Program
-  tahunMasuk: number | null
-  aktif: boolean
-  jenisKelamin: Gender | null
-  tempatLahir: string
-  tanggalLahir: string | null
+  entryYear: number | null
+  active: boolean
+  gender: Gender | null
+  birthPlace: string
+  birthDate: string | null
 }
 
-export type SantriPublikDetailResult =
+export type PublicStudentDetailResult =
   | { enabled: false }
   | { found: false }
-  | { found: true; santri: SantriPublikDetail }
+  | { found: true; student: PublicStudentDetail }
 
 /** Baris ringan untuk pemilih nama di kiosk; tanpa NIK atau nomor HP. */
-export type SantriKiosk = {
+export type KioskStudent = {
   id: string
-  nama: string
+  name: string
   program: Program
-  tahunMasuk: number | null
+  entryYear: number | null
 }
 
-export type GaleriKategori = 'Gedung' | 'Fasilitas' | 'Kegiatan' | 'Detail'
+export type GalleryCategory = 'Building' | 'Facility' | 'Activity' | 'Detail'
 
-export type GaleriVarian = {
-  lebar: number
+export type GalleryVariant = {
+  width: number
   avif: string
   webp: string
 }
 
-export type GaleriFoto = {
+export type GalleryPhoto = {
   id: string
   caption: string
-  kategori: GaleriKategori
+  category: GalleryCategory
   alt: string
   width: number
   height: number
-  varian: GaleriVarian[]
-  urutan: number
-  tampil: boolean
-  tampilBeranda: boolean
+  variants: GalleryVariant[]
+  sortOrder: number
+  visible: boolean
+  showOnHome: boolean
   createdAt: string
   updatedAt: string
 }
 
-export type Setoran = {
+export type Submission = {
   id: string
-  santriId: string
-  santriNama: string
+  studentId: string
+  studentName: string
   program: Program
   surah: number
-  surahNama: string
-  ayatDari: number
-  surahSampai: number
-  surahSampaiNama: string
-  ayatSampai: number
+  surahName: string
+  verseFrom: number
+  surahTo: number
+  surahToName: string
+  verseTo: number
   createdAt: string
 }
 
-export type SetoranTerakhir = {
+export type LastSubmission = {
   surah: number
-  ayatDari: number
-  surahSampai: number
-  ayatSampai: number
+  verseFrom: number
+  surahTo: number
+  verseTo: number
   createdAt: string
 }
 
-export type PendaftaranStatus = 'baru' | 'disetujui' | 'ditolak'
+export type RegistrationStatus = 'pending' | 'approved' | 'rejected'
 
-export type Pendaftaran = {
+export type Registration = {
   id: string
-  kode: string
+  code: string
   program: Program
-  nama: string
+  name: string
   nik: string | null
-  tempatLahir: string
-  tanggalLahir: string | null
-  jenisKelamin: Gender | null
-  ayahNama: string
-  ayahStatus: string
-  ibuNama: string
-  ibuStatus: string
-  noHp: string
-  catatan: string
-  status: PendaftaranStatus
-  catatanAdmin: string
-  santriId: string | null
+  birthPlace: string
+  birthDate: string | null
+  gender: Gender | null
+  fatherName: string
+  fatherStatus: string
+  motherName: string
+  motherStatus: string
+  phone: string
+  notes: string
+  status: RegistrationStatus
+  adminNotes: string
+  studentId: string | null
   createdAt: string
   reviewedAt: string | null
 }
 
 type ShareItemView = {
   id: string
-  amalan_id: string
+  practice_id: string
   title: string
   slug: string
   lyrics: LyricRow[]

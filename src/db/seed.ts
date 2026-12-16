@@ -2,90 +2,90 @@ import { eq } from 'drizzle-orm'
 
 import { db } from '@/db/client'
 import * as authSchema from '@/db/auth-schema'
-import { amalans, kategoris, santris, type Gender, type Program } from '@/db/schema'
-import { genderFromNik, normalizeNik, normalizePhone } from '@/lib/santri-validation'
+import { categories, practices, students, type Gender, type Program } from '@/db/schema'
+import { genderFromNik, normalizeNik, normalizePhone } from '@/lib/student-validation'
 import { auth } from '@/server/auth'
-import amalanSeed from '../../seed/amalan.json'
+import practiceSeed from '../../seed/practices.json'
 
-type SantriSeed = {
+type StudentSeed = {
   program: Program
-  nama: string
+  name: string
   nik?: string | null
-  tempat_lahir?: string
-  tanggal_lahir?: string | null
-  jenis_kelamin?: Gender | null
-  ayah_nama?: string
-  ayah_status?: string
-  ibu_nama?: string
-  ibu_status?: string
-  no_hp?: string
-  tahun_masuk?: number | null
-  catatan?: string
+  birthPlace?: string
+  birthDate?: string | null
+  gender?: Gender | null
+  fatherName?: string
+  fatherStatus?: string
+  motherName?: string
+  motherStatus?: string
+  phone?: string
+  entryYear?: number | null
+  notes?: string
 }
 
-async function seedAmalan() {
-  const { kategori, amalan } = amalanSeed as {
-    kategori: { id: string; nama: string; slug: string; deskripsi?: string }[]
-    amalan: {
+async function seedPractices() {
+  const { categories: categoryRows, practices: practiceRows } = practiceSeed as {
+    categories: { id: string; name: string; slug: string; description?: string }[]
+    practices: {
       id: string
-      judul: string
+      title: string
       slug: string
-      ringkasan?: string
-      kategori?: string
-      kategori_ids?: string[]
-      ikon_url?: string
-      urutan?: number
-      aktif?: boolean
-      content_version?: number
+      summary?: string
+      category?: string
+      categoryIds?: string[]
+      iconUrl?: string
+      sortOrder?: number
+      active?: boolean
+      contentVersion?: number
       lyrics?: { id?: string; arab: string; latin?: string | null }[]
     }[]
   }
 
-  await db.insert(kategoris).values(kategori.map((k) => ({
-    id: k.id,
-    nama: k.nama,
-    slug: k.slug,
-    deskripsi: k.deskripsi ?? '',
+  await db.insert(categories).values(categoryRows.map((c) => ({
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    description: c.description ?? '',
   }))).onConflictDoNothing()
 
-  await db.insert(amalans).values(amalan.map((a) => ({
-    id: a.id,
-    judul: a.judul,
-    slug: a.slug,
-    ringkasan: a.ringkasan ?? '',
-    kategori: a.kategori ?? '',
-    kategoriIds: a.kategori_ids ?? [],
-    ikonUrl: a.ikon_url ?? '',
-    urutan: a.urutan ?? 0,
-    aktif: a.aktif ?? true,
-    contentVersion: a.content_version ?? 1,
-    lyrics: (a.lyrics ?? []).map((l) => ({
+  await db.insert(practices).values(practiceRows.map((p) => ({
+    id: p.id,
+    title: p.title,
+    slug: p.slug,
+    summary: p.summary ?? '',
+    category: p.category ?? '',
+    categoryIds: p.categoryIds ?? [],
+    iconUrl: p.iconUrl ?? '',
+    sortOrder: p.sortOrder ?? 0,
+    active: p.active ?? true,
+    contentVersion: p.contentVersion ?? 1,
+    lyrics: (p.lyrics ?? []).map((l) => ({
       ...(l.id ? { id: l.id } : {}),
       arab: l.arab,
       latin: l.latin ?? null,
     })),
   }))).onConflictDoNothing()
 
-  console.log(`amalan: ${amalan.length} baris, kategori: ${kategori.length} baris`)
+  console.log(`amalan: ${practiceRows.length} baris, kategori: ${categoryRows.length} baris`)
 }
 
-async function seedSantri() {
+async function seedStudents() {
   const file = Bun.file('seed/santri.json')
   if (!(await file.exists())) {
     console.log('santri: seed/santri.json tidak ada, dilewati')
     return
   }
 
-  const rows = (await file.json()) as SantriSeed[]
+  const rows = (await file.json()) as StudentSeed[]
   let inserted = 0
   let skipped = 0
 
   for (const row of rows) {
     const nik = normalizeNik(row.nik)
     const existing = await db
-      .select({ id: santris.id })
-      .from(santris)
-      .where(nik ? eq(santris.nik, nik) : eq(santris.nama, row.nama))
+      .select({ id: students.id })
+      .from(students)
+      .where(nik ? eq(students.nik, nik) : eq(students.name, row.name))
       .limit(1)
 
     if (existing.length > 0) {
@@ -93,26 +93,26 @@ async function seedSantri() {
       continue
     }
 
-    const catatan = [
-      row.catatan ?? '',
+    const notes = [
+      row.notes ?? '',
       row.nik && !nik ? `NIK mentah tidak valid: ${row.nik}` : '',
     ].filter(Boolean).join(' · ')
 
-    await db.insert(santris).values({
+    await db.insert(students).values({
       id: crypto.randomUUID(),
       program: row.program,
-      nama: row.nama,
+      name: row.name,
       nik,
-      tempatLahir: row.tempat_lahir ?? '',
-      tanggalLahir: row.tanggal_lahir ?? null,
-      jenisKelamin: row.jenis_kelamin ?? genderFromNik(nik),
-      ayahNama: row.ayah_nama ?? '',
-      ayahStatus: row.ayah_status ?? '',
-      ibuNama: row.ibu_nama ?? '',
-      ibuStatus: row.ibu_status ?? '',
-      noHp: normalizePhone(row.no_hp),
-      tahunMasuk: row.tahun_masuk ?? null,
-      catatan,
+      birthPlace: row.birthPlace ?? '',
+      birthDate: row.birthDate ?? null,
+      gender: row.gender ?? genderFromNik(nik),
+      fatherName: row.fatherName ?? '',
+      fatherStatus: row.fatherStatus ?? '',
+      motherName: row.motherName ?? '',
+      motherStatus: row.motherStatus ?? '',
+      phone: normalizePhone(row.phone),
+      entryYear: row.entryYear ?? null,
+      notes,
     })
     inserted++
   }
@@ -155,9 +155,9 @@ async function seedAdmin() {
 
 async function main() {
   const step = process.argv[2]
-  if (step === 'amalan' || !step) await seedAmalan()
+  if (step === 'practice' || step === 'amalan' || !step) await seedPractices()
   if (step === 'admin' || !step) await seedAdmin()
-  if (step === 'santri' || !step) await seedSantri()
+  if (step === 'student' || step === 'santri' || !step) await seedStudents()
   process.exit(0)
 }
 
