@@ -5,21 +5,21 @@ import { createServerFn } from '@tanstack/react-start'
 
 import { db } from '@/db/client'
 import {
-  pendaftaranSantri,
-  santris,
+  studentRegistrations,
+  students,
   type Gender,
-  type PendaftaranStatus,
+  type RegistrationStatus,
 } from '@/db/schema'
-import { birthDateError, generateKode, hitWithinLimit } from '@/lib/pendaftaran-validation'
-import { normalizeDate, normalizeNik, normalizePhone } from '@/lib/santri-validation'
-import type { ListResult, Pendaftaran } from '@/lib/types'
+import { birthDateError, generateCode, hitWithinLimit } from '@/lib/registration-validation'
+import { normalizeDate, normalizeNik, normalizePhone } from '@/lib/student-validation'
+import type { ListResult, Registration } from '@/lib/types'
 import { uniqueViolation } from '@/server/db-errors.server'
 import { assertSameOrigin, getClientIp } from '@/server/request.server'
 import { requireAdminSession } from '@/server/session.server'
 
 const PROGRAMS = ['pptq', 'tpq'] as const
-const GENDERS = ['L', 'P'] as const
-const STATUSES = ['baru', 'disetujui', 'ditolak'] as const
+const GENDERS = ['M', 'F'] as const
+const STATUSES = ['pending', 'approved', 'rejected'] as const
 const optionalText = z.string().trim().max(200).optional()
 
 const HOUR_MS = 60 * 60 * 1000
@@ -30,25 +30,25 @@ const MAX_PER_HP_DAY = 3
 /** Jendela pembatas laju per IP, cukup untuk satu container app. */
 const hitsByIp = new Map<string, number[]>()
 
-function present(row: typeof pendaftaranSantri.$inferSelect): Pendaftaran {
+function present(row: typeof studentRegistrations.$inferSelect): Registration {
   return {
     id: row.id,
-    kode: row.kode,
+    code: row.code,
     program: row.program,
-    nama: row.nama,
+    name: row.name,
     nik: row.nik,
-    tempatLahir: row.tempatLahir,
-    tanggalLahir: row.tanggalLahir,
-    jenisKelamin: row.jenisKelamin as Gender | null,
-    ayahNama: row.ayahNama,
-    ayahStatus: row.ayahStatus,
-    ibuNama: row.ibuNama,
-    ibuStatus: row.ibuStatus,
-    noHp: row.noHp,
-    catatan: row.catatan,
+    birthPlace: row.birthPlace,
+    birthDate: row.birthDate,
+    gender: row.gender as Gender | null,
+    fatherName: row.fatherName,
+    fatherStatus: row.fatherStatus,
+    motherName: row.motherName,
+    motherStatus: row.motherStatus,
+    phone: row.phone,
+    notes: row.notes,
     status: row.status,
-    catatanAdmin: row.catatanAdmin,
-    santriId: row.santriId,
+    adminNotes: row.adminNotes,
+    studentId: row.studentId,
     createdAt: row.createdAt.toISOString(),
     reviewedAt: row.reviewedAt?.toISOString() ?? null,
   }
@@ -56,28 +56,28 @@ function present(row: typeof pendaftaranSantri.$inferSelect): Pendaftaran {
 
 const submitSchema = z.object({
   program: z.enum(PROGRAMS),
-  nama: z.string().trim().min(1, 'Nama lengkap wajib diisi.').max(160),
+  name: z.string().trim().min(1, 'Nama lengkap wajib diisi.').max(160),
   nik: z.string().trim().max(32).optional(),
-  tempat_lahir: z.string().trim().min(1, 'Tempat lahir wajib diisi.').max(120),
-  tanggal_lahir: z.string().trim().min(1, 'Tanggal lahir wajib diisi.'),
-  jenis_kelamin: z.enum(GENDERS),
-  ayah_nama: z.string().trim().min(1, 'Nama ayah wajib diisi.').max(160),
-  ayah_status: optionalText,
-  ibu_nama: optionalText,
-  ibu_status: optionalText,
-  no_hp: z.string().trim().min(1, 'Nomor HP wajib diisi.').max(24),
-  catatan: z.string().trim().max(1000).optional(),
+  birthPlace: z.string().trim().min(1, 'Tempat lahir wajib diisi.').max(120),
+  birthDate: z.string().trim().min(1, 'Tanggal lahir wajib diisi.'),
+  gender: z.enum(GENDERS),
+  fatherName: z.string().trim().min(1, 'Nama ayah wajib diisi.').max(160),
+  fatherStatus: optionalText,
+  motherName: optionalText,
+  motherStatus: optionalText,
+  phone: z.string().trim().min(1, 'Nomor HP wajib diisi.').max(24),
+  notes: z.string().trim().max(1000).optional(),
   /** Honeypot: manusia tidak melihat atau mengisi field ini. */
   website: z.string().max(200).optional(),
 })
 
-export const submitPendaftaran = createServerFn({ method: 'POST' })
+export const submitRegistration = createServerFn({ method: 'POST' })
   .validator(submitSchema)
-  .handler(async ({ data }): Promise<{ kode: string; nama: string }> => {
+  .handler(async ({ data }): Promise<{ code: string; name: string }> => {
     assertSameOrigin()
 
     if (data.website?.trim()) {
-      return { kode: generateKode(), nama: data.nama }
+      return { code: generateCode(), name: data.name }
     }
 
     const ip = getClientIp()
@@ -94,26 +94,26 @@ export const submitPendaftaran = createServerFn({ method: 'POST' })
     }
 
     let nik: string | null = null
-    let noHp: string
-    let tanggalLahir: string | null
+    let phone: string
+    let birthDate: string | null
     try {
       nik = normalizeNik(data.nik)
-      noHp = normalizePhone(data.no_hp)
-      tanggalLahir = normalizeDate(data.tanggal_lahir)
+      phone = normalizePhone(data.phone)
+      birthDate = normalizeDate(data.birthDate)
     } catch (error) {
       throw new Error(error instanceof Error ? error.message : 'Data belum valid.')
     }
 
-    const dateError = birthDateError(tanggalLahir ?? '')
+    const dateError = birthDateError(birthDate ?? '')
     if (dateError) throw new Error(dateError)
 
     const recentByPhone = await db
       .select({ total: sql<number>`count(*)::int` })
-      .from(pendaftaranSantri)
+      .from(studentRegistrations)
       .where(
         and(
-          eq(pendaftaranSantri.noHp, noHp),
-          gte(pendaftaranSantri.createdAt, new Date(Date.now() - DAY_MS)),
+          eq(studentRegistrations.phone, phone),
+          gte(studentRegistrations.createdAt, new Date(Date.now() - DAY_MS)),
         ),
       )
     if ((recentByPhone[0]?.total ?? 0) >= MAX_PER_HP_DAY) {
@@ -121,31 +121,31 @@ export const submitPendaftaran = createServerFn({ method: 'POST' })
     }
 
     for (let attempt = 0; attempt < 3; attempt += 1) {
-      const kode = generateKode()
+      const code = generateCode()
       try {
-        await db.insert(pendaftaranSantri).values({
+        await db.insert(studentRegistrations).values({
           id: crypto.randomUUID(),
-          kode,
+          code,
           program: data.program,
-          nama: data.nama,
+          name: data.name,
           nik,
-          tempatLahir: data.tempat_lahir,
-          tanggalLahir,
-          jenisKelamin: data.jenis_kelamin,
-          ayahNama: data.ayah_nama,
-          ayahStatus: data.ayah_status ?? '',
-          ibuNama: data.ibu_nama ?? '',
-          ibuStatus: data.ibu_status ?? '',
-          noHp,
-          catatan: data.catatan ?? '',
+          birthPlace: data.birthPlace,
+          birthDate,
+          gender: data.gender,
+          fatherName: data.fatherName,
+          fatherStatus: data.fatherStatus ?? '',
+          motherName: data.motherName ?? '',
+          motherStatus: data.motherStatus ?? '',
+          phone,
+          notes: data.notes ?? '',
         })
-        return { kode, nama: data.nama }
+        return { code, name: data.name }
       } catch (error) {
         const constraint = uniqueViolation(error)
         if (constraint?.includes('nik')) {
           throw new Error('NIK ini sudah pernah didaftarkan. Hubungi pengurus bila perlu perubahan.')
         }
-        if (constraint?.includes('kode') && attempt < 2) continue
+        if (constraint?.includes('code') && attempt < 2) continue
         console.error('pendaftaran: gagal menyimpan', error)
         throw new Error('Gagal menyimpan pendaftaran. Coba lagi.')
       }
@@ -161,9 +161,9 @@ const listSchema = z.object({
   offset: z.number().int().min(0).optional(),
 })
 
-export const listPendaftaran = createServerFn({ method: 'GET' })
+export const listRegistrations = createServerFn({ method: 'GET' })
   .validator(listSchema)
-  .handler(async ({ data }): Promise<ListResult<Pendaftaran>> => {
+  .handler(async ({ data }): Promise<ListResult<Registration>> => {
     await requireAdminSession()
 
     const limit = data.limit ?? 25
@@ -174,100 +174,103 @@ export const listPendaftaran = createServerFn({ method: 'GET' })
       const pattern = `%${data.q.replace(/[%_]/g, '\\$&')}%`
       conditions.push(
         or(
-          ilike(pendaftaranSantri.nama, pattern),
-          ilike(pendaftaranSantri.kode, pattern),
-          ilike(pendaftaranSantri.noHp, pattern),
+          ilike(studentRegistrations.name, pattern),
+          ilike(studentRegistrations.code, pattern),
+          ilike(studentRegistrations.phone, pattern),
         )!,
       )
     }
     if (data.status && data.status !== 'all') {
-      conditions.push(eq(pendaftaranSantri.status, data.status as PendaftaranStatus))
+      conditions.push(eq(studentRegistrations.status, data.status as RegistrationStatus))
     }
 
     const where = conditions.length ? and(...conditions) : undefined
     const order =
-      data.status === 'baru' || data.status === 'all'
-        ? [asc(pendaftaranSantri.createdAt)]
-        : [desc(pendaftaranSantri.createdAt)]
+      data.status === 'pending' || data.status === 'all'
+        ? [asc(studentRegistrations.createdAt)]
+        : [desc(studentRegistrations.createdAt)]
 
     const [rows, countRows] = await Promise.all([
       db
         .select()
-        .from(pendaftaranSantri)
+        .from(studentRegistrations)
         .where(where)
         .orderBy(...order)
         .limit(limit)
         .offset(offset),
-      db.select({ total: sql<number>`count(*)::int` }).from(pendaftaranSantri).where(where),
+      db.select({ total: sql<number>`count(*)::int` }).from(studentRegistrations).where(where),
     ])
 
     return { items: rows.map(present), total: countRows[0]?.total ?? 0, limit, offset }
   })
 
-export const countPendaftaranBaru = createServerFn({ method: 'GET' }).handler(
+export const countPendingRegistrations = createServerFn({ method: 'GET' }).handler(
   async (): Promise<{ count: number }> => {
     await requireAdminSession()
     const rows = await db
       .select({ total: sql<number>`count(*)::int` })
-      .from(pendaftaranSantri)
-      .where(eq(pendaftaranSantri.status, 'baru'))
+      .from(studentRegistrations)
+      .where(eq(studentRegistrations.status, 'pending'))
     return { count: rows[0]?.total ?? 0 }
   },
 )
 
-export const approvePendaftaran = createServerFn({ method: 'POST' })
+export const approveRegistration = createServerFn({ method: 'POST' })
   .validator(z.object({ id: z.string().min(1) }))
-  .handler(async ({ data }): Promise<{ santriId: string }> => {
+  .handler(async ({ data }): Promise<{ studentId: string }> => {
     const session = await requireAdminSession()
 
     try {
-      const santriId = await db.transaction(async (tx) => {
+      const studentId = await db.transaction(async (tx) => {
         const rows = await tx
-          .update(pendaftaranSantri)
+          .update(studentRegistrations)
           .set({
-            status: 'disetujui',
+            status: 'approved',
             reviewedBy: session.user.id,
             reviewedAt: new Date(),
             updatedAt: new Date(),
           })
           .where(
-            and(eq(pendaftaranSantri.id, data.id), eq(pendaftaranSantri.status, 'baru')),
+            and(
+              eq(studentRegistrations.id, data.id),
+              eq(studentRegistrations.status, 'pending'),
+            ),
           )
           .returning()
         const row = rows[0]
         if (!row) throw new Error('Pendaftaran ini sudah diproses.')
 
         const inserted = await tx
-          .insert(santris)
+          .insert(students)
           .values({
             id: crypto.randomUUID(),
             program: row.program,
-            nama: row.nama,
+            name: row.name,
             nik: row.nik,
-            tempatLahir: row.tempatLahir,
-            tanggalLahir: row.tanggalLahir,
-            jenisKelamin: row.jenisKelamin,
-            ayahNama: row.ayahNama,
-            ayahStatus: row.ayahStatus,
-            ibuNama: row.ibuNama,
-            ibuStatus: row.ibuStatus,
-            noHp: row.noHp,
-            tahunMasuk: new Date().getFullYear(),
-            aktif: true,
-            catatan: row.catatan ? `Pendaftaran ${row.kode}: ${row.catatan}` : `Pendaftaran ${row.kode}`,
+            birthPlace: row.birthPlace,
+            birthDate: row.birthDate,
+            gender: row.gender,
+            fatherName: row.fatherName,
+            fatherStatus: row.fatherStatus,
+            motherName: row.motherName,
+            motherStatus: row.motherStatus,
+            phone: row.phone,
+            entryYear: new Date().getFullYear(),
+            active: true,
+            notes: row.notes ? `Pendaftaran ${row.code}: ${row.notes}` : `Pendaftaran ${row.code}`,
           })
-          .returning({ id: santris.id })
+          .returning({ id: students.id })
         const newId = inserted[0]?.id
         if (!newId) throw new Error('Gagal menyimpan santri.')
 
         await tx
-          .update(pendaftaranSantri)
-          .set({ santriId: newId, updatedAt: new Date() })
-          .where(eq(pendaftaranSantri.id, row.id))
+          .update(studentRegistrations)
+          .set({ studentId: newId, updatedAt: new Date() })
+          .where(eq(studentRegistrations.id, row.id))
 
         return newId
       })
-      return { santriId }
+      return { studentId }
     } catch (error) {
       if (uniqueViolation(error)?.includes('nik')) {
         throw new Error(
@@ -279,26 +282,31 @@ export const approvePendaftaran = createServerFn({ method: 'POST' })
     }
   })
 
-export const rejectPendaftaran = createServerFn({ method: 'POST' })
+export const rejectRegistration = createServerFn({ method: 'POST' })
   .validator(
     z.object({
       id: z.string().min(1),
-      catatan_admin: z.string().trim().min(3, 'Alasan penolakan wajib diisi.').max(500),
+      adminNotes: z.string().trim().min(3, 'Alasan penolakan wajib diisi.').max(500),
     }),
   )
   .handler(async ({ data }): Promise<{ ok: true }> => {
     const session = await requireAdminSession()
     const rows = await db
-      .update(pendaftaranSantri)
+      .update(studentRegistrations)
       .set({
-        status: 'ditolak',
-        catatanAdmin: data.catatan_admin,
+        status: 'rejected',
+        adminNotes: data.adminNotes,
         reviewedBy: session.user.id,
         reviewedAt: new Date(),
         updatedAt: new Date(),
       })
-      .where(and(eq(pendaftaranSantri.id, data.id), eq(pendaftaranSantri.status, 'baru')))
-      .returning({ id: pendaftaranSantri.id })
+      .where(
+        and(
+          eq(studentRegistrations.id, data.id),
+          eq(studentRegistrations.status, 'pending'),
+        ),
+      )
+      .returning({ id: studentRegistrations.id })
     if (!rows[0]) throw new Error('Pendaftaran ini sudah diproses.')
     return { ok: true }
   })

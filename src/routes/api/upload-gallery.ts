@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { validasiFileGaleri } from '@/lib/galeri'
+import { validateGalleryFile } from '@/lib/gallery'
 import { auth } from '@/server/auth'
-import { prosesFotoGaleri } from '@/server/galeri-file.server'
+import { processGalleryPhoto } from '@/server/gallery-file.server'
 
-export const Route = createFileRoute('/api/upload-galeri')({
+export const Route = createFileRoute('/api/upload-gallery')({
   server: {
     handlers: {
       POST: async ({ request }: { request: Request }) => {
@@ -19,15 +19,15 @@ export const Route = createFileRoute('/api/upload-galeri')({
         if (!(file instanceof File)) {
           return Response.json({ error: 'FILE_REQUIRED' }, { status: 400 })
         }
-        const invalid = validasiFileGaleri({ type: file.type, size: file.size })
+        const invalid = validateGalleryFile({ type: file.type, size: file.size })
         if (invalid) return Response.json({ error: invalid }, { status: 400 })
 
         try {
           const bytes = new Uint8Array(await file.arrayBuffer())
-          const hasil = await prosesFotoGaleri(bytes)
-          return Response.json(hasil)
+          const result = await processGalleryPhoto(bytes)
+          return Response.json(result)
         } catch (error) {
-          console.error('upload-galeri: gagal memproses foto', error)
+          console.error('upload-gallery: gagal memproses foto', error)
           const message =
             error instanceof Error && error.message.startsWith('Foto terlalu kecil')
               ? error.message

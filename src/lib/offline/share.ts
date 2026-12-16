@@ -1,4 +1,4 @@
-import type { ShareBundleView } from '@/lib/types'
+import type { LyricRow, ShareBundleView } from '@/lib/types'
 import { createShare, getShare } from '@/server/share'
 
 const LOCAL_PREFIX = 'share_bundle:'
@@ -7,7 +7,7 @@ type SharePayload = {
   title?: string
   description?: string
   items: {
-    amalan_id: string
+    practice_id: string
     title: string
     slug: string
     lyrics: { id?: string; arab: string; latin: string | null }[]
@@ -30,6 +30,32 @@ function isNetworkFailure(error: unknown): boolean {
 
 function newLocalId(): string {
   return crypto.randomUUID().replace(/-/g, '').slice(0, 8)
+}
+
+/**
+ * Bundle lokal lama tersimpan dengan key `amalan_id`; baca keduanya supaya
+ * koleksi offline di perangkat pengguna tetap bisa dibuka.
+ */
+function normalizeStoredShare(value: unknown): ShareBundleView | null {
+  if (!value || typeof value !== 'object') return null
+  const bundle = value as Omit<ShareBundleView, 'items'> & { items?: unknown[] }
+  if (!Array.isArray(bundle.items)) return null
+  return {
+    ...bundle,
+    items: bundle.items.map((item, index) => {
+      const raw = item as Record<string, unknown>
+      return {
+        id: String(raw.id ?? `${bundle.public_share_id}-${index}`),
+        practice_id: String(raw.practice_id ?? raw.amalan_id ?? ''),
+        title: String(raw.title ?? ''),
+        slug: String(raw.slug ?? ''),
+        lyrics: (raw.lyrics as LyricRow[]) ?? [],
+        folder_path: (raw.folder_path as string | null) ?? null,
+        sort_order: Number(raw.sort_order ?? index),
+        version_at_share: Number(raw.version_at_share ?? 1),
+      }
+    }),
+  }
 }
 
 /** Share ke server; kalau offline, bundle disimpan lokal agar link tetap bisa dibuka. */
@@ -68,7 +94,7 @@ export async function fetchShareBundle(id: string): Promise<ShareBundleView | nu
 
   try {
     const raw = localStorage.getItem(`${LOCAL_PREFIX}${id}`)
-    return raw ? (JSON.parse(raw) as ShareBundleView) : null
+    return raw ? normalizeStoredShare(JSON.parse(raw)) : null
   } catch {
     return null
   }

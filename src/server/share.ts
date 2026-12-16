@@ -8,7 +8,7 @@ import { shareBundles } from '@/db/schema'
 import type { LyricRow, ShareBundleView } from '@/lib/types'
 
 const itemSchema = z.object({
-  amalan_id: z.string().min(1).max(64),
+  practice_id: z.string().min(1).max(64),
   title: z.string().min(1).max(200),
   slug: z.string().max(120).optional(),
   lyrics: z
@@ -39,7 +39,7 @@ function present(row: typeof shareBundles.$inferSelect): ShareBundleView {
     description: row.description,
     items: (row.items ?? []).map((item, index) => ({
       id: `${row.publicShareId}-${index}`,
-      amalan_id: item.amalan_id,
+      practice_id: item.practice_id,
       title: item.title,
       slug: item.slug,
       lyrics: item.lyrics as LyricRow[],
@@ -101,9 +101,9 @@ export const createShare = createServerFn({ method: 'POST' })
         title: data.title?.trim() || 'Koleksi Amalan',
         description: data.description?.trim() || '',
         items: data.items.map((item, index) => ({
-          amalan_id: item.amalan_id,
+          practice_id: item.practice_id,
           title: item.title,
-          slug: item.slug || item.amalan_id,
+          slug: item.slug || item.practice_id,
           lyrics: item.lyrics.map((lyric) => ({
             ...(lyric.id ? { id: lyric.id } : {}),
             arab: lyric.arab,

@@ -2,7 +2,12 @@ import Dexie, { type Table } from 'dexie'
 
 import type { LyricRow } from '@/lib/types'
 
-type LocalSavedAmalan = {
+/**
+ * Bentuk baris IndexedDB dipertahankan apa adanya supaya koleksi offline
+ * pengguna lama tetap terbaca. Nama field di sini adalah skema tersimpan,
+ * bukan gaya penamaan kode baru.
+ */
+type LocalSavedPractice = {
   id?: number
   amalan_id: string
   judul: string
@@ -28,7 +33,7 @@ export type LocalFolder = {
  * lama): tidak ada user yang perlu dimigrasi, dan skema mulai dari v1 bersih.
  */
 class MyDatabase extends Dexie {
-  saved_amalan!: Table<LocalSavedAmalan, number>
+  saved_amalan!: Table<LocalSavedPractice, number>
   folders!: Table<LocalFolder, number>
 
   constructor() {
@@ -48,10 +53,10 @@ export async function ensureDbReady(): Promise<void> {
 
 export type SavedSource = {
   id?: string
-  judul: string
+  title: string
   slug: string
-  ringkasan?: string | null
-  content_version?: number
+  summary?: string | null
+  contentVersion?: number
   updatedAt?: string
 }
 
@@ -60,26 +65,26 @@ function localValues(
   lyrics: readonly unknown[] | null | undefined,
   folderId: number,
   savedAt: number,
-): Omit<LocalSavedAmalan, 'id'> {
+): Omit<LocalSavedPractice, 'id'> {
   const plainLyrics = lyrics as LyricRow[] | null | undefined
   return {
     amalan_id: source.id ?? source.slug,
-    judul: source.judul,
+    judul: source.title,
     slug: source.slug,
-    ringkasan: source.ringkasan ?? null,
+    ringkasan: source.summary ?? null,
     lyrics: (plainLyrics ?? []).map((row) => ({
       ...(row.id ? { id: row.id } : {}),
       arab: row.arab,
       latin: row.latin ?? null,
     })),
-    content_version: source.content_version ?? 1,
+    content_version: source.contentVersion ?? 1,
     server_updated_at: source.updatedAt ?? new Date(savedAt).toISOString(),
     saved_at: savedAt,
     folder_id: folderId,
   }
 }
 
-export async function saveAmalan(
+export async function savePractice(
   source: SavedSource,
   lyrics: readonly unknown[] | null | undefined,
   folderId: number,
@@ -98,24 +103,24 @@ export async function saveAmalan(
   }
 }
 
-export type AmalanBatchItem = {
+export type PracticeBatchItem = {
   source: SavedSource
   lyrics: readonly unknown[] | null | undefined
   folderId: number
 }
 
 /** Simpan banyak amalan dengan satu baca dan satu bulkPut, bukan 2N transaksi. */
-export async function saveAmalanBatch(items: readonly AmalanBatchItem[]): Promise<void> {
+export async function savePracticeBatch(items: readonly PracticeBatchItem[]): Promise<void> {
   if (items.length === 0) return
   await ensureDbReady()
 
   const ids = [...new Set(items.map((item) => item.source.id ?? item.source.slug))]
   const existing = await db.saved_amalan.where('amalan_id').anyOf(ids).toArray()
-  const key = (amalanId: string, folderId: number) => `${amalanId}|${folderId}`
+  const key = (practiceId: string, folderId: number) => `${practiceId}|${folderId}`
   const existingByKey = new Map(existing.map((row) => [key(row.amalan_id, row.folder_id), row]))
   const savedAt = Date.now()
 
-  const rows: LocalSavedAmalan[] = items.map((item) => {
+  const rows: LocalSavedPractice[] = items.map((item) => {
     const values = localValues(item.source, item.lyrics, item.folderId, savedAt)
     const current = existingByKey.get(key(values.amalan_id, values.folder_id))
     return current?.id != null ? { ...values, id: current.id } : values
@@ -134,7 +139,7 @@ export async function removeSavedBySlug(slug: string): Promise<void> {
   await db.saved_amalan.where('slug').equals(slug).delete()
 }
 
-export async function getSavedBySlug(slug: string): Promise<LocalSavedAmalan | undefined> {
+export async function getSavedBySlug(slug: string): Promise<LocalSavedPractice | undefined> {
   await ensureDbReady()
   return db.saved_amalan.where('slug').equals(slug).first()
 }

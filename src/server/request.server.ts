@@ -7,7 +7,7 @@ export function getClientIp(): string {
     const first = forwarded.split(',')[0]?.trim()
     if (first) return first
   }
-  return headers.get('x-real-ip') ?? 'lokal'
+  return headers.get('x-real-ip') ?? 'local'
 }
 
 /**

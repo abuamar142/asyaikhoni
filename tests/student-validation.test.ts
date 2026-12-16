@@ -5,7 +5,7 @@ import {
   normalizeDate,
   normalizeNik,
   normalizePhone,
-} from '../src/lib/santri-validation'
+} from '../src/lib/student-validation'
 
 describe('normalizeNik', () => {
   it('membuang pemisah dan mempertahankan 16 digit', () => {
@@ -52,11 +52,11 @@ describe('normalizeDate', () => {
 
 describe('genderFromNik', () => {
   it('laki-laki bila tanggal < 40', () => {
-    expect(genderFromNik('3518071610950004')).toBe('L')
+    expect(genderFromNik('3518071610950004')).toBe('M')
   })
 
   it('perempuan bila tanggal > 40', () => {
-    expect(genderFromNik('3518076311200001')).toBe('P')
+    expect(genderFromNik('3518076311200001')).toBe('F')
   })
 
   it('null tanpa NIK valid', () => {

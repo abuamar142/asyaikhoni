@@ -2,26 +2,26 @@ import { describe, expect, it } from 'vitest'
 
 import {
   birthDateError,
-  generateKode,
+  generateCode,
   hitWithinLimit,
-} from '../src/lib/pendaftaran-validation'
+} from '../src/lib/registration-validation'
 
 const TODAY = new Date(Date.UTC(2026, 0, 15))
 
-describe('generateKode', () => {
+describe('generateCode', () => {
   it('memakai tahun berjalan dan awalan PSB', () => {
-    expect(generateKode(TODAY)).toMatch(/^PSB-2026-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/)
+    expect(generateCode(TODAY)).toMatch(/^PSB-2026-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/)
   })
 
   it('tidak memakai huruf ambigu', () => {
     for (let index = 0; index < 50; index += 1) {
-      const suffix = generateKode(TODAY).split('-')[2]
+      const suffix = generateCode(TODAY).split('-')[2]
       expect(suffix).not.toMatch(/[01IO]/)
     }
   })
 
   it('menghasilkan kode berbeda antar pemanggilan', () => {
-    const codes = new Set(Array.from({ length: 20 }, () => generateKode(TODAY)))
+    const codes = new Set(Array.from({ length: 20 }, () => generateCode(TODAY)))
     expect(codes.size).toBeGreaterThan(1)
   })
 })

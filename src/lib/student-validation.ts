@@ -38,5 +38,5 @@ export function genderFromNik(nik: string | null): Gender | null {
   if (!nik || nik.length !== 16) return null
   const day = Number(nik.slice(6, 8))
   if (!Number.isFinite(day) || day === 0) return null
-  return day > 40 ? 'P' : 'L'
+  return day > 40 ? 'F' : 'M'
 }

@@ -3,17 +3,17 @@
  * tanpa sesi atau koneksi database.
  */
 
-const KODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
-const KODE_LENGTH = 6
+const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+const CODE_LENGTH = 6
 const YEAR_MS = 365.2425 * 86_400_000
 const MIN_AGE_YEARS = 4
 const MAX_AGE_YEARS = 60
 
 /** Kode rujukan publik, misalnya PSB-2026-7K3M9Q. Tanpa huruf ambigu. */
-export function generateKode(today: Date = new Date()): string {
-  const bytes = new Uint8Array(KODE_LENGTH)
+export function generateCode(today: Date = new Date()): string {
+  const bytes = new Uint8Array(CODE_LENGTH)
   crypto.getRandomValues(bytes)
-  const suffix = Array.from(bytes, (byte) => KODE_ALPHABET[byte % KODE_ALPHABET.length]).join('')
+  const suffix = Array.from(bytes, (byte) => CODE_ALPHABET[byte % CODE_ALPHABET.length]).join('')
   return `PSB-${today.getFullYear()}-${suffix}`
 }
 

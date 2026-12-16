@@ -30,7 +30,7 @@ import { Route as AmalanSlugRouteImport } from './routes/amalan/$slug'
 import { Route as AmalanKoleksiRouteImport } from './routes/amalan/koleksi'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiUploadRouteImport } from './routes/api/upload'
-import { Route as ApiUploadGaleriRouteImport } from './routes/api/upload-galeri'
+import { Route as ApiUploadGalleryRouteImport } from './routes/api/upload-gallery'
 import { Route as KioskSetoranRouteImport } from './routes/kiosk/setoran'
 import { Route as UploadsFileRouteImport } from './routes/uploads.$file'
 import { Route as AmalanShareShareIdRouteImport } from './routes/amalan/share/$shareId'
@@ -141,9 +141,9 @@ const ApiUploadRoute = ApiUploadRouteImport.update({
   path: '/api/upload',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiUploadGaleriRoute = ApiUploadGaleriRouteImport.update({
-  id: '/api/upload-galeri',
-  path: '/api/upload-galeri',
+const ApiUploadGalleryRoute = ApiUploadGalleryRouteImport.update({
+  id: '/api/upload-gallery',
+  path: '/api/upload-gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KioskSetoranRoute = KioskSetoranRouteImport.update({
@@ -187,7 +187,7 @@ export interface FileRoutesByFullPath {
   '/amalan/koleksi': typeof AmalanKoleksiRoute
   '/api/health': typeof ApiHealthRoute
   '/api/upload': typeof ApiUploadRoute
-  '/api/upload-galeri': typeof ApiUploadGaleriRoute
+  '/api/upload-gallery': typeof ApiUploadGalleryRoute
   '/kiosk/setoran': typeof KioskSetoranRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin/': typeof AdminIndexRoute
@@ -214,7 +214,7 @@ export interface FileRoutesByTo {
   '/amalan/koleksi': typeof AmalanKoleksiRoute
   '/api/health': typeof ApiHealthRoute
   '/api/upload': typeof ApiUploadRoute
-  '/api/upload-galeri': typeof ApiUploadGaleriRoute
+  '/api/upload-gallery': typeof ApiUploadGalleryRoute
   '/kiosk/setoran': typeof KioskSetoranRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin': typeof AdminIndexRoute
@@ -243,7 +243,7 @@ export interface FileRoutesById {
   '/amalan/koleksi': typeof AmalanKoleksiRoute
   '/api/health': typeof ApiHealthRoute
   '/api/upload': typeof ApiUploadRoute
-  '/api/upload-galeri': typeof ApiUploadGaleriRoute
+  '/api/upload-gallery': typeof ApiUploadGalleryRoute
   '/kiosk/setoran': typeof KioskSetoranRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin/': typeof AdminIndexRoute
@@ -273,7 +273,7 @@ export interface FileRouteTypes {
     | '/amalan/koleksi'
     | '/api/health'
     | '/api/upload'
-    | '/api/upload-galeri'
+    | '/api/upload-gallery'
     | '/kiosk/setoran'
     | '/uploads/$file'
     | '/admin/'
@@ -300,7 +300,7 @@ export interface FileRouteTypes {
     | '/amalan/koleksi'
     | '/api/health'
     | '/api/upload'
-    | '/api/upload-galeri'
+    | '/api/upload-gallery'
     | '/kiosk/setoran'
     | '/uploads/$file'
     | '/admin'
@@ -328,7 +328,7 @@ export interface FileRouteTypes {
     | '/amalan/koleksi'
     | '/api/health'
     | '/api/upload'
-    | '/api/upload-galeri'
+    | '/api/upload-gallery'
     | '/kiosk/setoran'
     | '/uploads/$file'
     | '/admin/'
@@ -350,7 +350,7 @@ export interface RootRouteChildren {
   AmalanKoleksiRoute: typeof AmalanKoleksiRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiUploadRoute: typeof ApiUploadRoute
-  ApiUploadGaleriRoute: typeof ApiUploadGaleriRoute
+  ApiUploadGalleryRoute: typeof ApiUploadGalleryRoute
   KioskSetoranRoute: typeof KioskSetoranRoute
   UploadsFileRoute: typeof UploadsFileRoute
   AmalanIndexRoute: typeof AmalanIndexRoute
@@ -507,11 +507,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiUploadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/upload-galeri': {
-      id: '/api/upload-galeri'
-      path: '/api/upload-galeri'
-      fullPath: '/api/upload-galeri'
-      preLoaderRoute: typeof ApiUploadGaleriRouteImport
+    '/api/upload-gallery': {
+      id: '/api/upload-gallery'
+      path: '/api/upload-gallery'
+      fullPath: '/api/upload-gallery'
+      preLoaderRoute: typeof ApiUploadGalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kiosk/setoran': {
@@ -582,7 +582,7 @@ const rootRouteChildren: RootRouteChildren = {
   AmalanKoleksiRoute: AmalanKoleksiRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiUploadRoute: ApiUploadRoute,
-  ApiUploadGaleriRoute: ApiUploadGaleriRoute,
+  ApiUploadGalleryRoute: ApiUploadGalleryRoute,
   KioskSetoranRoute: KioskSetoranRoute,
   UploadsFileRoute: UploadsFileRoute,
   AmalanIndexRoute: AmalanIndexRoute,
