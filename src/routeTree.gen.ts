@@ -32,7 +32,7 @@ import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiUploadRouteImport } from './routes/api/upload'
 import { Route as ApiUploadGaleriRouteImport } from './routes/api/upload-galeri'
 import { Route as KioskSetoranRouteImport } from './routes/kiosk/setoran'
-import { Route as UploadsFileRouteImport } from './routes/uploads/$file'
+import { Route as UploadsFileRouteImport } from './routes/uploads.$file'
 import { Route as AmalanShareShareIdRouteImport } from './routes/amalan/share/$shareId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 

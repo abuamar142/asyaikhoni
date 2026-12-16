@@ -33,5 +33,5 @@ coverage
 docs/*.docx
 docs/*.csv
 seed/santri*.csv
-uploads/
+/uploads/
 seed/santri*.json
