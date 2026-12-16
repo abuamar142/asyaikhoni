@@ -4,15 +4,15 @@ import { useState } from 'react'
 
 import { useToast } from '@/components/providers'
 import { Badge } from '@/components/ui'
-import type { AmalanSummary } from '@/lib/types'
-import { removeSavedBySlug, saveAmalan } from '@/lib/offline/db'
-import { getAmalanBySlug } from '@/server/amalan'
+import type { PracticeSummary } from '@/lib/types'
+import { removeSavedBySlug, savePractice } from '@/lib/offline/db'
+import { getPracticeBySlug } from '@/server/practice'
 
-export function AmalanCard({
-  amalan,
+export function PracticeCard({
+  practice,
   saved,
 }: {
-  amalan: AmalanSummary
+  practice: PracticeSummary
   saved: boolean
 }) {
   const { push } = useToast()
@@ -22,12 +22,12 @@ export function AmalanCard({
     setBusy(true)
     try {
       if (saved) {
-        await removeSavedBySlug(amalan.slug)
+        await removeSavedBySlug(practice.slug)
         push('Dihapus dari koleksi', 'info')
       } else {
-        const detail = await getAmalanBySlug({ data: { slug: amalan.slug } })
+        const detail = await getPracticeBySlug({ data: { slug: practice.slug } })
         if (!detail) throw new Error('Amalan tidak ditemukan')
-        await saveAmalan(detail, detail.lyrics, 0)
+        await savePractice(detail, detail.lyrics, 0)
         push('Disimpan ke koleksi utama', 'success')
       }
     } catch (error) {
@@ -42,11 +42,11 @@ export function AmalanCard({
       <div className="flex items-start justify-between gap-3">
         <Link
           to="/amalan/$slug"
-          params={{ slug: amalan.slug }}
+          params={{ slug: practice.slug }}
           className="min-w-0 flex-1 focus-visible:outline-none"
         >
           <h3 className="font-serif text-lg leading-snug font-semibold text-stone-900 group-hover:text-emerald-800">
-            {amalan.judul}
+            {practice.title}
           </h3>
         </Link>
         <button
@@ -64,13 +64,13 @@ export function AmalanCard({
         </button>
       </div>
 
-      {amalan.ringkasan ? (
-        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-stone-500">{amalan.ringkasan}</p>
+      {practice.summary ? (
+        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-stone-500">{practice.summary}</p>
       ) : null}
 
       <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
-        {amalan.kategori ? <Badge tone="success">{amalan.kategori}</Badge> : null}
-        <span className="text-[11px] text-stone-400">{amalan.lyricCount} baris</span>
+        {practice.category ? <Badge tone="success">{practice.category}</Badge> : null}
+        <span className="text-[11px] text-stone-400">{practice.lyricCount} baris</span>
       </div>
     </article>
   )

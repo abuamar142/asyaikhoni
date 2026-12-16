@@ -11,10 +11,10 @@ import {
   Pagination,
   SearchInput,
 } from '@/components/ui'
-import { formatSetoranRange, juzFor } from '@/lib/quran'
-import type { Setoran } from '@/lib/types'
+import { formatSubmissionRange, juzFor } from '@/lib/quran'
+import type { Submission } from '@/lib/types'
 import { formatDateTime } from '@/lib/utils'
-import { deleteSetoran, listSetoran } from '@/server/setoran'
+import { deleteSubmission, listSubmissions } from '@/server/submission'
 
 const PAGE_SIZE = 25
 
@@ -38,19 +38,19 @@ export const Route = createFileRoute('/admin/setoran')({
   loaderDeps: ({ search }) => ({ q: search.q, page: search.page ?? 1 }),
   loader: async ({ deps }) => {
     const offset = (deps.page - 1) * PAGE_SIZE
-    return listSetoran({ data: { q: deps.q, limit: PAGE_SIZE, offset } })
+    return listSubmissions({ data: { q: deps.q, limit: PAGE_SIZE, offset } })
   },
-  component: SetoranAdminPage,
+  component: SubmissionAdminPage,
 })
 
-function SetoranAdminPage() {
+function SubmissionAdminPage() {
   const { items, total, limit, offset } = Route.useLoaderData()
   const search = Route.useSearch()
   const navigate = useNavigate({ from: '/admin/setoran' })
   const router = useRouter()
   const { push } = useToast()
   const [query, setQuery] = useState(search.q ?? '')
-  const [deleting, setDeleting] = useState<Setoran | null>(null)
+  const [deleting, setDeleting] = useState<Submission | null>(null)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
@@ -79,7 +79,7 @@ function SetoranAdminPage() {
     if (!deleting) return
     setBusy(true)
     try {
-      await deleteSetoran({ data: { id: deleting.id } })
+      await deleteSubmission({ data: { id: deleting.id } })
       push('Setoran dihapus', 'success')
       setDeleting(null)
       await router.invalidate()
@@ -174,23 +174,23 @@ function SetoranAdminPage() {
               </thead>
               <tbody className="divide-y divide-line">
                 {items.map((item) => {
-                  const juz = juzFor(item.surah, item.ayatDari)
+                  const juz = juzFor(item.surah, item.verseFrom)
                   return (
                     <tr key={item.id} className="transition-colors hover:bg-stone-50/70">
                       <td className="px-4 py-3 whitespace-nowrap text-stone-500">
                         <time dateTime={item.createdAt}>{formatDateTime(item.createdAt)}</time>
                       </td>
-                      <td className="px-4 py-3 font-medium text-stone-900">{item.santriNama}</td>
+                      <td className="px-4 py-3 font-medium text-stone-900">{item.studentName}</td>
                       <td className="hidden px-4 py-3 text-stone-600 sm:table-cell">
                         {item.program === 'pptq' ? 'PPTQ' : 'TPQ'}
                       </td>
                       <td className="px-4 py-3 text-stone-700">
                         <span className="block">
-                          {formatSetoranRange(
+                          {formatSubmissionRange(
                             item.surah,
-                            item.ayatDari,
-                            item.surahSampai,
-                            item.ayatSampai,
+                            item.verseFrom,
+                            item.surahTo,
+                            item.verseTo,
                           )}
                         </span>
                         {juz ? (
@@ -201,7 +201,7 @@ function SetoranAdminPage() {
                       </td>
                       <td className="px-3 py-3 text-right">
                         <RowAction
-                          label={`Hapus setoran ${item.santriNama}`}
+                          label={`Hapus setoran ${item.studentName}`}
                           tone="danger"
                           onClick={() => setDeleting(item)}
                         >
@@ -238,11 +238,11 @@ function SetoranAdminPage() {
         title="Hapus setoran ini?"
         description={
           deleting
-            ? `${deleting.santriNama}: ${formatSetoranRange(
+            ? `${deleting.studentName}: ${formatSubmissionRange(
                 deleting.surah,
-                deleting.ayatDari,
-                deleting.surahSampai,
-                deleting.ayatSampai,
+                deleting.verseFrom,
+                deleting.surahTo,
+                deleting.verseTo,
               )}. Baris yang dihapus tidak bisa dikembalikan.`
             : ''
         }

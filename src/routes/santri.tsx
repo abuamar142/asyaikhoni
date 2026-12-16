@@ -6,20 +6,20 @@ import { useToast } from '@/components/providers'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { Badge, Button, EmptyState, Field, Input, Modal, Pagination, Select } from '@/components/ui'
-import type { SantriPublik, SantriPublikDetail } from '@/lib/types'
+import type { PublicStudent, PublicStudentDetail } from '@/lib/types'
 import { formatDate } from '@/lib/utils'
-import { getSantriPublikDetail, listSantriPublik } from '@/server/santri-publik'
+import { getPublicStudentDetail, listPublicStudents } from '@/server/public-students'
 
 type Search = {
   q?: string
-  status?: 'aktif' | 'nonaktif'
+  status?: 'active' | 'inactive'
   page?: number
 }
 
 function validateSearch(raw: Record<string, unknown>): Search {
   return {
     q: typeof raw.q === 'string' && raw.q.trim() ? raw.q.trim().slice(0, 80) : undefined,
-    status: raw.status === 'aktif' || raw.status === 'nonaktif' ? raw.status : undefined,
+    status: raw.status === 'active' || raw.status === 'inactive' ? raw.status : undefined,
     page:
       typeof raw.page === 'number' && raw.page > 1
         ? Math.max(2, Math.floor(raw.page))
@@ -29,13 +29,13 @@ function validateSearch(raw: Record<string, unknown>): Search {
 
 export const Route = createFileRoute('/santri')({
   validateSearch,
-  loaderDeps: ({ search }): { q?: string; status: 'all' | 'aktif' | 'nonaktif'; page: number } => ({
+  loaderDeps: ({ search }): { q?: string; status: 'all' | 'active' | 'inactive'; page: number } => ({
     q: search.q,
     status: search.status ?? 'all',
     page: search.page ?? 1,
   }),
   loader: async ({ deps }) => {
-    const result = await listSantriPublik({
+    const result = await listPublicStudents({
       data: { q: deps.q, status: deps.status, page: deps.page },
     })
     if (!result.enabled) throw notFound()
@@ -55,10 +55,10 @@ export const Route = createFileRoute('/santri')({
     ],
     links: [{ rel: 'canonical', href: 'https://asyaikhoni.abuamar.online/santri' }],
   }),
-  component: SantriPublikPage,
+  component: PublicStudentsPage,
 })
 
-function SantriPublikPage() {
+function PublicStudentsPage() {
   const { items, total, page, pageSize } = Route.useLoaderData()
   const search = Route.useSearch()
   const navigate = useNavigate({ from: '/santri' })
@@ -68,9 +68,9 @@ function SantriPublikPage() {
   const [nik, setNik] = useState('')
   const [nikBusy, setNikBusy] = useState(false)
   const [nikError, setNikError] = useState<string | null>(null)
-  const [detail, setDetail] = useState<SantriPublikDetail | null>(null)
+  const [detail, setDetail] = useState<PublicStudentDetail | null>(null)
   const [searched, setSearched] = useState(false)
-  const [selected, setSelected] = useState<SantriPublik | null>(null)
+  const [selected, setSelected] = useState<PublicStudent | null>(null)
 
   useEffect(() => {
     setQuery(search.q ?? '')
@@ -90,8 +90,8 @@ function SantriPublikPage() {
   const offset = (page - 1) * pageSize
   const filtered = Boolean(search.q || search.status)
 
-  function openLookup(santri: SantriPublik) {
-    setSelected(santri)
+  function openLookup(student: PublicStudent) {
+    setSelected(student)
     setNik('')
     setNikError(null)
     setDetail(null)
@@ -116,13 +116,13 @@ function SantriPublikPage() {
     setDetail(null)
     setSearched(false)
     try {
-      const result = await getSantriPublikDetail({ data: { id: selected.id, nik } })
+      const result = await getPublicStudentDetail({ data: { id: selected.id, nik } })
       if ('enabled' in result) {
         setNikError('Halaman daftar santri publik sedang dimatikan.')
         return
       }
       if (result.found) {
-        setDetail(result.santri)
+        setDetail(result.student)
         push('Data santri ditemukan', 'success')
       }
     } catch (error) {
@@ -181,8 +181,8 @@ function SantriPublikPage() {
                       search: (prev) => ({
                         ...prev,
                         status:
-                          next === 'aktif' || next === 'nonaktif'
-                            ? (next as 'aktif' | 'nonaktif')
+                          next === 'active' || next === 'inactive'
+                            ? (next as 'active' | 'inactive')
                             : undefined,
                         page: undefined,
                       }),
@@ -190,8 +190,8 @@ function SantriPublikPage() {
                   }
                   options={[
                     { value: 'all', label: 'Semua status' },
-                    { value: 'aktif', label: 'Aktif' },
-                    { value: 'nonaktif', label: 'Nonaktif / alumni' },
+                    { value: 'active', label: 'Aktif' },
+                    { value: 'inactive', label: 'Nonaktif / alumni' },
                   ]}
                   aria-label="Filter status santri"
                   className="sm:w-52"
@@ -221,32 +221,32 @@ function SantriPublikPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-stone-100">
-                      {items.map((santri) => (
+                      {items.map((student) => (
                         <tr
-                          key={santri.id}
+                          key={student.id}
                           tabIndex={0}
-                          aria-label={`Lihat detail ${santri.nama}`}
-                          onClick={() => openLookup(santri)}
+                          aria-label={`Lihat detail ${student.name}`}
+                          onClick={() => openLookup(student)}
                           onKeyDown={(event) => {
                             if (event.key !== 'Enter' && event.key !== ' ') return
                             event.preventDefault()
-                            openLookup(santri)
+                            openLookup(student)
                           }}
                           className="cursor-pointer transition-colors hover:bg-emerald-50/40 focus-visible:bg-emerald-50/40 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600"
                         >
-                          <td className="px-4 py-3 font-semibold text-stone-800">{santri.nama}</td>
+                          <td className="px-4 py-3 font-semibold text-stone-800">{student.name}</td>
                           <td className="px-4 py-3">
-                            <Badge tone={santri.program === 'pptq' ? 'brand' : 'neutral'}>
-                              {santri.program.toUpperCase()}
+                            <Badge tone={student.program === 'pptq' ? 'brand' : 'neutral'}>
+                              {student.program.toUpperCase()}
                             </Badge>
                           </td>
                           <td className="tabular px-4 py-3 text-xs text-stone-600">
-                            {santri.tahunMasuk ?? '-'}
+                            {student.entryYear ?? '-'}
                           </td>
                           <td className="px-4 py-3">
-                            <Badge tone={santri.aktif ? 'success' : 'neutral'}>
+                            <Badge tone={student.active ? 'success' : 'neutral'}>
                               <span className="whitespace-nowrap">
-                                {santri.aktif ? 'Aktif' : 'Alumni'}
+                                {student.active ? 'Aktif' : 'Alumni'}
                               </span>
                             </Badge>
                           </td>
@@ -321,20 +321,20 @@ function SantriPublikPage() {
               <p className="text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
                 Santri dipilih
               </p>
-              <p className="mt-0.5 font-semibold text-stone-900">{selected.nama}</p>
+              <p className="mt-0.5 font-semibold text-stone-900">{selected.name}</p>
               <p className="mt-0.5 text-xs text-stone-500">
-                {selected.program.toUpperCase()} · {selected.tahunMasuk ?? '-'} ·{' '}
-                {selected.aktif ? 'Aktif' : 'Alumni'}
+                {selected.program.toUpperCase()} · {selected.entryYear ?? '-'} ·{' '}
+                {selected.active ? 'Aktif' : 'Alumni'}
               </p>
             </div>
           ) : null}
           <Field
             label="NIK santri"
-            htmlFor="nik-publik"
+            htmlFor="public_nik"
             hint="Masukkan 16 digit NIK santri ini untuk melihat data kelahirannya. NIK tidak disimpan."
           >
             <Input
-              id="nik-publik"
+              id="public_nik"
               inputMode="numeric"
               autoComplete="off"
               maxLength={16}
@@ -360,7 +360,7 @@ function SantriPublikPage() {
                 <dt className="text-[11px] font-semibold tracking-wide text-emerald-800 uppercase">
                   Nama
                 </dt>
-                <dd className="mt-0.5 font-semibold text-stone-900">{detail.nama}</dd>
+                <dd className="mt-0.5 font-semibold text-stone-900">{detail.name}</dd>
               </div>
               <div>
                 <dt className="text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
@@ -373,8 +373,8 @@ function SantriPublikPage() {
                   Status
                 </dt>
                 <dd className="mt-0.5">
-                  <Badge tone={detail.aktif ? 'success' : 'neutral'}>
-                    {detail.aktif ? 'Aktif' : 'Alumni'}
+                  <Badge tone={detail.active ? 'success' : 'neutral'}>
+                    {detail.active ? 'Aktif' : 'Alumni'}
                   </Badge>
                 </dd>
               </div>
@@ -382,16 +382,16 @@ function SantriPublikPage() {
                 <dt className="text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
                   Tahun masuk
                 </dt>
-                <dd className="tabular mt-0.5 text-stone-800">{detail.tahunMasuk ?? '-'}</dd>
+                <dd className="tabular mt-0.5 text-stone-800">{detail.entryYear ?? '-'}</dd>
               </div>
               <div>
                 <dt className="text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
                   Jenis kelamin
                 </dt>
                 <dd className="mt-0.5 text-stone-800">
-                  {detail.jenisKelamin === 'L'
+                  {detail.gender === 'M'
                     ? 'Laki-laki'
-                    : detail.jenisKelamin === 'P'
+                    : detail.gender === 'F'
                       ? 'Perempuan'
                       : '-'}
                 </dd>
@@ -400,13 +400,13 @@ function SantriPublikPage() {
                 <dt className="text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
                   Tempat lahir
                 </dt>
-                <dd className="mt-0.5 text-stone-800">{detail.tempatLahir || '-'}</dd>
+                <dd className="mt-0.5 text-stone-800">{detail.birthPlace || '-'}</dd>
               </div>
               <div>
                 <dt className="text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
                   Tanggal lahir
                 </dt>
-                <dd className="mt-0.5 text-stone-800">{formatDate(detail.tanggalLahir)}</dd>
+                <dd className="mt-0.5 text-stone-800">{formatDate(detail.birthDate)}</dd>
               </div>
             </dl>
           ) : null}

@@ -5,31 +5,31 @@ import { useState } from 'react'
 import { PageHeader, Panel, RowAction } from '@/components/admin/kit'
 import { useToast } from '@/components/providers'
 import { Button, ConfirmDialog, EmptyState, Field, Input, Modal, Textarea } from '@/components/ui'
-import type { Kategori } from '@/lib/types'
-import { deleteKategori, listKategori, saveKategori } from '@/server/kategori'
+import type { Category } from '@/lib/types'
+import { deleteCategory, listCategories, saveCategory } from '@/server/category'
 
 export const Route = createFileRoute('/admin/kategori')({
-  loader: async () => listKategori(),
-  component: KategoriAdminPage,
+  loader: async () => listCategories(),
+  component: CategoryAdminPage,
 })
 
-function KategoriAdminPage() {
+function CategoryAdminPage() {
   const categories = Route.useLoaderData()
   const router = useRouter()
   const navigate = useNavigate({ from: '/admin/kategori' })
   const { push } = useToast()
-  const [editing, setEditing] = useState<Kategori | null | undefined>(undefined)
-  const [pendingDelete, setPendingDelete] = useState<Kategori | null>(null)
+  const [editing, setEditing] = useState<Category | null | undefined>(undefined)
+  const [pendingDelete, setPendingDelete] = useState<Category | null>(null)
   const [busy, setBusy] = useState(false)
-  const [form, setForm] = useState({ nama: '', slug: '', deskripsi: '' })
+  const [form, setForm] = useState({ name: '', slug: '', description: '' })
   const [error, setError] = useState<string | null>(null)
 
-  function openEdit(category: Kategori | null) {
+  function openEdit(category: Category | null) {
     setEditing(category)
     setForm({
-      nama: category?.nama ?? '',
+      name: category?.name ?? '',
       slug: category?.slug ?? '',
-      deskripsi: category?.deskripsi ?? '',
+      description: category?.description ?? '',
     })
     setError(null)
   }
@@ -39,12 +39,12 @@ function KategoriAdminPage() {
     setBusy(true)
     setError(null)
     try {
-      await saveKategori({
+      await saveCategory({
         data: {
           id: editing?.id,
-          nama: form.nama,
+          name: form.name,
           slug: form.slug || undefined,
-          deskripsi: form.deskripsi,
+          description: form.description,
         },
       })
       push(editing ? 'Kategori diperbarui' : 'Kategori dibuat', 'success')
@@ -62,7 +62,7 @@ function KategoriAdminPage() {
     if (!pendingDelete) return
     setBusy(true)
     try {
-      await deleteKategori({ data: { id: pendingDelete.id } })
+      await deleteCategory({ data: { id: pendingDelete.id } })
       push('Kategori dihapus', 'success')
       setPendingDelete(null)
       await router.invalidate()
@@ -117,23 +117,23 @@ function KategoriAdminPage() {
               <tbody className="divide-y divide-stone-100">
                 {categories.map((category) => (
                   <tr key={category.id} className="transition-colors hover:bg-admin-head/70">
-                    <td className="px-4 py-3 font-semibold text-stone-800">{category.nama}</td>
+                    <td className="px-4 py-3 font-semibold text-stone-800">{category.name}</td>
                     <td className="hidden px-4 py-3 font-mono text-xs text-stone-500 sm:table-cell">
                       {category.slug}
                     </td>
                     <td className="hidden max-w-[52ch] px-4 py-3 text-xs leading-relaxed text-stone-500 md:table-cell">
-                      {category.deskripsi || '-'}
+                      {category.description || '-'}
                     </td>
                     <td className="px-3 py-3">
                       <div className="flex justify-end gap-0.5">
                         <RowAction
-                          label={`Edit ${category.nama}`}
+                          label={`Edit ${category.name}`}
                           onClick={() => openEdit(category)}
                         >
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         </RowAction>
                         <RowAction
-                          label={`Hapus ${category.nama}`}
+                          label={`Hapus ${category.name}`}
                           tone="danger"
                           onClick={() => setPendingDelete(category)}
                         >
@@ -152,32 +152,32 @@ function KategoriAdminPage() {
       <Modal
         open={editing !== undefined}
         onClose={() => setEditing(undefined)}
-        title={editing ? `Edit ${editing.nama}` : 'Kategori baru'}
+        title={editing ? `Edit ${editing.name}` : 'Kategori baru'}
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Field label="Nama" htmlFor="nama">
+          <Field label="Nama" htmlFor="category_name">
             <Input
-              id="nama"
-              value={form.nama}
-              onChange={(event) => setForm((prev) => ({ ...prev, nama: event.target.value }))}
+              id="category_name"
+              value={form.name}
+              onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
               required
             />
           </Field>
-          <Field label="Slug" htmlFor="slug" hint="Kosongkan untuk dibuat otomatis dari nama.">
+          <Field label="Slug" htmlFor="category_slug" hint="Kosongkan untuk dibuat otomatis dari nama.">
             <Input
-              id="slug"
+              id="category_slug"
               value={form.slug}
               onChange={(event) => setForm((prev) => ({ ...prev, slug: event.target.value }))}
               placeholder="sholawat"
             />
           </Field>
-          <Field label="Deskripsi" htmlFor="deskripsi">
+          <Field label="Deskripsi" htmlFor="category_description">
             <Textarea
-              id="deskripsi"
+              id="category_description"
               rows={3}
-              value={form.deskripsi}
+              value={form.description}
               onChange={(event) =>
-                setForm((prev) => ({ ...prev, deskripsi: event.target.value }))
+                setForm((prev) => ({ ...prev, description: event.target.value }))
               }
             />
           </Field>
@@ -200,7 +200,7 @@ function KategoriAdminPage() {
       <ConfirmDialog
         open={pendingDelete != null}
         title="Hapus kategori?"
-        description={`Kategori ${pendingDelete?.nama ?? ''} akan dihapus permanen bila tidak dipakai amalan.`}
+        description={`Kategori ${pendingDelete?.name ?? ''} akan dihapus permanen bila tidak dipakai amalan.`}
         busy={busy}
         onCancel={() => setPendingDelete(null)}
         onConfirm={handleDelete}

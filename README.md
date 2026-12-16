@@ -26,7 +26,7 @@ Vue + Go service + CMS untuk project ini.
   termasuk sembunyikan santri dari daftar publik), kiosk setoran hafalan + daftar
   setoran, CRUD amalan + editor lirik + upload ikon, CRUD kategori, pengaturan
   publikasi situs.
--- **SEO:** SSR untuk halaman dari database (termasuk beranda dan `/galeri`), prerender `/sejarah`,
+- **SEO:** SSR untuk halaman dari database (termasuk beranda dan `/galeri`), prerender `/sejarah`,
   sitemap dinamis, robots (admin `noindex`).
 - **PWA:** manifest + service worker; cache hanya halaman publik/asset:
   `/admin`, `/login`, `/daftar`, `/santri`, `/api`, dan `/uploads` tidak pernah
@@ -41,7 +41,7 @@ Vue + Go service + CMS untuk project ini.
 
 ```
 src/
-├─ routes/                 # file-based routes
+├─ routes/                 # file-based routes (URL tetap Indonesia)
 │  ├─ index.tsx            # landing
 │  ├─ sejarah.tsx
 │  ├─ galeri.tsx           # galeri foto + lightbox
@@ -57,16 +57,23 @@ src/
 │  ├─ kiosk/setoran.tsx    # input setoran hafalan (admin)
 │  ├─ api/auth/$.ts        # Better Auth handler
 │  ├─ api/upload.ts        # upload ikon (admin)
-│  ├─ api/upload-galeri.ts # upload foto galeri + varian AVIF/WebP (admin)
+│  ├─ api/upload-gallery.ts # upload foto galeri + varian AVIF/WebP (admin)
 │  ├─ api/health.ts
 │  ├─ uploads/$file.ts     # serve file upload
 │  └─ sitemap[.]xml.ts
-├─ server/                 # server functions (santri, santri-publik, galeri, pengaturan, pendaftaran, setoran, amalan, kategori, share, auth)
+├─ server/                 # server functions (student, public-students, gallery, settings, registration, submission, practice, category, share, auth)
 ├─ db/                     # schema, auth-schema, client, migrate, seed
 ├─ lib/                    # types, utils, validasi, offline Dexie, share
-├─ components/             # UI, landing, admin, amalan
+├─ components/             # UI, landing, admin, practice, gallery, registration
 └─ data/                   # konten landing & sejarah
 ```
+
+Konvensi penamaan: identifier kode, tabel/kolom database, tipe, dan server
+function memakai bahasa Inggris. URL publik/admin, teks UI, pesan error, dan
+istilah Al-Qur'an (`surah`, `juz`, `verse` untuk nomor ayat) tetap Indonesia
+atau sesuai istilahnya. Skema IndexedDB (`saved_amalan`, `amalan_id`, `judul`,
+`ringkasan`) sengaja tidak diubah supaya koleksi offline pengguna lama tetap
+terbaca.
 
 ## Development
 
@@ -101,12 +108,14 @@ bun run db:seed admin
 ```
 
 `db:seed` idempoten: amalan/kategori memakai ID lama, santri dicek lewat NIK
-(atau nama untuk baris tanpa NIK).
+(atau nama untuk baris tanpa NIK). Nama file seed: `seed/practices.json` dan
+`seed/santri.json` (gitignored).
 
 ### Data santri
 
 - Sumber awal: `docs/*.docx` (PII, **gitignored**).
-- `seed/santri.json` juga gitignored. Impor dengan `bun run db:seed santri`.
+- `seed/santri.json` juga gitignored. Impor dengan `bun run db:seed student`
+  (alias lama `santri` tetap diterima).
 - 41 baris awal: 25 punya NIK, 16 baru nama. Enam baris diberi catatan
   konfirmasi (NIK vs tanggal lahir, HP mirip, nama ibu kosong).
 - Soft delete (`deleted_at`): data hilang dari UI, tetap ada di database.
@@ -146,7 +155,7 @@ Impor santri sekali (PII tidak masuk image; mount dari host):
 ```bash
 docker compose -f docker-compose.prod.yml run --rm \
   -v /opt/asyaikhoni/seed/santri.json:/app/seed/santri.json \
-  app bun run src/db/seed.ts santri
+  app bun run src/db/seed.ts student
 ```
 
 ### nginx
@@ -167,28 +176,3 @@ server {
     }
 }
 ```
-
-### Backup
-
-Daftarkan `asyaikhoni-app-db` di `/opt/ops/backup.sh`:
-
-```bash
-docker exec asyaikhoni-app-db pg_dump -U asyaikhoni asyaikhoni | gzip > "$DEST/asyaikhoni-$(date +%F).sql.gz"
-```
-
-Uji restore ke container scratch sebelum mengandalkannya.
-
-## Catatan keamanan
-
-- Server function admin selalu memanggil `requireAdminSession()`; guard route
-  hanya untuk UX.
-- `trustedOrigins` Better Auth dibatasi ke domain produksi + localhost.
-- Rate limit login aktif; share dibatasi 12 permintaan/menit per IP (per
-  instance).
-- Pencarian daftar admin tidak memakai NIK. Lookup NIK publik hanya untuk baris
-  yang dipilih, memakai POST (NIK tidak masuk URL), tidak menulis NIK ke log,
-  dibatasi 8 percobaan per 10 menit per IP, dan mengembalikan "tidak ditemukan"
-  yang seragam.
-- Santri dengan `sembunyikan_publik = true` tidak muncul di daftar maupun hasil
-  lookup NIK.
-- Dokumen sumber dan CSV/JSON santri tidak boleh masuk git.

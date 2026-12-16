@@ -3,47 +3,47 @@ import { Check, CheckCircle2, Copy, MessageCircle, RotateCcw } from 'lucide-reac
 
 import { FormSection } from '@/components/admin/kit'
 import { Button, DatePicker, Field, Input, Select, Textarea } from '@/components/ui'
-import { pondok } from '@/data/pondok'
+import { profile } from '@/data/profile'
 import type { Gender, Program } from '@/lib/types'
-import { normalizePhone } from '@/lib/santri-validation'
-import { submitPendaftaran } from '@/server/pendaftaran'
+import { normalizePhone } from '@/lib/student-validation'
+import { submitRegistration } from '@/server/registration'
 
 type FormState = {
   program: Program
-  nama: string
+  name: string
   nik: string
-  tempat_lahir: string
-  tanggal_lahir: string
-  jenis_kelamin: '' | Gender
-  ayah_nama: string
-  ayah_status: string
-  ibu_nama: string
-  ibu_status: string
-  no_hp: string
-  catatan: string
+  birthPlace: string
+  birthDate: string
+  gender: '' | Gender
+  fatherName: string
+  fatherStatus: string
+  motherName: string
+  motherStatus: string
+  phone: string
+  notes: string
   /** Honeypot, harus tetap kosong. */
   website: string
 }
 
 const EMPTY: FormState = {
   program: 'pptq',
-  nama: '',
+  name: '',
   nik: '',
-  tempat_lahir: '',
-  tanggal_lahir: '',
-  jenis_kelamin: '',
-  ayah_nama: '',
-  ayah_status: 'kepala_keluarga',
-  ibu_nama: '',
-  ibu_status: 'istri',
-  no_hp: '',
-  catatan: '',
+  birthPlace: '',
+  birthDate: '',
+  gender: '',
+  fatherName: '',
+  fatherStatus: 'kepala_keluarga',
+  motherName: '',
+  motherStatus: 'istri',
+  phone: '',
+  notes: '',
   website: '',
 }
 
-type Result = { kode: string; nama: string }
+type Result = { code: string; name: string }
 
-export function DaftarForm() {
+export function RegistrationForm() {
   const [values, setValues] = useState<FormState>(EMPTY)
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [error, setError] = useState<string | null>(null)
@@ -58,18 +58,18 @@ export function DaftarForm() {
 
   function validate(): boolean {
     const next: Partial<Record<keyof FormState, string>> = {}
-    if (!values.nama.trim()) next.nama = 'Wajib diisi.'
-    if (!values.tempat_lahir.trim()) next.tempat_lahir = 'Wajib diisi.'
-    if (!values.tanggal_lahir) next.tanggal_lahir = 'Wajib diisi.'
-    if (!values.jenis_kelamin) next.jenis_kelamin = 'Pilih jenis kelamin.'
-    if (!values.ayah_nama.trim()) next.ayah_nama = 'Wajib diisi.'
-    if (!values.no_hp.trim()) {
-      next.no_hp = 'Wajib diisi.'
+    if (!values.name.trim()) next.name = 'Wajib diisi.'
+    if (!values.birthPlace.trim()) next.birthPlace = 'Wajib diisi.'
+    if (!values.birthDate) next.birthDate = 'Wajib diisi.'
+    if (!values.gender) next.gender = 'Pilih jenis kelamin.'
+    if (!values.fatherName.trim()) next.fatherName = 'Wajib diisi.'
+    if (!values.phone.trim()) {
+      next.phone = 'Wajib diisi.'
     } else {
       try {
-        normalizePhone(values.no_hp)
+        normalizePhone(values.phone)
       } catch (err) {
-        next.no_hp = err instanceof Error ? err.message : 'Nomor HP belum valid.'
+        next.phone = err instanceof Error ? err.message : 'Nomor HP belum valid.'
       }
     }
     setErrors(next)
@@ -85,20 +85,20 @@ export function DaftarForm() {
     setBusy(true)
     setError(null)
     try {
-      const response = await submitPendaftaran({
+      const response = await submitRegistration({
         data: {
           program: values.program,
-          nama: values.nama.trim(),
+          name: values.name.trim(),
           nik: values.nik.trim() || undefined,
-          tempat_lahir: values.tempat_lahir.trim(),
-          tanggal_lahir: values.tanggal_lahir,
-          jenis_kelamin: values.jenis_kelamin as Gender,
-          ayah_nama: values.ayah_nama.trim(),
-          ayah_status: values.ayah_status || undefined,
-          ibu_nama: values.ibu_nama.trim() || undefined,
-          ibu_status: values.ibu_status || undefined,
-          no_hp: values.no_hp.trim(),
-          catatan: values.catatan.trim() || undefined,
+          birthPlace: values.birthPlace.trim(),
+          birthDate: values.birthDate,
+          gender: values.gender as Gender,
+          fatherName: values.fatherName.trim(),
+          fatherStatus: values.fatherStatus || undefined,
+          motherName: values.motherName.trim() || undefined,
+          motherStatus: values.motherStatus || undefined,
+          phone: values.phone.trim(),
+          notes: values.notes.trim() || undefined,
           website: values.website,
         },
       })
@@ -112,10 +112,10 @@ export function DaftarForm() {
     }
   }
 
-  async function copyKode() {
+  async function copyCode() {
     if (!result) return
     try {
-      await navigator.clipboard.writeText(result.kode)
+      await navigator.clipboard.writeText(result.code)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -125,7 +125,7 @@ export function DaftarForm() {
 
   if (result) {
     const waText = encodeURIComponent(
-      `Assalamualaikum, saya sudah mendaftarkan ${result.nama} lewat form pendaftaran dengan kode ${result.kode}. Mohon dibantu proses selanjutnya.`,
+      `Assalamualaikum, saya sudah mendaftarkan ${result.name} lewat form pendaftaran dengan kode ${result.code}. Mohon dibantu proses selanjutnya.`,
     )
     return (
       <div className="h-fit rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
@@ -142,9 +142,9 @@ export function DaftarForm() {
 
         <div className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
           <span className="font-mono text-lg font-semibold tracking-wide text-emerald-900">
-            {result.kode}
+            {result.code}
           </span>
-          <Button variant="secondary" size="sm" onClick={() => void copyKode()} className="ml-auto">
+          <Button variant="secondary" size="sm" onClick={() => void copyCode()} className="ml-auto">
             {copied ? (
               <Check className="h-3.5 w-3.5" aria-hidden="true" />
             ) : (
@@ -157,7 +157,7 @@ export function DaftarForm() {
         <dl className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
           <div>
             <dt className="text-[11px] font-semibold tracking-wide text-stone-500 uppercase">Nama</dt>
-            <dd className="mt-0.5 font-medium text-stone-800">{result.nama}</dd>
+            <dd className="mt-0.5 font-medium text-stone-800">{result.name}</dd>
           </div>
           <div>
             <dt className="text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
@@ -171,7 +171,7 @@ export function DaftarForm() {
 
         <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
           <a
-            href={`${pondok.social.whatsapp}${pondok.social.whatsapp.includes('?') ? '&' : '?'}text=${waText}`}
+            href={`${profile.social.whatsapp}${profile.social.whatsapp.includes('?') ? '&' : '?'}text=${waText}`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-emerald-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
@@ -213,27 +213,27 @@ export function DaftarForm() {
               ]}
             />
           </Field>
-          <Field label="Jenis kelamin" htmlFor="jenis_kelamin" error={errors.jenis_kelamin}>
+          <Field label="Jenis kelamin" htmlFor="gender" error={errors.gender}>
             <Select
-              id="jenis_kelamin"
-              value={values.jenis_kelamin}
-              onChange={(next) => set('jenis_kelamin', next as FormState['jenis_kelamin'])}
-              invalid={Boolean(errors.jenis_kelamin)}
+              id="gender"
+              value={values.gender}
+              onChange={(next) => set('gender', next as FormState['gender'])}
+              invalid={Boolean(errors.gender)}
               options={[
                 { value: '', label: 'Pilih jenis kelamin' },
-                { value: 'L', label: 'Laki-laki' },
-                { value: 'P', label: 'Perempuan' },
+                { value: 'M', label: 'Laki-laki' },
+                { value: 'F', label: 'Perempuan' },
               ]}
             />
           </Field>
         </div>
 
-        <Field label="Nama lengkap" htmlFor="nama" error={errors.nama}>
+        <Field label="Nama lengkap" htmlFor="name" error={errors.name}>
           <Input
-            id="nama"
-            value={values.nama}
-            onChange={(event) => set('nama', event.target.value)}
-            invalid={Boolean(errors.nama)}
+            id="name"
+            value={values.name}
+            onChange={(event) => set('name', event.target.value)}
+            invalid={Boolean(errors.name)}
             autoComplete="name"
             placeholder="Sesuai akta kelahiran"
           />
@@ -250,21 +250,21 @@ export function DaftarForm() {
             />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Tempat lahir" htmlFor="tempat_lahir" error={errors.tempat_lahir}>
+            <Field label="Tempat lahir" htmlFor="birth_place" error={errors.birthPlace}>
               <Input
-                id="tempat_lahir"
-                value={values.tempat_lahir}
-                onChange={(event) => set('tempat_lahir', event.target.value)}
-                invalid={Boolean(errors.tempat_lahir)}
+                id="birth_place"
+                value={values.birthPlace}
+                onChange={(event) => set('birthPlace', event.target.value)}
+                invalid={Boolean(errors.birthPlace)}
               />
             </Field>
-            <Field label="Tanggal lahir" htmlFor="tanggal_lahir" error={errors.tanggal_lahir}>
+            <Field label="Tanggal lahir" htmlFor="birth_date" error={errors.birthDate}>
               <DatePicker
-                id="tanggal_lahir"
-                value={values.tanggal_lahir}
-                onChange={(next) => set('tanggal_lahir', next)}
+                id="birth_date"
+                value={values.birthDate}
+                onChange={(next) => set('birthDate', next)}
                 defaultMonth={`${new Date().getFullYear() - 15}-01-01`}
-                invalid={Boolean(errors.tanggal_lahir)}
+                invalid={Boolean(errors.birthDate)}
               />
             </Field>
           </div>
@@ -273,19 +273,19 @@ export function DaftarForm() {
 
       <FormSection title="Orang tua" description="Wali yang bisa dihubungi.">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Nama ayah" htmlFor="ayah_nama" error={errors.ayah_nama}>
+          <Field label="Nama ayah" htmlFor="father_name" error={errors.fatherName}>
             <Input
-              id="ayah_nama"
-              value={values.ayah_nama}
-              onChange={(event) => set('ayah_nama', event.target.value)}
-              invalid={Boolean(errors.ayah_nama)}
+              id="father_name"
+              value={values.fatherName}
+              onChange={(event) => set('fatherName', event.target.value)}
+              invalid={Boolean(errors.fatherName)}
             />
           </Field>
-          <Field label="Status ayah" htmlFor="ayah_status">
+          <Field label="Status ayah" htmlFor="father_status">
             <Select
-              id="ayah_status"
-              value={values.ayah_status}
-              onChange={(next) => set('ayah_status', next)}
+              id="father_status"
+              value={values.fatherStatus}
+              onChange={(next) => set('fatherStatus', next)}
               options={[
                 { value: 'kepala_keluarga', label: 'Kepala keluarga' },
                 { value: 'wafat', label: 'Wafat' },
@@ -293,18 +293,18 @@ export function DaftarForm() {
               ]}
             />
           </Field>
-          <Field label="Nama ibu" htmlFor="ibu_nama">
+          <Field label="Nama ibu" htmlFor="mother_name">
             <Input
-              id="ibu_nama"
-              value={values.ibu_nama}
-              onChange={(event) => set('ibu_nama', event.target.value)}
+              id="mother_name"
+              value={values.motherName}
+              onChange={(event) => set('motherName', event.target.value)}
             />
           </Field>
-          <Field label="Status ibu" htmlFor="ibu_status">
+          <Field label="Status ibu" htmlFor="mother_status">
             <Select
-              id="ibu_status"
-              value={values.ibu_status}
-              onChange={(next) => set('ibu_status', next)}
+              id="mother_status"
+              value={values.motherStatus}
+              onChange={(next) => set('motherStatus', next)}
               options={[
                 { value: 'istri', label: 'Istri' },
                 { value: 'kepala_keluarga', label: 'Kepala keluarga' },
@@ -318,24 +318,24 @@ export function DaftarForm() {
 
       <FormSection title="Kontak" description="Nomor aktif WhatsApp untuk balasan pengurus.">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="No. HP / WhatsApp" htmlFor="no_hp" error={errors.no_hp}>
+          <Field label="No. HP / WhatsApp" htmlFor="phone" error={errors.phone}>
             <Input
-              id="no_hp"
+              id="phone"
               inputMode="tel"
               autoComplete="tel"
-              value={values.no_hp}
-              onChange={(event) => set('no_hp', event.target.value)}
-              invalid={Boolean(errors.no_hp)}
+              value={values.phone}
+              onChange={(event) => set('phone', event.target.value)}
+              invalid={Boolean(errors.phone)}
               placeholder="0812-3456-7890"
             />
           </Field>
         </div>
-        <Field label="Catatan untuk pengurus" htmlFor="catatan">
+        <Field label="Catatan untuk pengurus" htmlFor="notes">
           <Textarea
-            id="catatan"
+            id="notes"
             rows={3}
-            value={values.catatan}
-            onChange={(event) => set('catatan', event.target.value)}
+            value={values.notes}
+            onChange={(event) => set('notes', event.target.value)}
             placeholder="Kebutuhan khusus, riwayat kesehatan, atau pertanyaan."
           />
         </Field>

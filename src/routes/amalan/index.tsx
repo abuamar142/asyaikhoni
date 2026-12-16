@@ -3,27 +3,27 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Bookmark, Filter, Library, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { AmalanCard } from '@/components/amalan/amalan-card'
+import { PracticeCard } from '@/components/practice/practice-card'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { Button, EmptyState, PageHero, Pagination, SearchInput } from '@/components/ui'
 import { db, ensureDbReady } from '@/lib/offline/db'
 import { cn } from '@/lib/utils'
-import { listAmalan } from '@/server/amalan'
-import { listKategori } from '@/server/kategori'
+import { listPractices } from '@/server/practice'
+import { listCategories } from '@/server/category'
 
 const PAGE_SIZE = 12
 
 type Search = {
   q?: string
-  kategori?: string
+  category?: string
   page?: number
 }
 
 function validateSearch(raw: Record<string, unknown>): Search {
   return {
     q: typeof raw.q === 'string' && raw.q.trim() ? raw.q.trim().slice(0, 120) : undefined,
-    kategori: typeof raw.kategori === 'string' && raw.kategori.trim() ? raw.kategori.trim() : undefined,
+    category: typeof raw.category === 'string' && raw.category.trim() ? raw.category.trim() : undefined,
     page:
       typeof raw.page === 'number' && raw.page > 1
         ? Math.max(2, Math.floor(raw.page))
@@ -35,15 +35,15 @@ export const Route = createFileRoute('/amalan/')({
   validateSearch,
   loaderDeps: ({ search }) => ({
     q: search.q,
-    kategori: search.kategori,
+    category: search.category,
     page: search.page ?? 1,
   }),
   loader: async ({ deps }) => {
-    const kategoriIds = deps.kategori ? deps.kategori.split(',').filter(Boolean) : []
+    const categoryIds = deps.category ? deps.category.split(',').filter(Boolean) : []
     const offset = (deps.page - 1) * PAGE_SIZE
     const [result, categories] = await Promise.all([
-      listAmalan({ data: { q: deps.q, kategoriIds, limit: PAGE_SIZE, offset } }),
-      listKategori(),
+      listPractices({ data: { q: deps.q, categoryIds, limit: PAGE_SIZE, offset } }),
+      listCategories(),
     ])
     return { ...result, categories, page: deps.page }
   },
@@ -58,15 +58,15 @@ export const Route = createFileRoute('/amalan/')({
     ],
     links: [{ rel: 'canonical', href: 'https://asyaikhoni.abuamar.online/amalan' }],
   }),
-  component: AmalanListPage,
+  component: PracticeListPage,
 })
 
-function AmalanListPage() {
+function PracticeListPage() {
   const { items, total, categories, page } = Route.useLoaderData()
   const search = Route.useSearch()
   const navigate = useNavigate({ from: '/amalan/' })
   const [query, setQuery] = useState(search.q ?? '')
-  const selected = search.kategori ? search.kategori.split(',').filter(Boolean) : []
+  const selected = search.category ? search.category.split(',').filter(Boolean) : []
   const savedIds = useLiveQuery(
     async () => {
       await ensureDbReady()
@@ -92,10 +92,10 @@ function AmalanListPage() {
     return () => window.clearTimeout(timer)
   }, [query, search.q, navigate])
 
-  function toggleKategori(id: string) {
+  function toggleCategory(id: string) {
     const next = selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id]
     void navigate({
-      search: (prev) => ({ ...prev, kategori: next.length ? next.join(',') : undefined, page: undefined }),
+      search: (prev) => ({ ...prev, category: next.length ? next.join(',') : undefined, page: undefined }),
       replace: true,
     })
   }
@@ -167,7 +167,7 @@ function AmalanListPage() {
                     <button
                       key={category.id}
                       type="button"
-                      onClick={() => toggleKategori(category.id)}
+                      onClick={() => toggleCategory(category.id)}
                       aria-pressed={active}
                       className={cn(
                         'rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
@@ -176,14 +176,14 @@ function AmalanListPage() {
                           : 'border-line bg-white text-stone-600 hover:border-emerald-200 hover:bg-emerald-50',
                       )}
                     >
-                      {category.nama}
+                      {category.name}
                     </button>
                   )
                 })}
                 {selected.length > 0 ? (
                   <button
                     type="button"
-                    onClick={() => void navigate({ search: (prev) => ({ ...prev, kategori: undefined, page: undefined }), replace: true })}
+                    onClick={() => void navigate({ search: (prev) => ({ ...prev, category: undefined, page: undefined }), replace: true })}
                     className="inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-xs font-medium text-stone-500 hover:text-emerald-800"
                   >
                     <X className="h-3 w-3" aria-hidden="true" />
@@ -212,11 +212,11 @@ function AmalanListPage() {
           ) : (
             <>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((amalan) => (
-                  <AmalanCard
-                    key={amalan.id}
-                    amalan={amalan}
-                    saved={savedIds.has(amalan.id)}
+                {items.map((practice) => (
+                  <PracticeCard
+                    key={practice.id}
+                    practice={practice}
+                    saved={savedIds.has(practice.id)}
                   />
                 ))}
               </div>

@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { and, asc, eq, isNull } from 'drizzle-orm'
 
 import { db } from '@/db/client'
-import { amalans } from '@/db/schema'
+import { practices } from '@/db/schema'
 
 const SITE = process.env.SITE_URL ?? 'https://asyaikhoni.abuamar.online'
 
@@ -23,10 +23,10 @@ export const Route = createFileRoute('/sitemap.xml')({
     handlers: {
       GET: async () => {
         const rows = await db
-          .select({ slug: amalans.slug, updatedAt: amalans.updatedAt })
-          .from(amalans)
-          .where(and(eq(amalans.aktif, true), isNull(amalans.deletedAt)))
-          .orderBy(asc(amalans.slug))
+          .select({ slug: practices.slug, updatedAt: practices.updatedAt })
+          .from(practices)
+          .where(and(eq(practices.active, true), isNull(practices.deletedAt)))
+          .orderBy(asc(practices.slug))
 
         const staticPaths = ['/', '/sejarah', '/galeri', '/daftar', '/amalan', '/amalan/koleksi']
         const urls = [

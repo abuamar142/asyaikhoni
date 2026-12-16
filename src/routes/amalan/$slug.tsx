@@ -3,52 +3,52 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { ArrowLeft, BookmarkCheck, BookmarkPlus, Minus, Printer, Plus, Trash2, Type } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 
-import { FolderPicker } from '@/components/amalan/folder-picker'
-import { LyricRowView } from '@/components/amalan/lyric-row'
+import { FolderPicker } from '@/components/practice/folder-picker'
+import { LyricRowView } from '@/components/practice/lyric-row'
 import { useToast } from '@/components/providers'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { Badge, Button, ConfirmDialog, EmptyState } from '@/components/ui'
-import type { AmalanDetail, LyricRow } from '@/lib/types'
-import { db, getSavedBySlug, removeSavedBySlug, saveAmalan } from '@/lib/offline/db'
+import type { LyricRow, PracticeDetail } from '@/lib/types'
+import { db, getSavedBySlug, removeSavedBySlug, savePractice } from '@/lib/offline/db'
 import { useReaderSettings } from '@/lib/use-reader-settings'
-import { getAmalanBySlug } from '@/server/amalan'
+import { getPracticeBySlug } from '@/server/practice'
 
 export const Route = createFileRoute('/amalan/$slug')({
   loader: async ({ params }) => {
     try {
-      const amalan = await getAmalanBySlug({ data: { slug: params.slug } })
-      return { amalan, offlineError: false as boolean }
+      const practice = await getPracticeBySlug({ data: { slug: params.slug } })
+      return { practice, offlineError: false as boolean }
     } catch {
       // Offline atau server tidak terjangkau: halaman tetap dirender dari
       // koleksi IndexedDB kalau amalan ini pernah disimpan.
-      return { amalan: null, offlineError: true as boolean }
+      return { practice: null, offlineError: true as boolean }
     }
   },
   head: ({ loaderData }) => {
-    const judul = loaderData?.amalan?.judul
+    const title = loaderData?.practice?.title
     return {
       meta: [
-        { title: judul ? `${judul} · PPTQ Asy-Syaikhoni` : 'Amalan · PPTQ Asy-Syaikhoni' },
+        { title: title ? `${title} · PPTQ Asy-Syaikhoni` : 'Amalan · PPTQ Asy-Syaikhoni' },
         {
           name: 'description',
-          content: loaderData?.amalan?.ringkasan || 'Amalan dan lirik dari PPTQ Asy-Syaikhoni.',
+          content: loaderData?.practice?.summary || 'Amalan dan lirik dari PPTQ Asy-Syaikhoni.',
         },
       ],
     }
   },
-  component: AmalanDetailPage,
+  component: PracticeDetailPage,
 })
 
-function AmalanDetailPage() {
-  const { amalan, offlineError } = Route.useLoaderData()
+function PracticeDetailPage() {
+  const { practice, offlineError } = Route.useLoaderData()
   const { slug } = Route.useParams()
   const { push } = useToast()
   const settings = useReaderSettings()
   const [local, setLocal] = useState<{
     id: string
-    judul: string
-    ringkasan: string | null
+    title: string
+    summary: string | null
     lyrics: LyricRow[]
   } | null>(null)
   const [pickerOpen, setPickerOpen] = useState(false)
@@ -63,42 +63,42 @@ function AmalanDetailPage() {
   const savedCount = savedRows?.length ?? 0
 
   useEffect(() => {
-    if (amalan) return
+    if (practice) return
     let cancelled = false
     void getSavedBySlug(slug).then((row) => {
       if (!cancelled && row) {
-        setLocal({ id: row.amalan_id, judul: row.judul, ringkasan: row.ringkasan, lyrics: row.lyrics })
+        setLocal({ id: row.amalan_id, title: row.judul, summary: row.ringkasan, lyrics: row.lyrics })
       }
     })
     return () => {
       cancelled = true
     }
-  }, [amalan, slug])
+  }, [practice, slug])
 
   const view = useMemo(() => {
-    if (amalan as AmalanDetail | null) return amalan as AmalanDetail
+    if (practice as PracticeDetail | null) return practice as PracticeDetail
     if (!local) return null
     return {
       id: local.id,
-      judul: local.judul,
+      title: local.title,
       slug,
-      ringkasan: local.ringkasan ?? '',
-      kategori: '',
-      kategoriIds: [],
-      ikonUrl: '',
-      urutan: 0,
-      aktif: true,
+      summary: local.summary ?? '',
+      category: '',
+      categoryIds: [],
+      iconUrl: '',
+      sortOrder: 0,
+      active: true,
       contentVersion: 1,
       lyrics: local.lyrics,
       updatedAt: new Date().toISOString(),
       categories: [],
-    } satisfies AmalanDetail
-  }, [amalan, local, slug])
+    } satisfies PracticeDetail
+  }, [practice, local, slug])
 
   async function handleSave(folderId: number) {
     if (!view) return
     try {
-      await saveAmalan(view, view.lyrics, folderId)
+      await savePractice(view, view.lyrics, folderId)
       push('Amalan disimpan ke koleksi', 'success')
     } catch (error) {
       push(error instanceof Error ? error.message : 'Gagal menyimpan', 'error')
@@ -156,19 +156,19 @@ function AmalanDetailPage() {
                 {view.categories.length > 0
                   ? view.categories.map((category) => (
                       <Badge key={category.id} tone="success">
-                        {category.nama}
+                        {category.name}
                       </Badge>
                     ))
-                  : view.kategori
-                    ? <Badge tone="success">{view.kategori}</Badge>
+                  : view.category
+                    ? <Badge tone="success">{view.category}</Badge>
                     : null}
                 {savedCount > 0 ? <Badge tone="warning">Tersimpan · {savedCount} folder</Badge> : null}
               </div>
               <h1 className="mt-3 font-serif text-4xl leading-tight font-semibold tracking-[-0.03em] text-ink sm:text-5xl">
-                {view.judul}
+                {view.title}
               </h1>
-              {view.ringkasan ? (
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-600">{view.ringkasan}</p>
+              {view.summary ? (
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-600">{view.summary}</p>
               ) : null}
             </header>
 

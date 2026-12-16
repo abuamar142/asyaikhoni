@@ -42,10 +42,10 @@ export const Route = createFileRoute('/amalan/koleksi')({
       { name: 'robots', content: 'noindex' },
     ],
   }),
-  component: KoleksiPage,
+  component: CollectionPage,
 })
 
-function KoleksiPage() {
+function CollectionPage() {
   const { push } = useToast()
   const [folderId, setFolderId] = useState(0)
   const [newFolderOpen, setNewFolderOpen] = useState(false)
@@ -132,7 +132,7 @@ function KoleksiPage() {
         title: folderId === 0 ? 'Koleksi Amalan' : `Koleksi ${folderName}`,
         description: 'Dibagikan dari PPTQ Asy-Syaikhoni',
         items: rows.map((row, index) => ({
-          amalan_id: row.amalan_id,
+          practice_id: row.amalan_id,
           title: row.judul,
           slug: row.slug,
           lyrics: row.lyrics.map((lyric) => ({

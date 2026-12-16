@@ -7,30 +7,30 @@ import {
   JUZ,
   SURAH,
   findSurah,
-  formatSetoranRange,
+  formatSubmissionRange,
   juzFor,
-  nextAyah,
-  suggestSetoran,
-  validateSetoranRange,
+  nextVerse,
+  suggestSubmission,
+  validateSubmissionRange,
 } from '@/lib/quran'
-import type { SantriKiosk, Setoran, SetoranTerakhir } from '@/lib/types'
+import type { KioskStudent, LastSubmission, Submission } from '@/lib/types'
 import { formatDateTime } from '@/lib/utils'
 import { getSession } from '@/server/auth-fns'
-import { createSetoran, getSetoranTerakhir, listSantriKiosk } from '@/server/setoran'
+import { createSubmission, getLastSubmission, listKioskStudents } from '@/server/submission'
 
-const PROGRAM_LABEL: Record<SantriKiosk['program'], string> = {
+const PROGRAM_LABEL: Record<KioskStudent['program'], string> = {
   pptq: 'PPTQ',
   tpq: 'TPQ',
 }
 
-const OPSI_SURAH = SURAH.map((surah) => ({
+const SURAH_OPTIONS = SURAH.map((surah) => ({
   value: String(surah.no),
-  label: `${surah.no}. ${surah.nama}`,
+  label: `${surah.no}. ${surah.name}`,
 }))
 
-const OPSI_JUZ = JUZ.map((juz) => ({ value: String(juz.no), label: `Juz ${juz.no}` }))
+const JUZ_OPTIONS = JUZ.map((juz) => ({ value: String(juz.no), label: `Juz ${juz.no}` }))
 
-type Langkah = 'pilih' | 'isi' | 'sukses'
+type Step = 'select' | 'fill' | 'success'
 
 export const Route = createFileRoute('/kiosk/setoran')({
   beforeLoad: async ({ location }) => {
@@ -39,198 +39,198 @@ export const Route = createFileRoute('/kiosk/setoran')({
       throw redirect({ to: '/login', search: { redirect: location.href } })
     }
   },
-  loader: async () => ({ santri: await listSantriKiosk() }),
+  loader: async () => ({ students: await listKioskStudents() }),
   head: () => ({
     meta: [
       { title: 'Kiosk Setoran · PPTQ Asy-Syaikhoni' },
       { name: 'robots', content: 'noindex, nofollow' },
     ],
   }),
-  component: KioskSetoranPage,
+  component: KioskSubmissionPage,
 })
 
-function KioskSetoranPage() {
-  const { santri } = Route.useLoaderData()
-  const [langkah, setLangkah] = useState<Langkah>('pilih')
-  const [selected, setSelected] = useState<SantriKiosk | null>(null)
+function KioskSubmissionPage() {
+  const { students } = Route.useLoaderData()
+  const [step, setStep] = useState<Step>('select')
+  const [selected, setSelected] = useState<KioskStudent | null>(null)
   const [query, setQuery] = useState('')
   const [surah, setSurah] = useState('')
-  const [surahSampai, setSurahSampai] = useState('')
-  const [ayatDari, setAyatDari] = useState('')
-  const [ayatSampai, setAyatSampai] = useState('')
-  const [last, setLast] = useState<SetoranTerakhir | null>(null)
-  const [memuat, setMemuat] = useState(false)
-  const [catatan, setCatatan] = useState<string | null>(null)
+  const [surahTo, setSurahTo] = useState('')
+  const [verseFrom, setVerseFrom] = useState('')
+  const [verseTo, setVerseTo] = useState('')
+  const [last, setLast] = useState<LastSubmission | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [saved, setSaved] = useState<Setoran | null>(null)
+  const [saved, setSaved] = useState<Submission | null>(null)
   const requestRef = useRef(0)
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase()
-    if (!term) return santri
-    return santri.filter((item) => item.nama.toLowerCase().includes(term))
-  }, [query, santri])
+    if (!term) return students
+    return students.filter((item) => item.name.toLowerCase().includes(term))
+  }, [query, students])
 
   const surahNo = Number(surah)
-  const surahSampaiNo = Number(surahSampai)
-  const surahDipilih = surahNo ? findSurah(surahNo) : undefined
-  const surahAkhirDipilih = surahSampaiNo ? findSurah(surahSampaiNo) : undefined
-  const juzDipilih = surahNo && ayatDari ? juzFor(surahNo, Number(ayatDari)) : undefined
-  const juzAwal = juzDipilih ? findSurah(juzDipilih.surah) : undefined
-  const juzHint = juzDipilih && juzAwal
-    ? `Juz ${juzDipilih.no} dimulai dari ${juzAwal.nama} ${juzDipilih.ayat}.`
+  const surahToNo = Number(surahTo)
+  const selectedSurah = surahNo ? findSurah(surahNo) : undefined
+  const selectedSurahTo = surahToNo ? findSurah(surahToNo) : undefined
+  const selectedJuz = surahNo && verseFrom ? juzFor(surahNo, Number(verseFrom)) : undefined
+  const juzStart = selectedJuz ? findSurah(selectedJuz.surah) : undefined
+  const juzHint = selectedJuz && juzStart
+    ? `Juz ${selectedJuz.no} dimulai dari ${juzStart.name} ${selectedJuz.verse}.`
     : 'Opsional. Lompat ke awal juz.'
-  const savedJuz = saved ? juzFor(saved.surah, saved.ayatDari) : undefined
-  const opsiSurahAkhir = useMemo(
-    () => (surahNo ? OPSI_SURAH.filter((opsi) => Number(opsi.value) >= surahNo) : OPSI_SURAH),
+  const savedJuz = saved ? juzFor(saved.surah, saved.verseFrom) : undefined
+  const surahToOptions = useMemo(
+    () => (surahNo ? SURAH_OPTIONS.filter((option) => Number(option.value) >= surahNo) : SURAH_OPTIONS),
     [surahNo],
   )
 
-  async function pilihSantri(item: SantriKiosk) {
+  async function selectStudent(item: KioskStudent) {
     const request = requestRef.current + 1
     requestRef.current = request
     setSelected(item)
-    setLangkah('isi')
+    setStep('fill')
     setSurah('')
-    setSurahSampai('')
-    setAyatDari('')
-    setAyatSampai('')
+    setSurahTo('')
+    setVerseFrom('')
+    setVerseTo('')
     setLast(null)
-    setCatatan(null)
+    setNotice(null)
     setError(null)
     setSaved(null)
-    setMemuat(true)
+    setLoading(true)
 
     try {
-      const terakhir = await getSetoranTerakhir({ data: { santri_id: item.id } })
+      const previous = await getLastSubmission({ data: { studentId: item.id } })
       if (requestRef.current !== request) return
-      setLast(terakhir)
+      setLast(previous)
 
-      const saran = suggestSetoran(
-        terakhir ? { surah: terakhir.surahSampai, ayat: terakhir.ayatSampai } : null,
+      const suggestion = suggestSubmission(
+        previous ? { surah: previous.surahTo, verse: previous.verseTo } : null,
       )
-      if (saran) {
-        setSurah(String(saran.surah))
-        setSurahSampai(String(saran.surahSampai))
-        setAyatDari(String(saran.ayatDari))
-        setAyatSampai(String(saran.ayatSampai))
+      if (suggestion) {
+        setSurah(String(suggestion.surah))
+        setSurahTo(String(suggestion.surahTo))
+        setVerseFrom(String(suggestion.verseFrom))
+        setVerseTo(String(suggestion.verseTo))
       } else {
-        setCatatan('Setoran sebelumnya sudah sampai An-Nas 6. Pilih surah dan ayat manual.')
+        setNotice('Setoran sebelumnya sudah sampai An-Nas 6. Pilih surah dan ayat manual.')
       }
     } catch (cause) {
       if (requestRef.current === request) {
         setError(cause instanceof Error ? cause.message : 'Gagal memuat setoran sebelumnya.')
       }
     } finally {
-      if (requestRef.current === request) setMemuat(false)
+      if (requestRef.current === request) setLoading(false)
     }
   }
 
   function reset() {
     requestRef.current += 1
-    setLangkah('pilih')
+    setStep('select')
     setSelected(null)
     setQuery('')
     setSurah('')
-    setSurahSampai('')
-    setAyatDari('')
-    setAyatSampai('')
+    setSurahTo('')
+    setVerseFrom('')
+    setVerseTo('')
     setLast(null)
-    setMemuat(false)
-    setCatatan(null)
+    setLoading(false)
+    setNotice(null)
     setError(null)
     setSaved(null)
   }
 
-  function pilihSurahAwal(next: string) {
+  function selectStartSurah(next: string) {
     if (next === surah) return
     setSurah(next)
     setError(null)
-    setCatatan(null)
-    const surahBaru = findSurah(Number(next))
-    if (!surahBaru) return
-    setAyatDari('1')
-    const akhirNo = Number(surahSampai)
-    if (!surahSampai || akhirNo < Number(next)) {
-      setSurahSampai(next)
-      setAyatSampai(String(Math.min(surahBaru.ayat, 2)))
-    } else if (akhirNo === Number(next) && Number(ayatSampai) < 1) {
-      setAyatSampai('1')
+    setNotice(null)
+    const newSurah = findSurah(Number(next))
+    if (!newSurah) return
+    setVerseFrom('1')
+    const endNo = Number(surahTo)
+    if (!surahTo || endNo < Number(next)) {
+      setSurahTo(next)
+      setVerseTo(String(Math.min(newSurah.verses, 2)))
+    } else if (endNo === Number(next) && Number(verseTo) < 1) {
+      setVerseTo('1')
     }
   }
 
-  function pilihSurahAkhir(next: string) {
-    if (next === surahSampai) return
+  function selectEndSurah(next: string) {
+    if (next === surahTo) return
     if (Number(next) < Number(surah)) {
       setError('Surah akhir tidak boleh sebelum surah awal.')
       return
     }
-    setSurahSampai(next)
+    setSurahTo(next)
     setError(null)
-    setCatatan(null)
+    setNotice(null)
     if (next === surah) {
-      const ayatAwal = Number(ayatDari) || 1
-      const surahAwal = findSurah(Number(surah))
-      setAyatSampai(String(Math.min(surahAwal?.ayat ?? ayatAwal, ayatAwal + 1)))
+      const startVerse = Number(verseFrom) || 1
+      const startSurah = findSurah(Number(surah))
+      setVerseTo(String(Math.min(startSurah?.verses ?? startVerse, startVerse + 1)))
     } else {
-      setAyatSampai('1')
+      setVerseTo('1')
     }
   }
 
-  function pilihJuz(next: string) {
+  function selectJuz(next: string) {
     const juz = JUZ.find((item) => String(item.no) === next)
     if (!juz) return
     setSurah(String(juz.surah))
-    setAyatDari(String(juz.ayat))
-    const lanjut = nextAyah(juz.surah, juz.ayat)
-    if (lanjut) {
-      setSurahSampai(String(lanjut.surah))
-      setAyatSampai(String(lanjut.ayat))
+    setVerseFrom(String(juz.verse))
+    const nextPoint = nextVerse(juz.surah, juz.verse)
+    if (nextPoint) {
+      setSurahTo(String(nextPoint.surah))
+      setVerseTo(String(nextPoint.verse))
     } else {
-      setSurahSampai(String(juz.surah))
-      setAyatSampai(String(juz.ayat))
+      setSurahTo(String(juz.surah))
+      setVerseTo(String(juz.verse))
     }
     setError(null)
-    setCatatan(null)
+    setNotice(null)
   }
 
-  function ubahAyatDari(next: string) {
-    const bersih = next.replace(/\D/g, '').slice(0, 3)
-    setAyatDari(bersih)
+  function changeVerseFrom(next: string) {
+    const clean = next.replace(/\D/g, '').slice(0, 3)
+    setVerseFrom(clean)
     setError(null)
-    const surahAwal = findSurah(Number(surah))
-    const ayat = Number(bersih)
+    const startSurah = findSurah(Number(surah))
+    const verse = Number(clean)
     if (
-      surahAwal &&
-      ayat >= 1 &&
-      ayat <= surahAwal.ayat &&
-      surahSampai === surah &&
-      Number(ayatSampai) < ayat
+      startSurah &&
+      verse >= 1 &&
+      verse <= startSurah.verses &&
+      surahTo === surah &&
+      Number(verseTo) < verse
     ) {
-      setAyatSampai(String(Math.min(surahAwal.ayat, ayat + 1)))
+      setVerseTo(String(Math.min(startSurah.verses, verse + 1)))
     }
   }
 
-  function ubahAyatSampai(next: string) {
-    setAyatSampai(next.replace(/\D/g, '').slice(0, 3))
+  function changeVerseTo(next: string) {
+    setVerseTo(next.replace(/\D/g, '').slice(0, 3))
     setError(null)
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!selected) return
-    if (!surah || !surahSampai) {
+    if (!surah || !surahTo) {
       setError('Pilih surah awal dan surah akhir.')
       return
     }
-    if (!ayatDari || !ayatSampai) {
+    if (!verseFrom || !verseTo) {
       setError('Isi ayat awal dan ayat akhir.')
       return
     }
-    const awal = Number(ayatDari)
-    const akhir = Number(ayatSampai)
-    const rangeError = validateSetoranRange(surahNo, awal, surahSampaiNo, akhir)
+    const first = Number(verseFrom)
+    const last = Number(verseTo)
+    const rangeError = validateSubmissionRange(surahNo, first, surahToNo, last)
     if (rangeError) {
       setError(rangeError)
       return
@@ -239,17 +239,17 @@ function KioskSetoranPage() {
     setError(null)
     setBusy(true)
     try {
-      const row = await createSetoran({
+      const row = await createSubmission({
         data: {
-          santri_id: selected.id,
+          studentId: selected.id,
           surah: surahNo,
-          ayat_dari: awal,
-          surah_sampai: surahSampaiNo,
-          ayat_sampai: akhir,
+          verseFrom: first,
+          surahTo: surahToNo,
+          verseTo: last,
         },
       })
       setSaved(row)
-      setLangkah('sukses')
+      setStep('success')
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Gagal menyimpan setoran.')
     } finally {
@@ -285,13 +285,13 @@ function KioskSetoranPage() {
       </header>
 
       <main className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
-        {langkah === 'pilih' ? (
-          <section aria-labelledby="pilih-nama">
+        {step === 'select' ? (
+          <section aria-labelledby="select-name">
             <p className="text-[10.5px] font-semibold tracking-[0.18em] text-emerald-800 uppercase">
               Langkah 1 dari 2
             </p>
             <h1
-              id="pilih-nama"
+              id="select-name"
               className="mt-1.5 font-serif text-3xl leading-tight font-semibold tracking-[-0.02em] sm:text-4xl"
             >
               Pilih namamu
@@ -309,7 +309,7 @@ function KioskSetoranPage() {
               />
             </div>
 
-            {santri.length === 0 ? (
+            {students.length === 0 ? (
               <div className="mt-5">
                 <EmptyState
                   icon={<UserRound className="h-5 w-5" aria-hidden="true" />}
@@ -328,23 +328,23 @@ function KioskSetoranPage() {
             ) : (
               <>
                 <p className="mt-4 text-[11.5px] text-stone-500" aria-live="polite">
-                  {filtered.length} dari {santri.length} santri aktif
+                  {filtered.length} dari {students.length} santri aktif
                 </p>
                 <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                   {filtered.map((item) => (
                     <li key={item.id}>
                       <button
                         type="button"
-                        onClick={() => void pilihSantri(item)}
+                        onClick={() => void selectStudent(item)}
                         className="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3 text-left shadow-sm transition-colors hover:border-emerald-300 hover:bg-emerald-50/40 focus-visible:ring-2 focus-visible:ring-emerald-600/30 focus-visible:outline-none"
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-[14.5px] font-semibold text-stone-900">
-                            {item.nama}
+                            {item.name}
                           </span>
                           <span className="mt-0.5 block text-[11.5px] text-stone-500">
                             {PROGRAM_LABEL[item.program]}
-                            {item.tahunMasuk ? ` · angkatan ${item.tahunMasuk}` : ''}
+                            {item.entryYear ? ` · angkatan ${item.entryYear}` : ''}
                           </span>
                         </span>
                         <ChevronRight className="h-4 w-4 shrink-0 text-stone-400" aria-hidden="true" />
@@ -357,8 +357,8 @@ function KioskSetoranPage() {
           </section>
         ) : null}
 
-        {langkah === 'isi' && selected ? (
-          <section aria-labelledby="isi-setoran">
+        {step === 'fill' && selected ? (
+          <section aria-labelledby="fill-submission">
             <button
               type="button"
               onClick={reset}
@@ -371,30 +371,30 @@ function KioskSetoranPage() {
             <div className="mt-4 overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50/60">
               <div className="flex items-center gap-3 p-4">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-emerald-700 font-serif text-lg font-semibold text-white">
-                  {selected.nama.slice(0, 1).toUpperCase()}
+                  {selected.name.slice(0, 1).toUpperCase()}
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-[15px] font-semibold text-emerald-950">
-                    {selected.nama}
+                    {selected.name}
                   </span>
                   <span className="block text-[11.5px] text-emerald-900/70">
                     {PROGRAM_LABEL[selected.program]}
-                    {selected.tahunMasuk ? ` · angkatan ${selected.tahunMasuk}` : ''}
+                    {selected.entryYear ? ` · angkatan ${selected.entryYear}` : ''}
                   </span>
                 </span>
               </div>
               <div className="border-t border-emerald-200/70 bg-white/70 px-4 py-2.5 text-[12px] leading-relaxed text-stone-600">
-                {memuat ? (
+                {loading ? (
                   'Memuat setoran sebelumnya…'
                 ) : last ? (
                   <>
                     Setoran sebelumnya:{' '}
                     <span className="font-semibold text-stone-900">
-                      {formatSetoranRange(
+                      {formatSubmissionRange(
                         last.surah,
-                        last.ayatDari,
-                        last.surahSampai,
-                        last.ayatSampai,
+                        last.verseFrom,
+                        last.surahTo,
+                        last.verseTo,
                       )}
                     </span>
                   </>
@@ -408,7 +408,7 @@ function KioskSetoranPage() {
               Langkah 2 dari 2
             </p>
             <h1
-              id="isi-setoran"
+              id="fill-submission"
               className="mt-1.5 font-serif text-2xl leading-tight font-semibold tracking-[-0.02em] sm:text-3xl"
             >
               Setoran hari ini
@@ -421,9 +421,9 @@ function KioskSetoranPage() {
               onSubmit={handleSubmit}
               className="mt-4 space-y-4 rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-6"
             >
-              {catatan ? (
+              {notice ? (
                 <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12.5px] leading-relaxed text-amber-900">
-                  {catatan}
+                  {notice}
                 </p>
               ) : null}
 
@@ -431,12 +431,12 @@ function KioskSetoranPage() {
                 <Field label="Juz" htmlFor="juz" hint={juzHint}>
                   <Select
                     id="juz"
-                    value={juzDipilih ? String(juzDipilih.no) : ''}
-                    options={OPSI_JUZ}
-                    onChange={pilihJuz}
+                    value={selectedJuz ? String(selectedJuz.no) : ''}
+                    options={JUZ_OPTIONS}
+                    onChange={selectJuz}
                     placeholder="Pilih juz"
                     aria-label="Juz"
-                    disabled={memuat}
+                    disabled={loading}
                   />
                 </Field>
               </div>
@@ -446,29 +446,29 @@ function KioskSetoranPage() {
                   <Field
                     label="Dari surah"
                     htmlFor="surah"
-                    hint={surahDipilih ? `${surahDipilih.ayat} ayat.` : 'Pilih surah awal.'}
+                    hint={selectedSurah ? `${selectedSurah.verses} ayat.` : 'Pilih surah awal.'}
                   >
                     <Select
                       id="surah"
                       value={surah}
-                      options={OPSI_SURAH}
-                      onChange={pilihSurahAwal}
+                      options={SURAH_OPTIONS}
+                      onChange={selectStartSurah}
                       placeholder="Pilih surah"
                       aria-label="Dari surah"
-                      disabled={memuat}
+                      disabled={loading}
                     />
                   </Field>
 
-                  <Field label="Dari ayat" htmlFor="ayat_dari">
+                  <Field label="Dari ayat" htmlFor="verse_from">
                     <Input
-                      id="ayat_dari"
-                      value={ayatDari}
-                      onChange={(event) => ubahAyatDari(event.target.value)}
+                      id="verse_from"
+                      value={verseFrom}
+                      onChange={(event) => changeVerseFrom(event.target.value)}
                       inputMode="numeric"
                       autoComplete="off"
                       placeholder="1"
                       className="text-center tabular-nums"
-                      disabled={memuat}
+                      disabled={loading}
                     />
                   </Field>
                 </div>
@@ -476,32 +476,32 @@ function KioskSetoranPage() {
                 <div className="grid grid-cols-[minmax(0,1fr)_5.5rem] items-start gap-3">
                   <Field
                     label="Sampai surah"
-                    htmlFor="surah_sampai"
+                    htmlFor="surah_to"
                     hint={
-                      surahAkhirDipilih ? `${surahAkhirDipilih.ayat} ayat.` : 'Pilih surah akhir.'
+                      selectedSurahTo ? `${selectedSurahTo.verses} ayat.` : 'Pilih surah akhir.'
                     }
                   >
                     <Select
-                      id="surah_sampai"
-                      value={surahSampai}
-                      options={opsiSurahAkhir}
-                      onChange={pilihSurahAkhir}
+                      id="surah_to"
+                      value={surahTo}
+                      options={surahToOptions}
+                      onChange={selectEndSurah}
                       placeholder="Pilih surah"
                       aria-label="Sampai surah"
-                      disabled={memuat || !surah}
+                      disabled={loading || !surah}
                     />
                   </Field>
 
-                  <Field label="Sampai ayat" htmlFor="ayat_sampai">
+                  <Field label="Sampai ayat" htmlFor="verse_to">
                     <Input
-                      id="ayat_sampai"
-                      value={ayatSampai}
-                      onChange={(event) => ubahAyatSampai(event.target.value)}
+                      id="verse_to"
+                      value={verseTo}
+                      onChange={(event) => changeVerseTo(event.target.value)}
                       inputMode="numeric"
                       autoComplete="off"
                       placeholder="2"
                       className="text-center tabular-nums"
-                      disabled={memuat}
+                      disabled={loading}
                     />
                   </Field>
                 </div>
@@ -516,20 +516,20 @@ function KioskSetoranPage() {
                 </p>
               ) : null}
 
-              <Button type="submit" size="lg" block disabled={busy || memuat}>
+              <Button type="submit" size="lg" block disabled={busy || loading}>
                 {busy ? 'Menyimpan…' : 'Simpan setoran'}
               </Button>
             </form>
           </section>
         ) : null}
 
-        {langkah === 'sukses' && saved ? (
-          <section aria-labelledby="setoran-sukses" className="mx-auto max-w-xl py-6 text-center">
+        {step === 'success' && saved ? (
+          <section aria-labelledby="submission-success" className="mx-auto max-w-xl py-6 text-center">
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-700">
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
             </span>
             <h1
-              id="setoran-sukses"
+              id="submission-success"
               className="mt-4 font-serif text-3xl font-semibold tracking-[-0.02em]"
             >
               Setoran tersimpan
@@ -541,16 +541,16 @@ function KioskSetoranPage() {
             <dl className="mt-6 space-y-3 rounded-2xl border border-line bg-white p-5 text-left text-sm shadow-sm">
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-stone-500">Santri</dt>
-                <dd className="text-right font-semibold text-stone-900">{saved.santriNama}</dd>
+                <dd className="text-right font-semibold text-stone-900">{saved.studentName}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-stone-500">Setoran</dt>
                 <dd className="text-right font-semibold text-stone-900">
-                  {formatSetoranRange(
+                  {formatSubmissionRange(
                     saved.surah,
-                    saved.ayatDari,
-                    saved.surahSampai,
-                    saved.ayatSampai,
+                    saved.verseFrom,
+                    saved.surahTo,
+                    saved.verseTo,
                   )}
                 </dd>
               </div>

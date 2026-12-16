@@ -18,8 +18,8 @@ CMS. Project lain di CMS tidak berubah.
 ```mermaid
 flowchart TB
   B["Browser<br/>publik + admin"] --> APP["asyaikhoni-app<br/>TanStack Start"]
-  APP --> PG[("Postgres<br/>amalans · kategoris · share_bundles<br/>santris · pendaftaran_santri · pengaturan<br/>setorans · Better Auth")]
-  APP --> UP[("volume uploads<br/>ikon amalan")]
+  APP --> PG[("Postgres<br/>practices · categories · share_bundles<br/>students · student_registrations · settings<br/>submissions · galleries · Better Auth")]
+  APP --> UP[("volume uploads<br/>ikon amalan + foto galeri")]
   APP --> SW["/sw.js<br/>publik + asset saja"]
 ```
 
@@ -32,7 +32,8 @@ memanggil server function, dan server function memakai Drizzle langsung.
 |---|---|---|
 | `/` | prerender | landing statis |
 | `/sejarah` | prerender | konten statis |
-| `/amalan` | SSR | search `q`, `kategori`, `page` |
+| `/galeri` | SSR | galeri foto publik + lightbox |
+| `/amalan` | SSR | search `q`, `category`, `page` |
 | `/amalan/$slug` | SSR | fallback Dexie saat offline |
 | `/amalan/koleksi` | client-only | Dexie, `noindex` |
 | `/amalan/share/$shareId` | SSR | bundle beku, `noindex` |
@@ -41,11 +42,13 @@ memanggil server function, dan server function memakai Drizzle langsung.
 | `/login` | SSR | `noindex`, redirect bila sudah admin |
 | `/admin/*` | SSR | guard `beforeLoad` + `requireAdminSession()` |
 | `/admin/pendaftaran` | SSR | antrean, setujui, tolak pendaftaran |
+| `/admin/galeri` | SSR | kelola foto galeri |
 | `/admin/pengaturan` | SSR | toggle publikasi daftar santri |
 | `/admin/setoran` | SSR | daftar setoran hafalan |
 | `/kiosk/setoran` | SSR | input setoran, admin only |
 | `/api/auth/$` | server route | handler Better Auth |
 | `/api/upload` | server route | admin only, ≤5 MB |
+| `/api/upload-gallery` | server route | admin only, foto galeri + varian |
 | `/uploads/$file` | server route | serve file dengan cache immutable |
 | `/api/health` | server route | health check Docker/nginx |
 | `/sitemap.xml` | server route | slug diambil dari DB |
@@ -54,13 +57,14 @@ memanggil server function, dan server function memakai Drizzle langsung.
 
 | Modul | Fungsi | Akses |
 |---|---|---|
-| `server/santri.ts` | `listSantri`, `createSantri`, `updateSantri`, `deleteSantri` | admin |
-| `server/santri-publik.ts` | `listSantriPublik`, `getSantriPublikDetail` | publik, hanya saat pengaturan aktif |
-| `server/pengaturan.ts` | `getPengaturanAdmin`, `setSantriPublik` | admin |
-| `server/pendaftaran.ts` | `submitPendaftaran`, `listPendaftaran`, `countPendaftaranBaru`, `approvePendaftaran`, `rejectPendaftaran` | publik / admin |
-| `server/setoran.ts` | `listSantriKiosk`, `getSetoranTerakhir`, `createSetoran`, `listSetoran`, `deleteSetoran` | admin |
-| `server/amalan.ts` | `listAmalan`, `getAmalanBySlug`, `listAmalanAdmin`, `saveAmalan`, `deleteAmalan` | publik / admin |
-| `server/kategori.ts` | `listKategori`, `saveKategori`, `deleteKategori` | publik / admin |
+| `server/student.ts` | `listStudents`, `createStudent`, `updateStudent`, `deleteStudent` | admin |
+| `server/public-students.ts` | `listPublicStudents`, `getPublicStudentDetail` | publik, hanya saat pengaturan aktif |
+| `server/settings.ts` | `getAdminSettings`, `setPublicStudents` | admin |
+| `server/registration.ts` | `submitRegistration`, `listRegistrations`, `countPendingRegistrations`, `approveRegistration`, `rejectRegistration` | publik / admin |
+| `server/submission.ts` | `listKioskStudents`, `getLastSubmission`, `createSubmission`, `listSubmissions`, `deleteSubmission` | admin |
+| `server/practice.ts` | `listPractices`, `getPracticeBySlug`, `getPracticeById`, `listAdminPractices`, `savePractice`, `deletePractice` | publik / admin |
+| `server/category.ts` | `listCategories`, `saveCategory`, `deleteCategory` | publik / admin |
+| `server/gallery.ts` | `listPublicGalleries`, `listAdminGalleries`, `saveGallery`, `deleteGallery`, `moveGallery` | publik / admin |
 | `server/share.ts` | `createShare`, `getShare` | publik + rate limit |
 | `server/auth-fns.ts` | `getSession` | dipakai guard route |
 
@@ -71,13 +75,14 @@ Aturan: setiap fungsi yang menyentuh data admin memanggil
 
 | Tabel | Kolom penting |
 |---|---|
-| `amalans` | `id`, `judul`, `slug` unik, `ringkasan`, `kategori`, `kategori_ids` jsonb, `ikon_url`, `urutan`, `aktif`, `content_version`, `lyrics` jsonb, `deleted_at` |
-| `kategoris` | `id`, `nama`, `slug` unik, `deskripsi` |
-| `share_bundles` | `id`, `public_share_id` unik (8 char), `title`, `items` jsonb (lirik dibekukan) |
-| `santris` | `id`, `program` (pptq/tpq), `nama`, `nik` unik nullable, lahir, orang tua, `no_hp`, `tahun_masuk`, `aktif`, `sembunyikan_publik`, `catatan`, `deleted_at` |
-| `pendaftaran_santri` | `id`, `kode` unik, `program`, data calon, `status` (baru/disetujui/ditolak), `santri_id`, `catatan_admin`, `reviewed_by`, `reviewed_at` |
-| `pengaturan` | `key` primer, `value` jsonb, `updated_at` |
-| `setorans` | `id`, `santri_id`, `surah`/`surah_sampai`, `surah_nama`/`surah_sampai_nama`, `ayat_dari`/`ayat_sampai`, `dicatat_oleh`, `created_at` |
+| `practices` | `id`, `title`, `slug` unik, `summary`, `category`, `category_ids` jsonb, `icon_url`, `sort_order`, `active`, `content_version`, `lyrics` jsonb, `deleted_at` |
+| `categories` | `id`, `name`, `slug` unik, `description` |
+| `share_bundles` | `id`, `public_share_id` unik (8 char), `title`, `items` jsonb (lirik dibekukan, key `practice_id`) |
+| `students` | `id`, `program` (pptq/tpq), `name`, `nik` unik nullable, `birth_place`, `birth_date`, `gender` (M/F), orang tua, `phone`, `entry_year`, `active`, `hide_from_public`, `notes`, `deleted_at` |
+| `student_registrations` | `id`, `code` unik, `program`, data calon, `status` (pending/approved/rejected), `student_id`, `admin_notes`, `reviewed_by`, `reviewed_at` |
+| `settings` | `key` primer (`public_students`), `value` jsonb, `updated_at` |
+| `submissions` | `id`, `student_id`, `surah`/`surah_to`, `surah_name`/`surah_to_name`, `verse_from`/`verse_to`, `recorded_by`, `created_at` |
+| `galleries` | `id`, `caption`, `category` (Building/Facility/Activity/Detail), `alt`, `width`, `height`, `variants` jsonb (`{width, avif, webp}`), `sort_order`, `visible`, `show_on_home` |
 | `user/session/account/verification` | dibuat Better Auth CLI |
 
 Lirik disimpan sebagai JSONB (`{arab, latin}`), bukan tabel baris, karena
@@ -94,9 +99,11 @@ selalu dibaca utuh per amalan dan ikut dibekukan di share bundle.
 ## Offline & PWA
 
 - Dexie `AsyaikhoniOfflineDB` v1: `saved_amalan` (compound `[amalan_id+folder_id]`),
-  `folders` (nesting `parent_id`).
+  `folders` (nesting `parent_id`). Nama store/field sengaja dipertahankan agar
+  koleksi offline pengguna lama tidak hilang.
 - `/amalan/$slug` menangkap kegagalan loader lalu membaca Dexie berdasarkan slug.
-- Share saat offline membuat bundle di `localStorage` (`share_bundle:<id>`).
+- Share saat offline membuat bundle di `localStorage` (`share_bundle:<id>`);
+  pembaca menerima key lama `amalan_id` maupun baru `practice_id`.
 - Service worker: network-first untuk navigasi, cache-first untuk asset;
   `/admin`, `/login`, `/daftar`, `/santri`, `/kiosk`, `/api`, `/uploads`
   dikecualikan agar PII tidak tersimpan.
@@ -112,13 +119,13 @@ selalu dibaca utuh per amalan dan ikut dibekukan di share bundle.
 
 ## Konvensi
 
-- Nama field mengikuti bahasa data lama (`judul`, `nik`, `no_hp`) agar impor
-  tidak perlu pemetaan; permukaan React memakai camelCase.
+- Identifier kode, tabel, kolom, tipe, dan server function berbahasa Inggris.
+  URL, teks UI, pesan error, dan istilah Al-Qur'an tetap Indonesia.
 - Error server function = `Error` dengan pesan Indonesia yang aman ditampilkan.
-- NIK/HP dinormalisasi di `lib/santri-validation.ts` dan diuji Vitest.
+- NIK/HP dinormalisasi di `lib/student-validation.ts` dan diuji Vitest.
 - Soft delete untuk amalan dan santri; kategori dihapus permanen dan ditolak
   bila masih dipakai.
-- Upload ikon disimpan di volume (`UPLOAD_DIR`), bukan database.
+- Upload ikon dan foto galeri disimpan di volume (`UPLOAD_DIR`), bukan database.
 
 ## Deploy
 

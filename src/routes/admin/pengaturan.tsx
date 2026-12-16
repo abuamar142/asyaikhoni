@@ -4,28 +4,28 @@ import { useEffect, useState } from 'react'
 
 import { PageHeader, Panel, Switch } from '@/components/admin/kit'
 import { useToast } from '@/components/providers'
-import { getPengaturanAdmin, setSantriPublik } from '@/server/pengaturan'
+import { getAdminSettings, setPublicStudents } from '@/server/settings'
 
 export const Route = createFileRoute('/admin/pengaturan')({
-  loader: async () => getPengaturanAdmin(),
-  component: PengaturanPage,
+  loader: async () => getAdminSettings(),
+  component: SettingsPage,
 })
 
-function PengaturanPage() {
-  const { santriPublik } = Route.useLoaderData()
+function SettingsPage() {
+  const { publicStudents } = Route.useLoaderData()
   const router = useRouter()
   const { push } = useToast()
-  const [enabled, setEnabled] = useState(santriPublik)
+  const [enabled, setEnabled] = useState(publicStudents)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    setEnabled(santriPublik)
-  }, [santriPublik])
+    setEnabled(publicStudents)
+  }, [publicStudents])
 
   async function handleToggle(next: boolean) {
     setBusy(true)
     try {
-      await setSantriPublik({ data: { enabled: next } })
+      await setPublicStudents({ data: { enabled: next } })
       setEnabled(next)
       push(
         next ? 'Daftar santri publik diaktifkan' : 'Daftar santri publik dimatikan',
@@ -55,7 +55,7 @@ function PengaturanPage() {
         </div>
         <div className="space-y-4 px-5 py-5">
           <Switch
-            id="santri-publik"
+            id="public-students"
             checked={enabled}
             disabled={busy}
             onChange={handleToggle}

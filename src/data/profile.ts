@@ -1,4 +1,4 @@
-export const pondok = {
+export const profile = {
   name: "Pondok Pesantren Tahfidzul Qur'an Asy-Syaikhoni",
   shortName: 'PPTQ Asy-Syaikhoni',
   tagline: "Mencetak Generasi Qur'ani yang Berakhlak Mulia",

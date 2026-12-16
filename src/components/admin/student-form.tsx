@@ -3,58 +3,58 @@ import { useState } from 'react'
 import { useToast } from '@/components/providers'
 import { FormSection, Switch } from '@/components/admin/kit'
 import { Button, DatePicker, Field, Input, Select, Textarea } from '@/components/ui'
-import type { Gender, Program, Santri } from '@/lib/types'
-import { createSantri, updateSantri } from '@/server/santri'
+import type { Gender, Program, Student } from '@/lib/types'
+import { createStudent, updateStudent } from '@/server/student'
 
 type FormState = {
   program: Program
-  nama: string
+  name: string
   nik: string
-  tempat_lahir: string
-  tanggal_lahir: string
-  jenis_kelamin: '' | Gender
-  ayah_nama: string
-  ayah_status: string
-  ibu_nama: string
-  ibu_status: string
-  no_hp: string
-  tahun_masuk: string
-  aktif: boolean
-  sembunyikan_publik: boolean
-  catatan: string
+  birthPlace: string
+  birthDate: string
+  gender: '' | Gender
+  fatherName: string
+  fatherStatus: string
+  motherName: string
+  motherStatus: string
+  phone: string
+  entryYear: string
+  active: boolean
+  hideFromPublic: boolean
+  notes: string
 }
 
-function initialState(santri: Santri | null): FormState {
+function initialState(student: Student | null): FormState {
   return {
-    program: santri?.program ?? 'pptq',
-    nama: santri?.nama ?? '',
-    nik: santri?.nik ?? '',
-    tempat_lahir: santri?.tempatLahir ?? '',
-    tanggal_lahir: santri?.tanggalLahir ?? '',
-    jenis_kelamin: santri?.jenisKelamin ?? '',
-    ayah_nama: santri?.ayahNama ?? '',
-    ayah_status: santri?.ayahStatus || 'kepala_keluarga',
-    ibu_nama: santri?.ibuNama ?? '',
-    ibu_status: santri?.ibuStatus || 'istri',
-    no_hp: santri?.noHp ?? '',
-    tahun_masuk: santri?.tahunMasuk != null ? String(santri.tahunMasuk) : '',
-    aktif: santri?.aktif ?? true,
-    sembunyikan_publik: santri?.sembunyikanPublik ?? false,
-    catatan: santri?.catatan ?? '',
+    program: student?.program ?? 'pptq',
+    name: student?.name ?? '',
+    nik: student?.nik ?? '',
+    birthPlace: student?.birthPlace ?? '',
+    birthDate: student?.birthDate ?? '',
+    gender: student?.gender ?? '',
+    fatherName: student?.fatherName ?? '',
+    fatherStatus: student?.fatherStatus || 'kepala_keluarga',
+    motherName: student?.motherName ?? '',
+    motherStatus: student?.motherStatus || 'istri',
+    phone: student?.phone ?? '',
+    entryYear: student?.entryYear != null ? String(student.entryYear) : '',
+    active: student?.active ?? true,
+    hideFromPublic: student?.hideFromPublic ?? false,
+    notes: student?.notes ?? '',
   }
 }
 
-export function SantriForm({
-  santri,
+export function StudentForm({
+  student,
   onDone,
   onCancel,
 }: {
-  santri: Santri | null
+  student: Student | null
   onDone: () => void
   onCancel: () => void
 }) {
   const { push } = useToast()
-  const [values, setValues] = useState<FormState>(() => initialState(santri))
+  const [values, setValues] = useState<FormState>(() => initialState(student))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -64,7 +64,7 @@ export function SantriForm({
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
-    if (!values.nama.trim()) {
+    if (!values.name.trim()) {
       setError('Nama lengkap wajib diisi.')
       return
     }
@@ -73,27 +73,27 @@ export function SantriForm({
     try {
       const payload = {
         program: values.program,
-        nama: values.nama,
+        name: values.name,
         nik: values.nik || undefined,
-        tempat_lahir: values.tempat_lahir,
-        tanggal_lahir: values.tanggal_lahir || undefined,
-        jenis_kelamin: values.jenis_kelamin || null,
-        ayah_nama: values.ayah_nama,
-        ayah_status: values.ayah_status,
-        ibu_nama: values.ibu_nama,
-        ibu_status: values.ibu_status,
-        no_hp: values.no_hp,
-        tahun_masuk: values.tahun_masuk ? Number(values.tahun_masuk) : null,
-        aktif: values.aktif,
-        sembunyikan_publik: values.sembunyikan_publik,
-        catatan: values.catatan,
+        birthPlace: values.birthPlace,
+        birthDate: values.birthDate || undefined,
+        gender: values.gender || null,
+        fatherName: values.fatherName,
+        fatherStatus: values.fatherStatus,
+        motherName: values.motherName,
+        motherStatus: values.motherStatus,
+        phone: values.phone,
+        entryYear: values.entryYear ? Number(values.entryYear) : null,
+        active: values.active,
+        hideFromPublic: values.hideFromPublic,
+        notes: values.notes,
       }
 
-      if (santri) {
-        await updateSantri({ data: { id: santri.id, ...payload } })
+      if (student) {
+        await updateStudent({ data: { id: student.id, ...payload } })
         push('Data santri diperbarui', 'success')
       } else {
-        await createSantri({ data: payload })
+        await createStudent({ data: payload })
         push('Santri ditambahkan', 'success')
       }
       onDone()
@@ -120,11 +120,11 @@ export function SantriForm({
               ]}
             />
           </Field>
-          <Field label="Status" htmlFor="aktif">
+          <Field label="Status" htmlFor="active">
             <Select
-              id="aktif"
-              value={values.aktif ? 'true' : 'false'}
-              onChange={(next) => set('aktif', next === 'true')}
+              id="active"
+              value={values.active ? 'true' : 'false'}
+              onChange={(next) => set('active', next === 'true')}
               options={[
                 { value: 'true', label: 'Aktif' },
                 { value: 'false', label: 'Tidak aktif / alumni' },
@@ -134,11 +134,11 @@ export function SantriForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Nama lengkap" htmlFor="nama">
+          <Field label="Nama lengkap" htmlFor="name">
             <Input
-              id="nama"
-              value={values.nama}
-              onChange={(event) => set('nama', event.target.value)}
+              id="name"
+              value={values.name}
+              onChange={(event) => set('name', event.target.value)}
               required
             />
           </Field>
@@ -154,30 +154,30 @@ export function SantriForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Tempat lahir" htmlFor="tempat_lahir">
+          <Field label="Tempat lahir" htmlFor="birth_place">
             <Input
-              id="tempat_lahir"
-              value={values.tempat_lahir}
-              onChange={(event) => set('tempat_lahir', event.target.value)}
+              id="birth_place"
+              value={values.birthPlace}
+              onChange={(event) => set('birthPlace', event.target.value)}
             />
           </Field>
-          <Field label="Tanggal lahir" htmlFor="tanggal_lahir">
+          <Field label="Tanggal lahir" htmlFor="birth_date">
             <DatePicker
-              id="tanggal_lahir"
-              value={values.tanggal_lahir}
-              onChange={(next) => set('tanggal_lahir', next)}
+              id="birth_date"
+              value={values.birthDate}
+              onChange={(next) => set('birthDate', next)}
               defaultMonth={`${new Date().getFullYear() - 15}-01-01`}
             />
           </Field>
-          <Field label="Jenis kelamin" htmlFor="jenis_kelamin">
+          <Field label="Jenis kelamin" htmlFor="gender">
             <Select
-              id="jenis_kelamin"
-              value={values.jenis_kelamin}
-              onChange={(next) => set('jenis_kelamin', next as FormState['jenis_kelamin'])}
+              id="gender"
+              value={values.gender}
+              onChange={(next) => set('gender', next as FormState['gender'])}
               options={[
                 { value: '', label: 'Belum diisi' },
-                { value: 'L', label: 'Laki-laki' },
-                { value: 'P', label: 'Perempuan' },
+                { value: 'M', label: 'Laki-laki' },
+                { value: 'F', label: 'Perempuan' },
               ]}
             />
           </Field>
@@ -187,18 +187,18 @@ export function SantriForm({
 
       <FormSection title="Orang tua" description="Wali dan statusnya.">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Nama ayah" htmlFor="ayah_nama">
+          <Field label="Nama ayah" htmlFor="father_name">
             <Input
-              id="ayah_nama"
-              value={values.ayah_nama}
-              onChange={(event) => set('ayah_nama', event.target.value)}
+              id="father_name"
+              value={values.fatherName}
+              onChange={(event) => set('fatherName', event.target.value)}
             />
           </Field>
-          <Field label="Status ayah" htmlFor="ayah_status">
+          <Field label="Status ayah" htmlFor="father_status">
             <Select
-              id="ayah_status"
-              value={values.ayah_status}
-              onChange={(next) => set('ayah_status', next)}
+              id="father_status"
+              value={values.fatherStatus}
+              onChange={(next) => set('fatherStatus', next)}
               options={[
                 { value: 'kepala_keluarga', label: 'Kepala keluarga' },
                 { value: 'istri', label: 'Istri' },
@@ -207,18 +207,18 @@ export function SantriForm({
               ]}
             />
           </Field>
-          <Field label="Nama ibu" htmlFor="ibu_nama">
+          <Field label="Nama ibu" htmlFor="mother_name">
             <Input
-              id="ibu_nama"
-              value={values.ibu_nama}
-              onChange={(event) => set('ibu_nama', event.target.value)}
+              id="mother_name"
+              value={values.motherName}
+              onChange={(event) => set('motherName', event.target.value)}
             />
           </Field>
-          <Field label="Status ibu" htmlFor="ibu_status">
+          <Field label="Status ibu" htmlFor="mother_status">
             <Select
-              id="ibu_status"
-              value={values.ibu_status}
-              onChange={(next) => set('ibu_status', next)}
+              id="mother_status"
+              value={values.motherStatus}
+              onChange={(next) => set('motherStatus', next)}
               options={[
                 { value: 'istri', label: 'Istri' },
                 { value: 'kepala_keluarga', label: 'Kepala keluarga' },
@@ -232,34 +232,34 @@ export function SantriForm({
 
       <FormSection title="Administrasi" description="Kontak dan masa belajar.">
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="No. HP" htmlFor="no_hp" hint="Ditampilkan sebagai 08xx-xxxx-xxxx.">
+          <Field label="No. HP" htmlFor="phone" hint="Ditampilkan sebagai 08xx-xxxx-xxxx.">
             <Input
-              id="no_hp"
+              id="phone"
               inputMode="tel"
-              value={values.no_hp}
-              onChange={(event) => set('no_hp', event.target.value)}
+              value={values.phone}
+              onChange={(event) => set('phone', event.target.value)}
               placeholder="0812-3456-7890"
             />
           </Field>
-          <Field label="Mulai mondok / belajar" htmlFor="tahun_masuk">
+          <Field label="Mulai mondok / belajar" htmlFor="entry_year">
             <Input
-              id="tahun_masuk"
+              id="entry_year"
               type="number"
               min={1990}
               max={2100}
-              value={values.tahun_masuk}
-              onChange={(event) => set('tahun_masuk', event.target.value)}
+              value={values.entryYear}
+              onChange={(event) => set('entryYear', event.target.value)}
               placeholder="2023"
             />
           </Field>
         </div>
 
-        <Field label="Catatan" htmlFor="catatan">
+        <Field label="Catatan" htmlFor="notes">
           <Textarea
-            id="catatan"
+            id="notes"
             rows={3}
-            value={values.catatan}
-            onChange={(event) => set('catatan', event.target.value)}
+            value={values.notes}
+            onChange={(event) => set('notes', event.target.value)}
             placeholder="Data yang masih perlu dikonfirmasi, dsb."
           />
         </Field>
@@ -267,9 +267,9 @@ export function SantriForm({
 
       <FormSection title="Publikasi" description="Atur tampilnya santri di daftar publik.">
         <Switch
-          id="sembunyikan_publik"
-          checked={values.sembunyikan_publik}
-          onChange={(next) => set('sembunyikan_publik', next)}
+          id="hide_from_public"
+          checked={values.hideFromPublic}
+          onChange={(next) => set('hideFromPublic', next)}
           label="Sembunyikan dari daftar publik"
           description="Aktifkan bila nama santri ini tidak boleh muncul di halaman daftar santri publik. Data di panel admin tidak berubah."
         />
@@ -284,7 +284,7 @@ export function SantriForm({
           Batal
         </Button>
         <Button type="submit" disabled={busy}>
-          {busy ? 'Menyimpan…' : santri ? 'Simpan perubahan' : 'Tambah santri'}
+          {busy ? 'Menyimpan…' : student ? 'Simpan perubahan' : 'Tambah santri'}
         </Button>
       </div>
     </form>

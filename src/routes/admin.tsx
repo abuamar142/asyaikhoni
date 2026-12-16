@@ -25,7 +25,7 @@ import { useEffect, useState } from 'react'
 import { useToast } from '@/components/providers'
 import { authClient } from '@/lib/auth-client'
 import { getSession } from '@/server/auth-fns'
-import { countPendaftaranBaru } from '@/server/pendaftaran'
+import { countPendingRegistrations } from '@/server/registration'
 import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/admin')({
@@ -37,8 +37,8 @@ export const Route = createFileRoute('/admin')({
     return { session }
   },
   loader: async () => {
-    const { count } = await countPendaftaranBaru()
-    return { pendaftaranBaru: count }
+    const { count } = await countPendingRegistrations()
+    return { pendingRegistrations: count }
   },
   head: () => ({
     meta: [
@@ -213,7 +213,7 @@ function Brand({ compact }: { compact?: boolean }) {
 
 function AdminLayout() {
   const context = Route.useRouteContext()
-  const { pendaftaranBaru } = Route.useLoaderData()
+  const { pendingRegistrations } = Route.useLoaderData()
   const navigate = useNavigate()
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const { push, clear } = useToast()
@@ -257,7 +257,7 @@ function AdminLayout() {
   return (
     <div className="min-h-dvh bg-admin">
       <a
-        href="#konten-admin"
+        href="#admin-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-emerald-800 focus:shadow-lg"
       >
         Lewati ke konten
@@ -265,7 +265,7 @@ function AdminLayout() {
 
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col bg-ink lg:flex">
         <Brand />
-        <NavList pathname={pathname} pending={pendaftaranBaru} />
+        <NavList pathname={pathname} pending={pendingRegistrations} />
         <SidebarFooter email={email} onLogout={handleLogout} />
       </aside>
 
@@ -309,7 +309,7 @@ function AdminLayout() {
             </div>
             <NavList
               pathname={pathname}
-              pending={pendaftaranBaru}
+              pending={pendingRegistrations}
               onNavigate={() => setNavOpen(false)}
             />
             <SidebarFooter
@@ -321,7 +321,7 @@ function AdminLayout() {
         </div>
       ) : null}
 
-      <main id="konten-admin" tabIndex={-1} className="outline-none lg:pl-[264px]">
+      <main id="admin-content" tabIndex={-1} className="outline-none lg:pl-[264px]">
         <div className="mx-auto w-full max-w-[1120px] px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
           <Outlet />
         </div>

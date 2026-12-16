@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { MessageCircle, Phone } from 'lucide-react'
 
-import { DaftarForm } from '@/components/pendaftaran/daftar-form'
+import { RegistrationForm } from '@/components/registration/registration-form'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { pondok } from '@/data/pondok'
+import { profile } from '@/data/profile'
 
 const STEPS = [
   'Isi form dengan data calon santri sesuai akta atau kartu keluarga.',
@@ -28,10 +28,10 @@ export const Route = createFileRoute('/daftar')({
     ],
     links: [{ rel: 'canonical', href: 'https://asyaikhoni.abuamar.online/daftar' }],
   }),
-  component: DaftarPage,
+  component: RegistrationPage,
 })
 
-function DaftarPage() {
+function RegistrationPage() {
   return (
     <div className="min-h-dvh bg-paper">
       <SiteHeader />
@@ -54,7 +54,7 @@ function DaftarPage() {
 
         <section className="bg-paper">
           <div className="mx-auto grid max-w-[1080px] gap-6 px-5 py-10 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:py-14">
-            <DaftarForm />
+            <RegistrationForm />
 
             <aside className="space-y-4">
               <div className="rounded-2xl border border-line bg-white p-5 shadow-sm">
@@ -83,7 +83,7 @@ function DaftarPage() {
                 </p>
                 <div className="mt-4 space-y-2">
                   <a
-                    href={pondok.social.whatsapp}
+                    href={profile.social.whatsapp}
                     target="_blank"
                     rel="noreferrer"
                     className="flex h-10 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
@@ -92,11 +92,11 @@ function DaftarPage() {
                     WhatsApp pengurus
                   </a>
                   <a
-                    href={`tel:${pondok.contact.phone.replace(/\D/g, '')}`}
+                    href={`tel:${profile.contact.phone.replace(/\D/g, '')}`}
                     className="flex h-10 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-stone-700 transition-colors hover:border-emerald-200 hover:bg-emerald-50"
                   >
                     <Phone className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                    {pondok.contact.phone}
+                    {profile.contact.phone}
                   </a>
                 </div>
               </div>

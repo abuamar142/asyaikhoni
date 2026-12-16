@@ -6,24 +6,24 @@ import {
   FacilitiesSection,
   GalleryTeaser,
   Hero,
+  HistoryTeaser,
   ProgramsSection,
-  SejarahTeaser,
   TestimonialsSection,
 } from '@/components/landing'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { pondok } from '@/data/pondok'
-import type { GaleriFoto } from '@/lib/types'
-import { listGaleriPublik } from '@/server/galeri'
+import { profile } from '@/data/profile'
+import type { GalleryPhoto } from '@/lib/types'
+import { listPublicGalleries } from '@/server/gallery'
 
 export const Route = createFileRoute('/')({
-  loader: async () => ({ fotos: await listGaleriPublik() }),
+  loader: async () => ({ photos: await listPublicGalleries() }),
   head: () => ({
     meta: [
-      { title: `${pondok.shortName} | Pondok Pesantren Tahfidzul Qur'an` },
-      { name: 'description', content: pondok.description },
-      { property: 'og:title', content: pondok.shortName },
-      { property: 'og:description', content: pondok.tagline },
+      { title: `${profile.shortName} | Pondok Pesantren Tahfidzul Qur'an` },
+      { name: 'description', content: profile.description },
+      { property: 'og:title', content: profile.shortName },
+      { property: 'og:description', content: profile.tagline },
       { property: 'og:url', content: 'https://asyaikhoni.abuamar.online/' },
     ],
     links: [{ rel: 'canonical', href: 'https://asyaikhoni.abuamar.online/' }],
@@ -32,23 +32,23 @@ export const Route = createFileRoute('/')({
 })
 
 function HomePage() {
-  const { fotos } = Route.useLoaderData()
-  const hero = fotos.find((foto) => foto.id === 'gedung-pondok') ?? fotos[0]
+  const { photos } = Route.useLoaderData()
+  const hero = photos.find((photo) => photo.id === 'gedung-pondok') ?? photos[0]
   const about = ['karpet-mushola', 'mushaf-saku']
-    .map((id) => fotos.find((foto) => foto.id === id))
-    .filter((foto): foto is GaleriFoto => Boolean(foto))
-  const teaser = fotos.filter((foto) => foto.tampilBeranda)
+    .map((id) => photos.find((photo) => photo.id === id))
+    .filter((photo): photo is GalleryPhoto => Boolean(photo))
+  const teaser = photos.filter((photo) => photo.showOnHome)
 
   return (
     <div className="min-h-dvh bg-paper">
       <SiteHeader />
       <main>
-        <Hero foto={hero} />
-        <AboutSection fotos={about} />
+        <Hero photo={hero} />
+        <AboutSection photos={about} />
         <ProgramsSection />
         <FacilitiesSection />
-        <GalleryTeaser fotos={teaser} total={fotos.length} />
-        <SejarahTeaser />
+        <GalleryTeaser photos={teaser} total={photos.length} />
+        <HistoryTeaser />
         <TestimonialsSection />
         <ContactSection />
       </main>

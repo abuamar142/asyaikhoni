@@ -2,35 +2,35 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 
-import { fallbackGaleri, galeriSrcSet } from '@/lib/galeri'
-import type { GaleriFoto } from '@/lib/types'
+import { GALLERY_CATEGORY_LABELS, fallbackGallery, gallerySrcSet } from '@/lib/gallery'
+import type { GalleryPhoto } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
-export function GaleriImage({
-  foto,
+export function GalleryImage({
+  photo,
   sizes,
   className,
   loading = 'lazy',
   fetchPriority,
 }: {
-  foto: GaleriFoto
+  photo: GalleryPhoto
   sizes: string
   className?: string
   loading?: 'eager' | 'lazy'
   fetchPriority?: 'high' | 'low' | 'auto'
 }) {
-  const fallback = fallbackGaleri(foto)
+  const fallback = fallbackGallery(photo)
   if (!fallback) return null
   return (
     <picture>
-      <source type="image/avif" srcSet={galeriSrcSet(foto.varian, 'avif')} sizes={sizes} />
+      <source type="image/avif" srcSet={gallerySrcSet(photo.variants, 'avif')} sizes={sizes} />
       <img
         src={fallback.webp}
-        srcSet={galeriSrcSet(foto.varian, 'webp')}
+        srcSet={gallerySrcSet(photo.variants, 'webp')}
         sizes={sizes}
-        alt={foto.alt}
-        width={foto.width}
-        height={foto.height}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
         loading={loading}
         decoding="async"
         fetchPriority={fetchPriority}
@@ -44,7 +44,7 @@ export function GalleryCollection({
   photos,
   layout = 'full',
 }: {
-  photos: readonly GaleriFoto[]
+  photos: readonly GalleryPhoto[]
   layout?: 'teaser' | 'full'
 }) {
   const [active, setActive] = useState<number | null>(null)
@@ -56,25 +56,25 @@ export function GalleryCollection({
   return (
     <>
       <div className={cn('gap-4', layout === 'teaser' ? 'columns-1 sm:columns-2' : 'columns-1 sm:columns-2 lg:columns-3')}>
-        {photos.map((foto, index) => (
+        {photos.map((photo, index) => (
           <button
-            key={foto.id}
+            key={photo.id}
             type="button"
             onClick={() => setActive(index)}
-            aria-label={`Lihat foto: ${foto.caption}`}
+            aria-label={`Lihat foto: ${photo.caption}`}
             className="group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-line bg-white text-left shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-emerald-600/30 focus-visible:ring-offset-2"
           >
             <span className="block overflow-hidden bg-stone-100">
-              <GaleriImage
-                foto={foto}
+              <GalleryImage
+                photo={photo}
                 sizes={sizes}
                 className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
             </span>
             <span className="flex items-center justify-between gap-3 px-4 py-3">
-              <span className="text-[13px] font-semibold text-stone-800">{foto.caption}</span>
+              <span className="text-[13px] font-semibold text-stone-800">{photo.caption}</span>
               <span className="text-[10px] font-semibold tracking-[0.16em] text-emerald-700 uppercase">
-                {foto.kategori}
+                {GALLERY_CATEGORY_LABELS[photo.category]}
               </span>
             </span>
           </button>
@@ -98,12 +98,12 @@ function GalleryLightbox({
   onClose,
   onStep,
 }: {
-  photos: readonly GaleriFoto[]
+  photos: readonly GalleryPhoto[]
   index: number
   onClose: () => void
   onStep: (step: number) => void
 }) {
-  const foto = photos[index]
+  const photo = photos[index]
   const closeRef = useRef<HTMLButtonElement>(null)
   const previousFocus = useRef<HTMLElement | null>(null)
 
@@ -147,13 +147,13 @@ function GalleryLightbox({
     }
   }
 
-  if (!foto) return null
+  if (!photo) return null
 
   return createPortal(
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Galeri: ${foto.caption}`}
+      aria-label={`Galeri: ${photo.caption}`}
       tabIndex={-1}
       className="fixed inset-0 z-[90] flex flex-col bg-stone-950/95 text-white backdrop-blur-sm outline-none"
       onMouseDown={(event) => {
@@ -163,7 +163,7 @@ function GalleryLightbox({
     >
       <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <p className="text-xs font-semibold tracking-[0.18em] text-white/70 uppercase">
-          {foto.kategori} · {index + 1} / {photos.length}
+          {GALLERY_CATEGORY_LABELS[photo.category]} · {index + 1} / {photos.length}
         </p>
         <button
           ref={closeRef}
@@ -182,8 +182,8 @@ function GalleryLightbox({
           if (event.target === event.currentTarget) onClose()
         }}
       >
-        <GaleriImage
-          foto={foto}
+        <GalleryImage
+          photo={photo}
           sizes="96vw"
           loading="eager"
           className="max-h-[72dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
@@ -211,8 +211,10 @@ function GalleryLightbox({
       </div>
 
       <div aria-live="polite" className="px-4 py-4 text-center sm:px-6 sm:py-5">
-        <p className="font-serif text-lg font-medium">{foto.caption}</p>
-        <p className="mt-1 text-xs text-white/60">Dokumentasi {foto.kategori.toLowerCase()} PPTQ Asy-Syaikhoni</p>
+        <p className="font-serif text-lg font-medium">{photo.caption}</p>
+        <p className="mt-1 text-xs text-white/60">
+          Dokumentasi {GALLERY_CATEGORY_LABELS[photo.category].toLowerCase()} PPTQ Asy-Syaikhoni
+        </p>
       </div>
     </div>,
     document.body,

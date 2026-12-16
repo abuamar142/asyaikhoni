@@ -34,7 +34,7 @@ COPY --from=build /app/drizzle ./drizzle
 # konten sekali jalan). Tidak ada data PII di dalam image: seed/santri.json
 # di-mount dari host saat impor.
 COPY --from=build /app/src ./src
-COPY --from=build /app/seed/amalan.json ./seed/amalan.json
+COPY --from=build /app/seed/practices.json ./seed/practices.json
 COPY --from=build /app/tsconfig.json ./tsconfig.json
 COPY --from=build /app/package.json ./package.json
 RUN mkdir -p /app/uploads

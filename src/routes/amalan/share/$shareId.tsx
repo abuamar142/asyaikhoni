@@ -6,8 +6,8 @@ import { useToast } from '@/components/providers'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { Button, EmptyState } from '@/components/ui'
-import { LyricRowView } from '@/components/amalan/lyric-row'
-import { saveAmalanBatch } from '@/lib/offline/db'
+import { LyricRowView } from '@/components/practice/lyric-row'
+import { savePracticeBatch } from '@/lib/offline/db'
 import { fetchShareBundle } from '@/lib/offline/share'
 import { useReaderSettings } from '@/lib/use-reader-settings'
 
@@ -35,14 +35,14 @@ function SharePage() {
     if (!bundle) return
     setBusy(true)
     try {
-      await saveAmalanBatch(
+      await savePracticeBatch(
         bundle.items.map((item) => ({
           source: {
-            id: item.amalan_id,
-            judul: item.title,
+            id: item.practice_id,
+            title: item.title,
             slug: item.slug,
-            ringkasan: null,
-            content_version: item.version_at_share,
+            summary: null,
+            contentVersion: item.version_at_share,
           },
           lyrics: item.lyrics,
           folderId: 0,

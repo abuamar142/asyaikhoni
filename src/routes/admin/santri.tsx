@@ -3,7 +3,7 @@ import { EyeOff, Pencil, Plus, Search, Trash2, UsersRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { PageHeader, Panel, RowAction, Toolbar } from '@/components/admin/kit'
-import { SantriForm } from '@/components/admin/santri-form'
+import { StudentForm } from '@/components/admin/student-form'
 import { useToast } from '@/components/providers'
 import {
   Badge,
@@ -15,16 +15,16 @@ import {
   Pagination,
   Select,
 } from '@/components/ui'
-import type { Santri } from '@/lib/types'
+import type { Student } from '@/lib/types'
 import { formatDate, formatPhone } from '@/lib/utils'
-import { deleteSantri, listSantri } from '@/server/santri'
+import { deleteStudent, listStudents } from '@/server/student'
 
 const PAGE_SIZE = 25
 
 type Search = {
   q?: string
   program?: 'all' | 'pptq' | 'tpq'
-  aktif?: 'all' | 'true' | 'false'
+  active?: 'all' | 'true' | 'false'
   page?: number
 }
 
@@ -32,7 +32,7 @@ function validateSearch(raw: Record<string, unknown>): Search {
   return {
     q: typeof raw.q === 'string' && raw.q.trim() ? raw.q.trim().slice(0, 120) : undefined,
     program: raw.program === 'pptq' || raw.program === 'tpq' ? raw.program : undefined,
-    aktif: raw.aktif === 'true' || raw.aktif === 'false' ? raw.aktif : undefined,
+    active: raw.active === 'true' || raw.active === 'false' ? raw.active : undefined,
     page:
       typeof raw.page === 'number' && raw.page > 1
         ? Math.max(2, Math.floor(raw.page))
@@ -45,27 +45,27 @@ export const Route = createFileRoute('/admin/santri')({
   loaderDeps: ({ search }) => ({
     q: search.q,
     program: search.program ?? 'all',
-    aktif: search.aktif ?? 'all',
+    active: search.active ?? 'all',
     page: search.page ?? 1,
   }),
   loader: async ({ deps }) => {
     const offset = (deps.page - 1) * PAGE_SIZE
-    return listSantri({
-      data: { q: deps.q, program: deps.program, aktif: deps.aktif, limit: PAGE_SIZE, offset },
+    return listStudents({
+      data: { q: deps.q, program: deps.program, active: deps.active, limit: PAGE_SIZE, offset },
     })
   },
-  component: SantriAdminPage,
+  component: StudentAdminPage,
 })
 
-function SantriAdminPage() {
+function StudentAdminPage() {
   const { items, total, limit, offset } = Route.useLoaderData()
   const search = Route.useSearch()
   const navigate = useNavigate({ from: '/admin/santri' })
   const router = useRouter()
   const { push } = useToast()
   const [query, setQuery] = useState(search.q ?? '')
-  const [editing, setEditing] = useState<Santri | null | undefined>(undefined)
-  const [pendingDelete, setPendingDelete] = useState<Santri | null>(null)
+  const [editing, setEditing] = useState<Student | null | undefined>(undefined)
+  const [pendingDelete, setPendingDelete] = useState<Student | null>(null)
   const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
@@ -83,7 +83,7 @@ function SantriAdminPage() {
     return () => window.clearTimeout(timer)
   }, [query, search.q, navigate])
 
-  const filtered = Boolean(search.q || search.program || search.aktif)
+  const filtered = Boolean(search.q || search.program || search.active)
 
   function resetFilters() {
     setQuery('')
@@ -97,7 +97,7 @@ function SantriAdminPage() {
     if (!pendingDelete) return
     setDeleting(true)
     try {
-      await deleteSantri({ data: { id: pendingDelete.id } })
+      await deleteStudent({ data: { id: pendingDelete.id } })
       push('Santri dihapus (soft delete)', 'success')
       setPendingDelete(null)
       await router.invalidate()
@@ -161,12 +161,12 @@ function SantriAdminPage() {
             ]}
           />
           <Select
-            value={search.aktif ?? 'all'}
+            value={search.active ?? 'all'}
             onChange={(next) =>
               void navigate({
                 search: (prev) => ({
                   ...prev,
-                  aktif: next as Search['aktif'],
+                  active: next as Search['active'],
                   page: undefined,
                 }),
                 replace: true,
@@ -249,67 +249,67 @@ function SantriAdminPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100">
-                {items.map((santri) => (
+                {items.map((student) => (
                   <tr
-                    key={santri.id}
+                    key={student.id}
                     className="align-top transition-colors hover:bg-admin-head/70"
                   >
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-stone-800">{santri.nama}</p>
-                      {santri.sembunyikanPublik ? (
+                      <p className="font-semibold text-stone-800">{student.name}</p>
+                      {student.hideFromPublic ? (
                         <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-stone-500">
                           <EyeOff className="h-3 w-3" aria-hidden="true" />
                           Disembunyikan dari publik
                         </p>
                       ) : null}
-                      {santri.catatan ? (
+                      {student.notes ? (
                         <p className="mt-0.5 max-w-[24ch] text-[11px] leading-relaxed text-amber-700">
-                          {santri.catatan}
+                          {student.notes}
                         </p>
                       ) : null}
                     </td>
                     <td className="px-4 py-3">
-                      <Badge tone={santri.program === 'pptq' ? 'brand' : 'neutral'}>
-                        {santri.program.toUpperCase()}
+                      <Badge tone={student.program === 'pptq' ? 'brand' : 'neutral'}>
+                        {student.program.toUpperCase()}
                       </Badge>
                     </td>
                     <td className="hidden px-4 py-3 text-xs leading-relaxed text-stone-600 md:table-cell lg:hidden xl:table-cell">
-                      {santri.ayahNama ? <p>{santri.ayahNama}</p> : null}
-                      {santri.ibuNama ? (
-                        <p className="text-stone-400">{santri.ibuNama}</p>
+                      {student.fatherName ? <p>{student.fatherName}</p> : null}
+                      {student.motherName ? (
+                        <p className="text-stone-400">{student.motherName}</p>
                       ) : null}
-                      {!santri.ayahNama && !santri.ibuNama ? (
+                      {!student.fatherName && !student.motherName ? (
                         <span className="text-stone-400">-</span>
                       ) : null}
                     </td>
                     <td className="hidden px-4 py-3 text-xs leading-relaxed text-stone-600 xl:table-cell">
-                      <p className="tabular">{formatDate(santri.tanggalLahir)}</p>
-                      {santri.tempatLahir ? (
-                        <p className="text-stone-400">{santri.tempatLahir}</p>
+                      <p className="tabular">{formatDate(student.birthDate)}</p>
+                      {student.birthPlace ? (
+                        <p className="text-stone-400">{student.birthPlace}</p>
                       ) : null}
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs whitespace-nowrap text-stone-600 lg:table-cell">
-                      {formatPhone(santri.noHp)}
+                      {formatPhone(student.phone)}
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
-                      {santri.tahunMasuk ?? '-'}
+                      {student.entryYear ?? '-'}
                     </td>
                     <td className="px-4 py-3">
-                      <Badge tone={santri.aktif ? 'success' : 'neutral'}>
+                      <Badge tone={student.active ? 'success' : 'neutral'}>
                         <span className="whitespace-nowrap">
-                          {santri.aktif ? 'Aktif' : 'Alumni'}
+                          {student.active ? 'Aktif' : 'Alumni'}
                         </span>
                       </Badge>
                     </td>
                     <td className="px-3 py-3">
                       <div className="flex justify-end gap-0.5">
-                        <RowAction label={`Edit ${santri.nama}`} onClick={() => setEditing(santri)}>
+                        <RowAction label={`Edit ${student.name}`} onClick={() => setEditing(student)}>
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         </RowAction>
                         <RowAction
-                          label={`Hapus ${santri.nama}`}
+                          label={`Hapus ${student.name}`}
                           tone="danger"
-                          onClick={() => setPendingDelete(santri)}
+                          onClick={() => setPendingDelete(student)}
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </RowAction>
@@ -338,12 +338,12 @@ function SantriAdminPage() {
       <Modal
         open={editing !== undefined}
         onClose={() => setEditing(undefined)}
-        title={editing ? `Edit ${editing.nama}` : 'Tambah santri'}
+        title={editing ? `Edit ${editing.name}` : 'Tambah santri'}
         wide
       >
         {editing !== undefined ? (
-          <SantriForm
-            santri={editing}
+          <StudentForm
+            student={editing}
             onCancel={() => setEditing(undefined)}
             onDone={async () => {
               setEditing(undefined)
@@ -356,7 +356,7 @@ function SantriAdminPage() {
       <ConfirmDialog
         open={pendingDelete != null}
         title="Hapus santri?"
-        description={`Data ${pendingDelete?.nama ?? ''} akan disembunyikan dari daftar (soft delete). Data tetap tersimpan di database.`}
+        description={`Data ${pendingDelete?.name ?? ''} akan disembunyikan dari daftar (soft delete). Data tetap tersimpan di database.`}
         busy={deleting}
         onCancel={() => setPendingDelete(null)}
         onConfirm={handleDelete}

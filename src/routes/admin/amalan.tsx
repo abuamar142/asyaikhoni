@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router'
 import { BookOpen, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { AmalanForm } from '@/components/admin/amalan-form'
+import { PracticeForm } from '@/components/admin/practice-form'
 import { PageHeader, Panel, RowAction, Toolbar } from '@/components/admin/kit'
 import { useToast } from '@/components/providers'
 import {
@@ -15,22 +15,22 @@ import {
   Pagination,
   Select,
 } from '@/components/ui'
-import type { Amalan, AmalanSummary } from '@/lib/types'
-import { deleteAmalan, getAmalanById, listAmalanAdmin } from '@/server/amalan'
-import { listKategori } from '@/server/kategori'
+import type { Practice, PracticeSummary } from '@/lib/types'
+import { deletePractice, getPracticeById, listAdminPractices } from '@/server/practice'
+import { listCategories } from '@/server/category'
 
 const PAGE_SIZE = 25
 
 type Search = {
   q?: string
-  aktif?: 'all' | 'true' | 'false'
+  active?: 'all' | 'true' | 'false'
   page?: number
 }
 
 function validateSearch(raw: Record<string, unknown>): Search {
   return {
     q: typeof raw.q === 'string' && raw.q.trim() ? raw.q.trim().slice(0, 120) : undefined,
-    aktif: raw.aktif === 'true' || raw.aktif === 'false' ? raw.aktif : undefined,
+    active: raw.active === 'true' || raw.active === 'false' ? raw.active : undefined,
     page:
       typeof raw.page === 'number' && raw.page > 1
         ? Math.max(2, Math.floor(raw.page))
@@ -42,29 +42,29 @@ export const Route = createFileRoute('/admin/amalan')({
   validateSearch,
   loaderDeps: ({ search }) => ({
     q: search.q,
-    aktif: search.aktif ?? 'all',
+    active: search.active ?? 'all',
     page: search.page ?? 1,
   }),
   loader: async ({ deps }) => {
     const offset = (deps.page - 1) * PAGE_SIZE
     const [result, categories] = await Promise.all([
-      listAmalanAdmin({ data: { q: deps.q, aktif: deps.aktif, limit: PAGE_SIZE, offset } }),
-      listKategori(),
+      listAdminPractices({ data: { q: deps.q, active: deps.active, limit: PAGE_SIZE, offset } }),
+      listCategories(),
     ])
     return { ...result, categories }
   },
-  component: AmalanAdminPage,
+  component: PracticeAdminPage,
 })
 
-function AmalanAdminPage() {
+function PracticeAdminPage() {
   const { items, total, limit, offset, categories } = Route.useLoaderData()
   const search = Route.useSearch()
   const navigate = useNavigate({ from: '/admin/amalan' })
   const router = useRouter()
   const { push } = useToast()
   const [query, setQuery] = useState(search.q ?? '')
-  const [editing, setEditing] = useState<Amalan | null | undefined>(undefined)
-  const [pendingDelete, setPendingDelete] = useState<AmalanSummary | null>(null)
+  const [editing, setEditing] = useState<Practice | null | undefined>(undefined)
+  const [pendingDelete, setPendingDelete] = useState<PracticeSummary | null>(null)
   const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
@@ -82,7 +82,7 @@ function AmalanAdminPage() {
     return () => window.clearTimeout(timer)
   }, [query, search.q, navigate])
 
-  const filtered = Boolean(search.q || search.aktif)
+  const filtered = Boolean(search.q || search.active)
 
   function resetFilters() {
     setQuery('')
@@ -92,9 +92,9 @@ function AmalanAdminPage() {
     })
   }
 
-  async function openEdit(item: AmalanSummary) {
+  async function openEdit(item: PracticeSummary) {
     try {
-      const full = await getAmalanById({ data: { id: item.id } })
+      const full = await getPracticeById({ data: { id: item.id } })
       if (!full) {
         push('Amalan tidak ditemukan', 'error')
         return
@@ -109,7 +109,7 @@ function AmalanAdminPage() {
     if (!pendingDelete) return
     setDeleting(true)
     try {
-      await deleteAmalan({ data: { id: pendingDelete.id } })
+      await deletePractice({ data: { id: pendingDelete.id } })
       push('Amalan disembunyikan (soft delete)', 'success')
       setPendingDelete(null)
       await router.invalidate()
@@ -152,12 +152,12 @@ function AmalanAdminPage() {
           />
         </div>
         <Select
-          value={search.aktif ?? 'all'}
+          value={search.active ?? 'all'}
           onChange={(next) =>
             void navigate({
               search: (prev) => ({
                 ...prev,
-                aktif: next as Search['aktif'],
+                active: next as Search['active'],
                 page: undefined,
               }),
               replace: true,
@@ -230,13 +230,13 @@ function AmalanAdminPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100">
-                {items.map((amalan) => (
-                  <tr key={amalan.id} className="transition-colors hover:bg-admin-head/70">
+                {items.map((practice) => (
+                  <tr key={practice.id} className="transition-colors hover:bg-admin-head/70">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
-                        {amalan.ikonUrl ? (
+                        {practice.iconUrl ? (
                           <img
-                            src={amalan.ikonUrl}
+                            src={practice.iconUrl}
                             alt=""
                             width={28}
                             height={28}
@@ -244,41 +244,41 @@ function AmalanAdminPage() {
                           />
                         ) : null}
                         <div className="min-w-0">
-                          <p className="font-semibold text-stone-800">{amalan.judul}</p>
-                          {amalan.ringkasan ? (
+                          <p className="font-semibold text-stone-800">{practice.title}</p>
+                          {practice.summary ? (
                             <p className="mt-0.5 max-w-[38ch] truncate text-[11px] text-stone-400">
-                              {amalan.ringkasan}
+                              {practice.summary}
                             </p>
                           ) : null}
                         </div>
                       </div>
                     </td>
                     <td className="hidden px-4 py-3 font-mono text-xs text-stone-500 lg:table-cell">
-                      {amalan.slug}
+                      {practice.slug}
                     </td>
                     <td className="hidden px-4 py-3 text-xs text-stone-600 md:table-cell">
-                      {amalan.kategori || '-'}
+                      {practice.category || '-'}
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
-                      {amalan.lyricCount}
+                      {practice.lyricCount}
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs text-stone-600 2xl:table-cell">
-                      {amalan.urutan}
+                      {practice.sortOrder}
                     </td>
                     <td className="px-4 py-3">
-                      <Badge tone={amalan.aktif ? 'success' : 'neutral'}>
-                        {amalan.aktif ? 'Tampil' : 'Draft'}
+                      <Badge tone={practice.active ? 'success' : 'neutral'}>
+                        {practice.active ? 'Tampil' : 'Draft'}
                       </Badge>
                     </td>
                     <td className="px-3 py-3">
                       <div className="flex justify-end gap-0.5">
-                        <RowAction label={`Edit ${amalan.judul}`} onClick={() => void openEdit(amalan)}>
+                        <RowAction label={`Edit ${practice.title}`} onClick={() => void openEdit(practice)}>
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         </RowAction>
                         <RowAction
-                          label={`Hapus ${amalan.judul}`}
+                          label={`Hapus ${practice.title}`}
                           tone="danger"
-                          onClick={() => setPendingDelete(amalan)}
+                          onClick={() => setPendingDelete(practice)}
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </RowAction>
@@ -307,12 +307,12 @@ function AmalanAdminPage() {
       <Modal
         open={editing !== undefined}
         onClose={() => setEditing(undefined)}
-        title={editing ? `Edit ${editing.judul}` : 'Amalan baru'}
+        title={editing ? `Edit ${editing.title}` : 'Amalan baru'}
         wide
       >
         {editing !== undefined ? (
-          <AmalanForm
-            amalan={editing}
+          <PracticeForm
+            practice={editing}
             categories={categories}
             onCancel={() => setEditing(undefined)}
             onDone={async () => {
@@ -326,7 +326,7 @@ function AmalanAdminPage() {
       <ConfirmDialog
         open={pendingDelete != null}
         title="Hapus amalan?"
-        description={`${pendingDelete?.judul ?? ''} akan disembunyikan dari situs dan admin (soft delete). Link share lama tetap bisa menampilkan liriknya.`}
+        description={`${pendingDelete?.title ?? ''} akan disembunyikan dari situs dan admin (soft delete). Link share lama tetap bisa menampilkan liriknya.`}
         busy={deleting}
         onCancel={() => setPendingDelete(null)}
         onConfirm={handleDelete}

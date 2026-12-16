@@ -2,7 +2,7 @@ import { Link, useRouterState } from '@tanstack/react-router'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { navigationMenu, pondok } from '@/data/pondok'
+import { navigationMenu, profile } from '@/data/profile'
 import { cn } from '@/lib/utils'
 
 export function SiteHeader() {
@@ -16,14 +16,14 @@ export function SiteHeader() {
   return (
     <header className="no-print sticky top-0 z-50 border-b border-emerald-100 bg-white/95 shadow-sm backdrop-blur">
       <nav className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-3" aria-label={pondok.shortName}>
+        <Link to="/" className="flex items-center gap-3" aria-label={profile.shortName}>
           <img src="/logo-mark.png" alt="" width={40} height={40} className="h-10 w-10 object-contain" />
           <span className="hidden sm:block">
             <span className="block text-base leading-tight font-semibold text-emerald-800">
-              {pondok.shortName.split(' ')[0]}
+              {profile.shortName.split(' ')[0]}
             </span>
             <span className="block text-[11px] leading-tight text-emerald-700">
-              {pondok.shortName.split(' ').slice(1).join(' ')}
+              {profile.shortName.split(' ').slice(1).join(' ')}
             </span>
           </span>
         </Link>

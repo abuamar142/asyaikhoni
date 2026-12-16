@@ -1,15 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Image as ImageIcon, Play } from 'lucide-react'
 
-import { GalleryCollection } from '@/components/galeri/gallery'
+import { GalleryCollection } from '@/components/gallery/gallery'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { EmptyState } from '@/components/ui'
-import { pondok } from '@/data/pondok'
-import { listGaleriPublik } from '@/server/galeri'
+import { profile } from '@/data/profile'
+import { listPublicGalleries } from '@/server/gallery'
 
 export const Route = createFileRoute('/galeri')({
-  loader: async () => ({ fotos: await listGaleriPublik() }),
+  loader: async () => ({ photos: await listPublicGalleries() }),
   head: () => ({
     meta: [
       { title: 'Galeri · PPTQ Asy-Syaikhoni' },
@@ -27,11 +27,11 @@ export const Route = createFileRoute('/galeri')({
     ],
     links: [{ rel: 'canonical', href: 'https://asyaikhoni.abuamar.online/galeri' }],
   }),
-  component: GaleriPage,
+  component: GalleryPage,
 })
 
-function GaleriPage() {
-  const { fotos } = Route.useLoaderData()
+function GalleryPage() {
+  const { photos } = Route.useLoaderData()
 
   return (
     <div className="min-h-dvh bg-paper">
@@ -46,20 +46,20 @@ function GaleriPage() {
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-base">
               Suasana belajar, ibadah, dan kebersamaan santri di PPTQ Asy-Syaikhoni, Nganjuk.
             </p>
-            <p className="mt-3 text-xs font-medium text-stone-500">{fotos.length} foto · dokumentasi pondok</p>
+            <p className="mt-3 text-xs font-medium text-stone-500">{photos.length} foto · dokumentasi pondok</p>
           </div>
         </section>
 
         <section className="bg-white">
           <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-6 lg:py-20">
-            {fotos.length === 0 ? (
+            {photos.length === 0 ? (
               <EmptyState
                 icon={<ImageIcon className="h-5 w-5" aria-hidden="true" />}
                 title="Belum ada foto"
                 description="Pengurus pondok belum menambahkan foto ke galeri."
               />
             ) : (
-              <GalleryCollection photos={fotos} />
+              <GalleryCollection photos={photos} />
             )}
 
             <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-paper px-5 py-5 sm:flex-row sm:items-center sm:px-6">
@@ -70,7 +70,7 @@ function GaleriPage() {
                 </p>
               </div>
               <a
-                href={pondok.social.youtube}
+                href={profile.social.youtube}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-emerald-200 bg-white px-4 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50"

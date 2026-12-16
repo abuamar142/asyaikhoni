@@ -1,4 +1,4 @@
-export const sejarah = {
+export const history = {
   timeline: [
     {
       id: 1,
@@ -55,34 +55,34 @@ export const sejarah = {
       ],
     },
   ],
-  visi:
+  vision:
     "Menjadi pondok pesantren tahfidz terdepan dalam mencetak generasi Qur'ani yang berakhlak mulia, berilmu, dan bermanfaat bagi umat.",
-  misi: [
+  mission: [
     "Menyelenggarakan pendidikan tahfidz Al-Qur'an dengan metode yang efektif dan menyenangkan",
     'Membentuk karakter santri yang berakhlak mulia sesuai dengan ajaran Islam',
     'Mengembangkan potensi santri dalam berbagai bidang keilmuan dan keterampilan',
     'Membangun jaringan alumni yang kuat dan berkontribusi positif bagi masyarakat',
     'Menjadi pusat dakwah dan pengembangan Islam di wilayah Nganjuk dan sekitarnya',
   ],
-  pendiri: [
+  founders: [
     {
       id: 1,
-      nama: 'KH. Romli Al-Hafidz',
-      jabatan: 'Pendiri & Pengasuh',
-      deskripsi:
+      name: 'KH. Romli Al-Hafidz',
+      role: 'Pendiri & Pengasuh',
+      description:
         "Beliau adalah pendiri pondok pesantren yang memiliki visi besar untuk mencetak generasi penghafal Al-Qur'an.",
     },
     {
       id: 2,
-      nama: 'Moh. Fikri Jauhar Maulana M.Pd',
-      jabatan: 'Ketua Yayasan',
-      deskripsi: 'Beliau bertanggung jawab dalam pengelolaan yayasan dan pengembangan pondok pesantren secara keseluruhan.',
+      name: 'Moh. Fikri Jauhar Maulana M.Pd',
+      role: 'Ketua Yayasan',
+      description: 'Beliau bertanggung jawab dalam pengelolaan yayasan dan pengembangan pondok pesantren secara keseluruhan.',
     },
     {
       id: 3,
-      nama: 'Ust. Munawirudin',
-      jabatan: 'Direktur Pendidikan',
-      deskripsi: 'Beliau mengelola kurikulum dan program pendidikan di pondok pesantren.',
+      name: 'Ust. Munawirudin',
+      role: 'Direktur Pendidikan',
+      description: 'Beliau mengelola kurikulum dan program pendidikan di pondok pesantren.',
     },
   ],
 }

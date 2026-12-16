@@ -18,9 +18,9 @@ import {
 } from 'lucide-react'
 import type { ComponentType } from 'react'
 
-import { GaleriImage, GalleryCollection } from '@/components/galeri/gallery'
-import { pondok } from '@/data/pondok'
-import type { GaleriFoto } from '@/lib/types'
+import { GalleryImage, GalleryCollection } from '@/components/gallery/gallery'
+import { profile } from '@/data/profile'
+import type { GalleryPhoto } from '@/lib/types'
 
 type IconProps = { className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }
 
@@ -40,12 +40,12 @@ const FACILITY_ICONS: Record<string, ComponentType<IconProps>> = {
   restaurant: UtensilsCrossed,
 }
 
-export function Hero({ foto }: { foto?: GaleriFoto }) {
+export function Hero({ photo }: { photo?: GalleryPhoto }) {
   return (
     <section id="home" className="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-paper to-amber-50">
       <div aria-hidden="true" className="paper-texture pointer-events-none absolute inset-0 opacity-[0.05]" />
       <div
-        className={`relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 py-16 sm:px-6 sm:py-24 ${foto ? 'lg:grid-cols-[1.1fr_0.9fr]' : ''}`}
+        className={`relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 py-16 sm:px-6 sm:py-24 ${photo ? 'lg:grid-cols-[1.1fr_0.9fr]' : ''}`}
       >
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-emerald-800 uppercase">
@@ -55,7 +55,7 @@ export function Hero({ foto }: { foto?: GaleriFoto }) {
           <h1 className="mt-5 font-serif text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">
             Mencetak generasi <em className="font-light text-emerald-800 italic">Qur&apos;ani</em> yang berakhlak mulia.
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600">{pondok.description}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600">{profile.description}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/daftar"
@@ -72,7 +72,7 @@ export function Hero({ foto }: { foto?: GaleriFoto }) {
             </Link>
           </div>
           <dl className="mt-10 grid max-w-lg grid-cols-2 gap-4 sm:grid-cols-4">
-            {pondok.stats.map((stat) => (
+            {profile.stats.map((stat) => (
               <div key={stat.id}>
                 <dt className="text-[11px] font-medium tracking-wide text-stone-500 uppercase">{stat.label}</dt>
                 <dd className="font-serif text-2xl font-semibold text-emerald-900">{stat.number}</dd>
@@ -81,19 +81,19 @@ export function Hero({ foto }: { foto?: GaleriFoto }) {
           </dl>
         </div>
 
-        {foto ? (
+        {photo ? (
           <figure className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] border border-emerald-100/70" />
             <div className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-xl">
-              <GaleriImage
-                foto={foto}
+              <GalleryImage
+                photo={photo}
                 sizes="(min-width: 1280px) 540px, (min-width: 1024px) 42vw, (min-width: 640px) 76vw, 92vw"
                 loading="eager"
                 fetchPriority="high"
                 className="aspect-[4/3] w-full object-cover"
               />
               <figcaption className="flex items-center justify-between gap-3 px-4 py-3 text-xs text-stone-600">
-                <span className="font-medium text-stone-800">{foto.caption}</span>
+                <span className="font-medium text-stone-800">{photo.caption}</span>
                 <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] text-emerald-700">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   Nganjuk
@@ -107,7 +107,7 @@ export function Hero({ foto }: { foto?: GaleriFoto }) {
   )
 }
 
-export function AboutSection({ fotos }: { fotos: GaleriFoto[] }) {
+export function AboutSection({ photos }: { photos: GalleryPhoto[] }) {
   return (
     <section id="about" className="border-y border-line bg-white">
       <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-16 sm:px-6 lg:grid-cols-2 lg:py-20">
@@ -117,7 +117,7 @@ export function AboutSection({ fotos }: { fotos: GaleriFoto[] }) {
             Lingkungan yang tenang untuk <em className="font-light text-emerald-800 italic">menghafal</em> dan bertumbuh.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-stone-600">
-            {pondok.name} memadukan program tahfidz, kajian ilmu agama, dan pembinaan akhlak dalam keseharian
+            {profile.name} memadukan program tahfidz, kajian ilmu agama, dan pembinaan akhlak dalam keseharian
             asrama. Santri dibimbing ustadz dan ustadzah dengan target hafalan yang terukur.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-stone-600">
@@ -131,7 +131,7 @@ export function AboutSection({ fotos }: { fotos: GaleriFoto[] }) {
               Baca sejarah lengkap
             </Link>
             <a
-              href={pondok.contact.maps}
+              href={profile.contact.maps}
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
@@ -143,14 +143,14 @@ export function AboutSection({ fotos }: { fotos: GaleriFoto[] }) {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          {fotos.map((foto) => (
-            <figure key={foto.id} className="overflow-hidden rounded-2xl border border-line bg-paper shadow-sm">
-              <GaleriImage
-                foto={foto}
+          {photos.map((photo) => (
+            <figure key={photo.id} className="overflow-hidden rounded-2xl border border-line bg-paper shadow-sm">
+              <GalleryImage
+                photo={photo}
                 sizes="(min-width: 1280px) 300px, (min-width: 1024px) 24vw, (min-width: 640px) 45vw, 92vw"
                 className="aspect-[4/3] w-full object-cover"
               />
-              <figcaption className="px-4 py-2.5 text-[11px] font-medium text-stone-500">{foto.caption}</figcaption>
+              <figcaption className="px-4 py-2.5 text-[11px] font-medium text-stone-500">{photo.caption}</figcaption>
             </figure>
           ))}
           <blockquote className="rounded-2xl border border-line bg-paper p-5 sm:col-span-2">
@@ -188,7 +188,7 @@ export function ProgramsSection() {
           </p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {pondok.programs.map((program) => {
+          {profile.programs.map((program) => {
             const Icon = PROGRAM_ICONS[program.icon] ?? BookOpen
             return (
               <article key={program.id} className="rounded-2xl border border-line bg-white p-5 shadow-sm">
@@ -229,7 +229,7 @@ export function FacilitiesSection() {
           </p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {pondok.facilities.map((facility) => {
+          {profile.facilities.map((facility) => {
             const Icon = FACILITY_ICONS[facility.icon] ?? Home
             return (
               <div key={facility.id} className="flex gap-4 rounded-2xl border border-line bg-paper p-5">
@@ -249,8 +249,8 @@ export function FacilitiesSection() {
   )
 }
 
-export function GalleryTeaser({ fotos, total }: { fotos: GaleriFoto[]; total: number }) {
-  if (fotos.length === 0) return null
+export function GalleryTeaser({ photos, total }: { photos: GalleryPhoto[]; total: number }) {
+  if (photos.length === 0) return null
   return (
     <section id="galeri" className="bg-paper">
       <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-6 lg:py-20">
@@ -273,14 +273,14 @@ export function GalleryTeaser({ fotos, total }: { fotos: GaleriFoto[]; total: nu
           </Link>
         </div>
         <div className="mt-10">
-          <GalleryCollection photos={fotos} layout="teaser" />
+          <GalleryCollection photos={photos} layout="teaser" />
         </div>
       </div>
     </section>
   )
 }
 
-export function SejarahTeaser() {
+export function HistoryTeaser() {
   return (
     <section className="bg-emerald-900 text-white">
       <div className="mx-auto grid max-w-[1280px] items-center gap-8 px-5 py-14 sm:px-6 lg:grid-cols-[1fr_auto]">
@@ -316,7 +316,7 @@ export function TestimonialsSection() {
           </h2>
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {pondok.testimonials.map((item) => (
+          {profile.testimonials.map((item) => (
             <figure key={item.id} className="flex h-full flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
               <div className="flex gap-0.5 text-amber-500" aria-label={`${item.rating} dari 5`}>
                 {Array.from({ length: item.rating }).map((_, index) => (
@@ -352,7 +352,7 @@ export function ContactSection() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href={pondok.social.whatsapp}
+              href={profile.social.whatsapp}
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-11 items-center rounded-lg bg-emerald-700 px-6 text-sm font-semibold text-white hover:bg-emerald-800"
@@ -360,7 +360,7 @@ export function ContactSection() {
               Chat WhatsApp
             </a>
             <a
-              href={`mailto:${pondok.contact.email}`}
+              href={`mailto:${profile.contact.email}`}
               className="inline-flex h-11 items-center rounded-lg border border-line bg-white px-6 text-sm font-semibold text-stone-700 hover:border-emerald-200 hover:bg-emerald-50"
             >
               Kirim email
@@ -374,7 +374,7 @@ export function ContactSection() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
               <div>
                 <dt className="text-xs font-semibold text-stone-500">Alamat</dt>
-                <dd className="mt-0.5 text-stone-700">{pondok.contact.address}</dd>
+                <dd className="mt-0.5 text-stone-700">{profile.contact.address}</dd>
               </div>
             </div>
             <div className="flex gap-3">
@@ -393,7 +393,7 @@ export function ContactSection() {
             </div>
           </dl>
           <a
-            href={pondok.contact.maps}
+            href={profile.contact.maps}
             target="_blank"
             rel="noreferrer"
             className="mt-5 inline-flex h-10 w-full items-center justify-center rounded-lg border border-emerald-200 bg-white text-sm font-semibold text-emerald-800 hover:bg-emerald-50"

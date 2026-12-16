@@ -4,36 +4,36 @@ import { useMemo, useState } from 'react'
 import { useToast } from '@/components/providers'
 import { FormSection } from '@/components/admin/kit'
 import { Button, Field, Input, Select, Textarea } from '@/components/ui'
-import type { Amalan, Kategori } from '@/lib/types'
+import type { Category, Practice } from '@/lib/types'
 import { slugify } from '@/lib/utils'
-import { saveAmalan } from '@/server/amalan'
+import { savePractice } from '@/server/practice'
 
 type LyricDraft = { id?: string; arab: string; latin: string }
 
 type FormState = {
-  judul: string
+  title: string
   slug: string
-  ringkasan: string
-  kategori: string
-  kategoriIds: string[]
-  ikonUrl: string
-  urutan: string
-  aktif: boolean
+  summary: string
+  category: string
+  categoryIds: string[]
+  iconUrl: string
+  sortOrder: string
+  active: boolean
   lyrics: LyricDraft[]
 }
 
-function initialState(amalan: Amalan | null): FormState {
+function initialState(practice: Practice | null): FormState {
   return {
-    judul: amalan?.judul ?? '',
-    slug: amalan?.slug ?? '',
-    ringkasan: amalan?.ringkasan ?? '',
-    kategori: amalan?.kategori ?? '',
-    kategoriIds: amalan?.kategoriIds ?? [],
-    ikonUrl: amalan?.ikonUrl ?? '',
-    urutan: String(amalan?.urutan ?? 0),
-    aktif: amalan?.aktif ?? true,
+    title: practice?.title ?? '',
+    slug: practice?.slug ?? '',
+    summary: practice?.summary ?? '',
+    category: practice?.category ?? '',
+    categoryIds: practice?.categoryIds ?? [],
+    iconUrl: practice?.iconUrl ?? '',
+    sortOrder: String(practice?.sortOrder ?? 0),
+    active: practice?.active ?? true,
     lyrics:
-      amalan?.lyrics.map((row) => ({
+      practice?.lyrics.map((row) => ({
         ...(row.id ? { id: row.id } : {}),
         arab: row.arab,
         latin: row.latin ?? '',
@@ -41,20 +41,20 @@ function initialState(amalan: Amalan | null): FormState {
   }
 }
 
-export function AmalanForm({
-  amalan,
+export function PracticeForm({
+  practice,
   categories,
   onDone,
   onCancel,
 }: {
-  amalan: Amalan | null
-  categories: Kategori[]
+  practice: Practice | null
+  categories: Category[]
   onDone: () => void
   onCancel: () => void
 }) {
   const { push } = useToast()
-  const [values, setValues] = useState<FormState>(() => initialState(amalan))
-  const [slugTouched, setSlugTouched] = useState(Boolean(amalan?.slug))
+  const [values, setValues] = useState<FormState>(() => initialState(practice))
+  const [slugTouched, setSlugTouched] = useState(Boolean(practice?.slug))
   const [busy, setBusy] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -68,10 +68,10 @@ export function AmalanForm({
     setValues((prev) => ({ ...prev, [key]: value }))
   }
 
-  function handleJudul(value: string) {
+  function handleTitle(value: string) {
     setValues((prev) => ({
       ...prev,
-      judul: value,
+      title: value,
       slug: slugTouched ? prev.slug : slugify(value),
     }))
   }
@@ -99,7 +99,7 @@ export function AmalanForm({
       const response = await fetch('/api/upload', { method: 'POST', body: form })
       const json = (await response.json()) as { url?: string; error?: string }
       if (!response.ok || !json.url) throw new Error(json.error ?? 'Upload gagal')
-      set('ikonUrl', json.url)
+      set('iconUrl', json.url)
       push('Ikon diunggah', 'success')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload gagal')
@@ -108,23 +108,23 @@ export function AmalanForm({
     }
   }
 
-  function toggleKategori(id: string) {
+  function toggleCategory(id: string) {
     setValues((prev) => {
-      const active = prev.kategoriIds.includes(id)
-      const kategoriIds = active
-        ? prev.kategoriIds.filter((item) => item !== id)
-        : [...prev.kategoriIds, id]
+      const active = prev.categoryIds.includes(id)
+      const categoryIds = active
+        ? prev.categoryIds.filter((item) => item !== id)
+        : [...prev.categoryIds, id]
       const label =
-        kategoriIds.length === 1
-          ? categories.find((category) => category.id === kategoriIds[0])?.nama
+        categoryIds.length === 1
+          ? categories.find((category) => category.id === categoryIds[0])?.name
           : undefined
-      return { ...prev, kategoriIds, kategori: label ?? '' }
+      return { ...prev, categoryIds, category: label ?? '' }
     })
   }
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
-    if (!values.judul.trim()) {
+    if (!values.title.trim()) {
       setError('Judul amalan wajib diisi.')
       return
     }
@@ -132,14 +132,14 @@ export function AmalanForm({
     setError(null)
     try {
       const payload = {
-        judul: values.judul,
+        title: values.title,
         slug: values.slug || undefined,
-        ringkasan: values.ringkasan,
-        kategori: values.kategori,
-        kategoriIds: values.kategoriIds,
-        ikonUrl: values.ikonUrl,
-        urutan: Number(values.urutan) || 0,
-        aktif: values.aktif,
+        summary: values.summary,
+        category: values.category,
+        categoryIds: values.categoryIds,
+        iconUrl: values.iconUrl,
+        sortOrder: Number(values.sortOrder) || 0,
+        active: values.active,
         lyrics: values.lyrics.map((row) => ({
           ...(row.id ? { id: row.id } : {}),
           arab: row.arab,
@@ -147,11 +147,11 @@ export function AmalanForm({
         })),
       }
 
-      if (amalan) {
-        await saveAmalan({ data: { id: amalan.id, ...payload } })
+      if (practice) {
+        await savePractice({ data: { id: practice.id, ...payload } })
         push('Amalan diperbarui', 'success')
       } else {
-        await saveAmalan({ data: payload })
+        await savePractice({ data: payload })
         push('Amalan dibuat', 'success')
       }
       onDone()
@@ -166,11 +166,11 @@ export function AmalanForm({
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <FormSection title="Informasi" description="Tampil di katalog publik.">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Judul" htmlFor="judul">
+          <Field label="Judul" htmlFor="title">
             <Input
-              id="judul"
-              value={values.judul}
-              onChange={(event) => handleJudul(event.target.value)}
+              id="title"
+              value={values.title}
+              onChange={(event) => handleTitle(event.target.value)}
               required
             />
           </Field>
@@ -187,43 +187,43 @@ export function AmalanForm({
           </Field>
         </div>
 
-        <Field label="Ringkasan" htmlFor="ringkasan">
+        <Field label="Ringkasan" htmlFor="summary">
           <Textarea
-            id="ringkasan"
+            id="summary"
             rows={2}
-            value={values.ringkasan}
-            onChange={(event) => set('ringkasan', event.target.value)}
+            value={values.summary}
+            onChange={(event) => set('summary', event.target.value)}
           />
         </Field>
       </FormSection>
 
       <FormSection title="Klasifikasi" description="Urutan dan kategori.">
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Urutan" htmlFor="urutan" hint="Kecil tampil lebih dulu.">
+          <Field label="Urutan" htmlFor="sort_order" hint="Kecil tampil lebih dulu.">
             <Input
-              id="urutan"
+              id="sort_order"
               type="number"
               min={0}
-              value={values.urutan}
-              onChange={(event) => set('urutan', event.target.value)}
+              value={values.sortOrder}
+              onChange={(event) => set('sortOrder', event.target.value)}
             />
           </Field>
-          <Field label="Status" htmlFor="aktif">
+          <Field label="Status" htmlFor="active">
             <Select
-              id="aktif"
-              value={values.aktif ? 'true' : 'false'}
-              onChange={(next) => set('aktif', next === 'true')}
+              id="active"
+              value={values.active ? 'true' : 'false'}
+              onChange={(next) => set('active', next === 'true')}
               options={[
                 { value: 'true', label: 'Tampil di situs' },
                 { value: 'false', label: 'Draft / disembunyikan' },
               ]}
             />
           </Field>
-          <Field label="Label kategori" htmlFor="kategori">
+          <Field label="Label kategori" htmlFor="category">
             <Input
-              id="kategori"
-              value={values.kategori}
-              onChange={(event) => set('kategori', event.target.value)}
+              id="category"
+              value={values.category}
+              onChange={(event) => set('category', event.target.value)}
               placeholder="Sholawat"
             />
           </Field>
@@ -232,12 +232,12 @@ export function AmalanForm({
         <Field label="Kategori">
           <div className="flex flex-wrap gap-1.5">
             {categories.map((category) => {
-              const active = values.kategoriIds.includes(category.id)
+              const active = values.categoryIds.includes(category.id)
               return (
                 <button
                   key={category.id}
                   type="button"
-                  onClick={() => toggleKategori(category.id)}
+                  onClick={() => toggleCategory(category.id)}
                   aria-pressed={active}
                   className={
                     active
@@ -245,7 +245,7 @@ export function AmalanForm({
                       : 'rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:border-emerald-200'
                   }
                 >
-                  {category.nama}
+                  {category.name}
                 </button>
               )
             })}
@@ -259,9 +259,9 @@ export function AmalanForm({
       <div className="border-t border-line pt-5">
         <p className="text-xs font-semibold text-stone-700">Ikon</p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          {values.ikonUrl ? (
+          {values.iconUrl ? (
             <img
-              src={values.ikonUrl}
+              src={values.iconUrl}
               alt="Pratinjau ikon"
               className="h-14 w-14 rounded-lg border border-line bg-white object-cover"
             />
@@ -283,8 +283,8 @@ export function AmalanForm({
               }}
             />
           </label>
-          {values.ikonUrl ? (
-            <Button variant="ghost" size="sm" onClick={() => set('ikonUrl', '')}>
+          {values.iconUrl ? (
+            <Button variant="ghost" size="sm" onClick={() => set('iconUrl', '')}>
               Hapus ikon
             </Button>
           ) : null}
@@ -351,7 +351,7 @@ export function AmalanForm({
           Batal
         </Button>
         <Button type="submit" disabled={busy || uploading}>
-          {busy ? 'Menyimpan…' : amalan ? 'Simpan perubahan' : 'Buat amalan'}
+          {busy ? 'Menyimpan…' : practice ? 'Simpan perubahan' : 'Buat amalan'}
         </Button>
       </div>
     </form>

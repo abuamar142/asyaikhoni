@@ -5,19 +5,19 @@ import { useEffect, useState } from 'react'
 import { PageHeader, Panel, RowAction, Toolbar } from '@/components/admin/kit'
 import { useToast } from '@/components/providers'
 import { Badge, Button, EmptyState, Input, Modal, Pagination, Select, Textarea } from '@/components/ui'
-import type { Pendaftaran, PendaftaranStatus } from '@/lib/types'
+import type { Registration, RegistrationStatus } from '@/lib/types'
 import { formatDate, formatPhone } from '@/lib/utils'
 import {
-  approvePendaftaran,
-  listPendaftaran,
-  rejectPendaftaran,
-} from '@/server/pendaftaran'
+  approveRegistration,
+  listRegistrations,
+  rejectRegistration,
+} from '@/server/registration'
 
 const PAGE_SIZE = 25
 
 type Search = {
   q?: string
-  status?: 'all' | PendaftaranStatus
+  status?: 'all' | RegistrationStatus
   page?: number
 }
 
@@ -26,9 +26,9 @@ function validateSearch(raw: Record<string, unknown>): Search {
     q: typeof raw.q === 'string' && raw.q.trim() ? raw.q.trim().slice(0, 120) : undefined,
     status:
       raw.status === 'all' ||
-      raw.status === 'baru' ||
-      raw.status === 'disetujui' ||
-      raw.status === 'ditolak'
+      raw.status === 'pending' ||
+      raw.status === 'approved' ||
+      raw.status === 'rejected'
         ? raw.status
         : undefined,
     page:
@@ -42,38 +42,38 @@ export const Route = createFileRoute('/admin/pendaftaran')({
   validateSearch,
   loaderDeps: ({ search }) => ({
     q: search.q,
-    status: search.status ?? 'baru',
+    status: search.status ?? 'pending',
     page: search.page ?? 1,
   }),
   loader: async ({ deps }) => {
     const offset = (deps.page - 1) * PAGE_SIZE
-    return listPendaftaran({
+    return listRegistrations({
       data: { q: deps.q, status: deps.status, limit: PAGE_SIZE, offset },
     })
   },
-  component: PendaftaranAdminPage,
+  component: RegistrationAdminPage,
 })
 
-const STATUS_LABEL: Record<PendaftaranStatus, string> = {
-  baru: 'Baru',
-  disetujui: 'Disetujui',
-  ditolak: 'Ditolak',
+const STATUS_LABEL: Record<RegistrationStatus, string> = {
+  pending: 'Baru',
+  approved: 'Disetujui',
+  rejected: 'Ditolak',
 }
 
-const STATUS_TONE: Record<PendaftaranStatus, 'warning' | 'success' | 'danger'> = {
-  baru: 'warning',
-  disetujui: 'success',
-  ditolak: 'danger',
+const STATUS_TONE: Record<RegistrationStatus, 'warning' | 'success' | 'danger'> = {
+  pending: 'warning',
+  approved: 'success',
+  rejected: 'danger',
 }
 
-function PendaftaranAdminPage() {
+function RegistrationAdminPage() {
   const { items, total, limit, offset } = Route.useLoaderData()
   const search = Route.useSearch()
   const navigate = useNavigate({ from: '/admin/pendaftaran' })
   const router = useRouter()
   const { push } = useToast()
   const [query, setQuery] = useState(search.q ?? '')
-  const [selected, setSelected] = useState<Pendaftaran | null>(null)
+  const [selected, setSelected] = useState<Registration | null>(null)
   const [rejecting, setRejecting] = useState(false)
   const [reason, setReason] = useState('')
   const [busy, setBusy] = useState(false)
@@ -93,7 +93,7 @@ function PendaftaranAdminPage() {
     return () => window.clearTimeout(timer)
   }, [query, search.q, navigate])
 
-  const status = search.status ?? 'baru'
+  const status = search.status ?? 'pending'
   const filtered = Boolean(search.q || search.status)
 
   function resetFilters() {
@@ -111,7 +111,7 @@ function PendaftaranAdminPage() {
     if (!selected) return
     setBusy(true)
     try {
-      await approvePendaftaran({ data: { id: selected.id } })
+      await approveRegistration({ data: { id: selected.id } })
       push('Pendaftaran disetujui, santri sudah ditambahkan', 'success')
       closeDetail()
       await router.invalidate()
@@ -130,7 +130,7 @@ function PendaftaranAdminPage() {
     }
     setBusy(true)
     try {
-      await rejectPendaftaran({ data: { id: selected.id, catatan_admin: reason.trim() } })
+      await rejectRegistration({ data: { id: selected.id, adminNotes: reason.trim() } })
       push('Pendaftaran ditolak', 'success')
       closeDetail()
       await router.invalidate()
@@ -146,7 +146,7 @@ function PendaftaranAdminPage() {
       <PageHeader
         title="Pendaftaran"
         description={
-          status === 'baru'
+          status === 'pending'
             ? `${total} pendaftaran menunggu ditinjau. Setujui untuk memasukkan data ke daftar santri.`
             : `${total} pendaftaran pada filter ini.`
         }
@@ -182,9 +182,9 @@ function PendaftaranAdminPage() {
             aria-label="Filter status pendaftaran"
             className="sm:w-[172px]"
             options={[
-              { value: 'baru', label: 'Menunggu' },
-              { value: 'disetujui', label: 'Disetujui' },
-              { value: 'ditolak', label: 'Ditolak' },
+              { value: 'pending', label: 'Menunggu' },
+              { value: 'approved', label: 'Disetujui' },
+              { value: 'rejected', label: 'Ditolak' },
               { value: 'all', label: 'Semua status' },
             ]}
           />
@@ -201,7 +201,7 @@ function PendaftaranAdminPage() {
           icon={<ClipboardList className="h-5 w-5" aria-hidden="true" />}
           title={search.q || search.status ? 'Tidak ada pendaftaran yang cocok' : 'Belum ada pendaftaran'}
           description={
-            status === 'baru'
+            status === 'pending'
               ? 'Pendaftaran dari form publik akan muncul di sini untuk ditinjau.'
               : 'Ubah filter atau reset untuk melihat pendaftaran lain.'
           }
@@ -255,13 +255,13 @@ function PendaftaranAdminPage() {
                 {items.map((item) => (
                   <tr key={item.id} className="align-top transition-colors hover:bg-admin-head/70">
                     <td className="px-4 py-3 font-mono text-xs whitespace-nowrap text-stone-600">
-                      {item.kode}
+                      {item.code}
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-stone-800">{item.nama}</p>
-                      {item.catatan ? (
+                      <p className="font-semibold text-stone-800">{item.name}</p>
+                      {item.notes ? (
                         <p className="mt-0.5 max-w-[36ch] text-[11px] leading-relaxed text-stone-500">
-                          {item.catatan}
+                          {item.notes}
                         </p>
                       ) : null}
                     </td>
@@ -271,7 +271,7 @@ function PendaftaranAdminPage() {
                       </Badge>
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs whitespace-nowrap text-stone-600 lg:table-cell">
-                      {formatPhone(item.noHp)}
+                      {formatPhone(item.phone)}
                     </td>
                     <td className="tabular hidden px-4 py-3 text-xs whitespace-nowrap text-stone-600 sm:table-cell">
                       {formatDate(item.createdAt.slice(0, 10))}
@@ -282,7 +282,7 @@ function PendaftaranAdminPage() {
                     <td className="px-3 py-3">
                       <div className="flex justify-end">
                         <RowAction
-                          label={`Lihat pendaftaran ${item.nama}`}
+                          label={`Lihat pendaftaran ${item.name}`}
                           onClick={() => {
                             setSelected(item)
                             setRejecting(false)
@@ -316,11 +316,11 @@ function PendaftaranAdminPage() {
       <Modal
         open={selected !== null}
         onClose={closeDetail}
-        title={selected ? `Pendaftaran ${selected.kode}` : 'Pendaftaran'}
+        title={selected ? `Pendaftaran ${selected.code}` : 'Pendaftaran'}
         wide
         footer={
           selected ? (
-            selected.status === 'baru' ? (
+            selected.status === 'pending' ? (
               rejecting ? (
                 <>
                   <Button variant="secondary" onClick={() => setRejecting(false)} disabled={busy}>
@@ -359,33 +359,33 @@ function PendaftaranAdminPage() {
 
             <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
               {[
-                ['Nama', selected.nama],
+                ['Nama', selected.name],
                 ['Program', selected.program === 'pptq' ? 'PPTQ (mondok)' : 'TPQ (belajar)'],
                 ['NIK', selected.nik || '-'],
                 [
                   'Tempat, tanggal lahir',
-                  [selected.tempatLahir, formatDate(selected.tanggalLahir)]
+                  [selected.birthPlace, formatDate(selected.birthDate)]
                     .filter((part) => part && part !== '-')
                     .join(', ') || '-',
                 ],
                 [
                   'Jenis kelamin',
-                  selected.jenisKelamin === 'L'
+                  selected.gender === 'M'
                     ? 'Laki-laki'
-                    : selected.jenisKelamin === 'P'
+                    : selected.gender === 'F'
                       ? 'Perempuan'
                       : '-',
                 ],
-                ['No. HP / WhatsApp', formatPhone(selected.noHp)],
+                ['No. HP / WhatsApp', formatPhone(selected.phone)],
                 [
                   'Ayah',
-                  [selected.ayahNama, selected.ayahStatus.replace(/_/g, ' ')]
+                  [selected.fatherName, selected.fatherStatus.replace(/_/g, ' ')]
                     .filter(Boolean)
                     .join(' · ') || '-',
                 ],
                 [
                   'Ibu',
-                  [selected.ibuNama, selected.ibuStatus.replace(/_/g, ' ')]
+                  [selected.motherName, selected.motherStatus.replace(/_/g, ' ')]
                     .filter(Boolean)
                     .join(' · ') || '-',
                 ],
@@ -399,27 +399,27 @@ function PendaftaranAdminPage() {
               ))}
             </dl>
 
-            {selected.catatan ? (
+            {selected.notes ? (
               <div className="rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2">
                 <p className="text-[11px] font-semibold tracking-wide text-amber-800 uppercase">
                   Catatan pendaftar
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-stone-700">{selected.catatan}</p>
+                <p className="mt-1 text-xs leading-relaxed text-stone-700">{selected.notes}</p>
               </div>
             ) : null}
 
-            {selected.catatanAdmin ? (
+            {selected.adminNotes ? (
               <div className="rounded-lg border border-line bg-stone-50 px-3 py-2">
                 <p className="text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
                   Catatan peninjau
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-stone-700">
-                  {selected.catatanAdmin}
+                  {selected.adminNotes}
                 </p>
               </div>
             ) : null}
 
-            {selected.status === 'disetujui' ? (
+            {selected.status === 'approved' ? (
               <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs leading-relaxed text-emerald-900">
                 Sudah disetujui. Data santri tercatat di menu Data santri dengan NIK dan nomor HP
                 yang sama.
@@ -428,7 +428,7 @@ function PendaftaranAdminPage() {
 
             {rejecting ? (
               <Textarea
-                id="alasan_penolakan"
+                id="rejection_reason"
                 rows={3}
                 value={reason}
                 onChange={(event) => setReason(event.target.value)}
