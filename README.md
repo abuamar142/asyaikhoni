@@ -21,11 +21,12 @@ Vue + Go service + CMS untuk project ini.
   lirik Arab/Latin (ukuran huruf & toggle Latin), koleksi offline, share bundle,
   form pendaftaran `/daftar`, daftar santri di `/santri` (bisa dimatikan) dengan
   pencarian nama; klik satu baris untuk membuka detail lewat NIK.
-- **Admin** (`/login` → `/admin`): antrean pendaftaran, CRUD santri (PPTQ/TPQ,
+- **Admin** (`/login` → `/admin`): kelola galeri foto (upload, caption, kategori,
+  urutan, tampil di `/galeri` dan beranda), antrean pendaftaran, CRUD santri (PPTQ/TPQ,
   termasuk sembunyikan santri dari daftar publik), kiosk setoran hafalan + daftar
   setoran, CRUD amalan + editor lirik + upload ikon, CRUD kategori, pengaturan
   publikasi situs.
-- **SEO:** SSR untuk halaman dari database, prerender `/` dan `/sejarah`,
+-- **SEO:** SSR untuk halaman dari database (termasuk beranda dan `/galeri`), prerender `/sejarah`,
   sitemap dinamis, robots (admin `noindex`).
 - **PWA:** manifest + service worker; cache hanya halaman publik/asset:
   `/admin`, `/login`, `/daftar`, `/santri`, `/api`, dan `/uploads` tidak pernah
@@ -52,14 +53,15 @@ src/
 │  ├─ santri.tsx           # daftar santri publik (toggle di pengaturan)
 │  ├─ login.tsx
 │  ├─ admin.tsx            # guard + shell
-│  ├─ admin/{santri,amalan,kategori,pendaftaran,pengaturan,setoran}.tsx
+│  ├─ admin/{santri,amalan,kategori,pendaftaran,pengaturan,setoran,galeri}.tsx
 │  ├─ kiosk/setoran.tsx    # input setoran hafalan (admin)
 │  ├─ api/auth/$.ts        # Better Auth handler
 │  ├─ api/upload.ts        # upload ikon (admin)
+│  ├─ api/upload-galeri.ts # upload foto galeri + varian AVIF/WebP (admin)
 │  ├─ api/health.ts
 │  ├─ uploads/$file.ts     # serve file upload
 │  └─ sitemap[.]xml.ts
-├─ server/                 # server functions (santri, santri-publik, pengaturan, pendaftaran, setoran, amalan, kategori, share, auth)
+├─ server/                 # server functions (santri, santri-publik, galeri, pengaturan, pendaftaran, setoran, amalan, kategori, share, auth)
 ├─ db/                     # schema, auth-schema, client, migrate, seed
 ├─ lib/                    # types, utils, validasi, offline Dexie, share
 ├─ components/             # UI, landing, admin, amalan
@@ -84,7 +86,7 @@ Perintah lain:
 ```bash
 bun run typecheck
 bun run test                  # vitest (validasi pendaftaran, NIK/HP, logika setoran)
-bun run build                 # SSR + prerender / dan /sejarah
+bun run build                 # SSR + prerender /sejarah
 bun run db:generate           # setelah mengubah src/db/schema.ts
 ```
 
