@@ -5,9 +5,9 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// Prerender only the static pages. Anything that reads the database is
-// server-rendered per request so an edit in /admin shows up immediately
-// instead of waiting for the next build.
+// Prerender only the static pages. Anything that reads the database —
+// termasuk beranda (galeri) dan /sejarah — dirender per request supaya edit
+// di /admin langsung tampil tanpa menunggu build berikutnya.
 export default defineConfig({
   server: { port: 5173 },
   resolve: {
@@ -23,7 +23,7 @@ export default defineConfig({
       prerender: {
         enabled: true,
         crawlLinks: false,
-        filter: ({ path }) => path === '/' || path === '/sejarah',
+        filter: ({ path }) => path === '/sejarah',
       },
     }),
     viteReact(),

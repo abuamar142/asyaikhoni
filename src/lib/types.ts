@@ -100,6 +100,29 @@ export type SantriKiosk = {
   tahunMasuk: number | null
 }
 
+export type GaleriKategori = 'Gedung' | 'Fasilitas' | 'Kegiatan' | 'Detail'
+
+export type GaleriVarian = {
+  lebar: number
+  avif: string
+  webp: string
+}
+
+export type GaleriFoto = {
+  id: string
+  caption: string
+  kategori: GaleriKategori
+  alt: string
+  width: number
+  height: number
+  varian: GaleriVarian[]
+  urutan: number
+  tampil: boolean
+  tampilBeranda: boolean
+  createdAt: string
+  updatedAt: string
+}
+
 export type Setoran = {
   id: string
   santriId: string

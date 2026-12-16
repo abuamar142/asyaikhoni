@@ -27,6 +27,7 @@
     "postgres": "^4.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
     "srvx": "^1.0.8",
     "tailwind-merge": "^3.7.1",
     "zod": "^4.6.7"

@@ -11,6 +11,8 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core'
 
+import type { GaleriKategori, GaleriVarian } from '../lib/types'
+
 export type LyricRow = {
   id?: string
   arab: string
@@ -174,6 +176,33 @@ export const pengaturan = pgTable('pengaturan', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+/**
+ * Foto galeri publik. File gambar dan varian responsifnya disimpan di disk
+ * (static `public/galeri` untuk foto bawaan, `UPLOAD_DIR` untuk unggahan
+ * admin); baris ini menyimpan metadata dan urutan tampilnya.
+ */
+export const galeris = pgTable(
+  'galeris',
+  {
+    id: text('id').primaryKey(),
+    caption: text('caption').notNull(),
+    kategori: text('kategori').$type<GaleriKategori>().notNull().default('Kegiatan'),
+    alt: text('alt').notNull().default(''),
+    width: integer('width').notNull(),
+    height: integer('height').notNull(),
+    varian: jsonb('varian').$type<GaleriVarian[]>().notNull().default([]),
+    urutan: integer('urutan').notNull().default(0),
+    tampil: boolean('tampil').notNull().default(true),
+    tampilBeranda: boolean('tampil_beranda').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('idx_galeris_publik').on(t.urutan, t.createdAt).where(sql`${t.tampil} = true`),
+    index('idx_galeris_admin').on(t.urutan, t.createdAt),
+  ],
+)
+
 export type PendaftaranStatus = 'baru' | 'disetujui' | 'ditolak'
 
 /**
@@ -220,3 +249,4 @@ export type Amalan = typeof amalans.$inferSelect
 export type Kategori = typeof kategoris.$inferSelect
 export type Santri = typeof santris.$inferSelect
 export type Setoran = typeof setorans.$inferSelect
+export type Galeri = typeof galeris.$inferSelect

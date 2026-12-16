@@ -12,6 +12,7 @@ import {
   ClipboardList,
   ExternalLink,
   GraduationCap,
+  Image as ImageIcon,
   LogOut,
   Menu,
   Settings2,
@@ -58,6 +59,10 @@ const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
       { to: '/admin/santri', label: 'Santri', icon: GraduationCap },
       { to: '/admin/setoran', label: 'Setoran', icon: BookOpenCheck },
     ],
+  },
+  {
+    label: 'Konten',
+    items: [{ to: '/admin/galeri', label: 'Galeri', icon: ImageIcon }],
   },
   {
     label: 'Katalog amalan',

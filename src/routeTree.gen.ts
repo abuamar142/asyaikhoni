@@ -19,6 +19,7 @@ import { Route as SejarahRouteImport } from './routes/sejarah'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAmalanRouteImport } from './routes/admin/amalan'
+import { Route as AdminGaleriRouteImport } from './routes/admin/galeri'
 import { Route as AdminKategoriRouteImport } from './routes/admin/kategori'
 import { Route as AdminPendaftaranRouteImport } from './routes/admin/pendaftaran'
 import { Route as AdminPengaturanRouteImport } from './routes/admin/pengaturan'
@@ -29,6 +30,7 @@ import { Route as AmalanSlugRouteImport } from './routes/amalan/$slug'
 import { Route as AmalanKoleksiRouteImport } from './routes/amalan/koleksi'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiUploadRouteImport } from './routes/api/upload'
+import { Route as ApiUploadGaleriRouteImport } from './routes/api/upload-galeri'
 import { Route as KioskSetoranRouteImport } from './routes/kiosk/setoran'
 import { Route as UploadsFileRouteImport } from './routes/uploads/$file'
 import { Route as AmalanShareShareIdRouteImport } from './routes/amalan/share/$shareId'
@@ -84,6 +86,11 @@ const AdminAmalanRoute = AdminAmalanRouteImport.update({
   path: '/amalan',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminGaleriRoute = AdminGaleriRouteImport.update({
+  id: '/galeri',
+  path: '/galeri',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminKategoriRoute = AdminKategoriRouteImport.update({
   id: '/kategori',
   path: '/kategori',
@@ -134,6 +141,11 @@ const ApiUploadRoute = ApiUploadRouteImport.update({
   path: '/api/upload',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiUploadGaleriRoute = ApiUploadGaleriRouteImport.update({
+  id: '/api/upload-galeri',
+  path: '/api/upload-galeri',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KioskSetoranRoute = KioskSetoranRouteImport.update({
   id: '/kiosk/setoran',
   path: '/kiosk/setoran',
@@ -165,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/sejarah': typeof SejarahRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/amalan': typeof AdminAmalanRoute
+  '/admin/galeri': typeof AdminGaleriRoute
   '/admin/kategori': typeof AdminKategoriRoute
   '/admin/pendaftaran': typeof AdminPendaftaranRoute
   '/admin/pengaturan': typeof AdminPengaturanRoute
@@ -174,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/amalan/koleksi': typeof AmalanKoleksiRoute
   '/api/health': typeof ApiHealthRoute
   '/api/upload': typeof ApiUploadRoute
+  '/api/upload-galeri': typeof ApiUploadGaleriRoute
   '/kiosk/setoran': typeof KioskSetoranRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin/': typeof AdminIndexRoute
@@ -190,6 +204,7 @@ export interface FileRoutesByTo {
   '/sejarah': typeof SejarahRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/amalan': typeof AdminAmalanRoute
+  '/admin/galeri': typeof AdminGaleriRoute
   '/admin/kategori': typeof AdminKategoriRoute
   '/admin/pendaftaran': typeof AdminPendaftaranRoute
   '/admin/pengaturan': typeof AdminPengaturanRoute
@@ -199,6 +214,7 @@ export interface FileRoutesByTo {
   '/amalan/koleksi': typeof AmalanKoleksiRoute
   '/api/health': typeof ApiHealthRoute
   '/api/upload': typeof ApiUploadRoute
+  '/api/upload-galeri': typeof ApiUploadGaleriRoute
   '/kiosk/setoran': typeof KioskSetoranRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin': typeof AdminIndexRoute
@@ -217,6 +233,7 @@ export interface FileRoutesById {
   '/sejarah': typeof SejarahRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/amalan': typeof AdminAmalanRoute
+  '/admin/galeri': typeof AdminGaleriRoute
   '/admin/kategori': typeof AdminKategoriRoute
   '/admin/pendaftaran': typeof AdminPendaftaranRoute
   '/admin/pengaturan': typeof AdminPengaturanRoute
@@ -226,6 +243,7 @@ export interface FileRoutesById {
   '/amalan/koleksi': typeof AmalanKoleksiRoute
   '/api/health': typeof ApiHealthRoute
   '/api/upload': typeof ApiUploadRoute
+  '/api/upload-galeri': typeof ApiUploadGaleriRoute
   '/kiosk/setoran': typeof KioskSetoranRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin/': typeof AdminIndexRoute
@@ -245,6 +263,7 @@ export interface FileRouteTypes {
     | '/sejarah'
     | '/sitemap.xml'
     | '/admin/amalan'
+    | '/admin/galeri'
     | '/admin/kategori'
     | '/admin/pendaftaran'
     | '/admin/pengaturan'
@@ -254,6 +273,7 @@ export interface FileRouteTypes {
     | '/amalan/koleksi'
     | '/api/health'
     | '/api/upload'
+    | '/api/upload-galeri'
     | '/kiosk/setoran'
     | '/uploads/$file'
     | '/admin/'
@@ -270,6 +290,7 @@ export interface FileRouteTypes {
     | '/sejarah'
     | '/sitemap.xml'
     | '/admin/amalan'
+    | '/admin/galeri'
     | '/admin/kategori'
     | '/admin/pendaftaran'
     | '/admin/pengaturan'
@@ -279,6 +300,7 @@ export interface FileRouteTypes {
     | '/amalan/koleksi'
     | '/api/health'
     | '/api/upload'
+    | '/api/upload-galeri'
     | '/kiosk/setoran'
     | '/uploads/$file'
     | '/admin'
@@ -296,6 +318,7 @@ export interface FileRouteTypes {
     | '/sejarah'
     | '/sitemap.xml'
     | '/admin/amalan'
+    | '/admin/galeri'
     | '/admin/kategori'
     | '/admin/pendaftaran'
     | '/admin/pengaturan'
@@ -305,6 +328,7 @@ export interface FileRouteTypes {
     | '/amalan/koleksi'
     | '/api/health'
     | '/api/upload'
+    | '/api/upload-galeri'
     | '/kiosk/setoran'
     | '/uploads/$file'
     | '/admin/'
@@ -326,6 +350,7 @@ export interface RootRouteChildren {
   AmalanKoleksiRoute: typeof AmalanKoleksiRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiUploadRoute: typeof ApiUploadRoute
+  ApiUploadGaleriRoute: typeof ApiUploadGaleriRoute
   KioskSetoranRoute: typeof KioskSetoranRoute
   UploadsFileRoute: typeof UploadsFileRoute
   AmalanIndexRoute: typeof AmalanIndexRoute
@@ -405,6 +430,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAmalanRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/galeri': {
+      id: '/admin/galeri'
+      path: '/galeri'
+      fullPath: '/admin/galeri'
+      preLoaderRoute: typeof AdminGaleriRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/kategori': {
       id: '/admin/kategori'
       path: '/kategori'
@@ -475,6 +507,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiUploadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/upload-galeri': {
+      id: '/api/upload-galeri'
+      path: '/api/upload-galeri'
+      fullPath: '/api/upload-galeri'
+      preLoaderRoute: typeof ApiUploadGaleriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kiosk/setoran': {
       id: '/kiosk/setoran'
       path: '/kiosk/setoran'
@@ -508,6 +547,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminAmalanRoute: typeof AdminAmalanRoute
+  AdminGaleriRoute: typeof AdminGaleriRoute
   AdminKategoriRoute: typeof AdminKategoriRoute
   AdminPendaftaranRoute: typeof AdminPendaftaranRoute
   AdminPengaturanRoute: typeof AdminPengaturanRoute
@@ -518,6 +558,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAmalanRoute: AdminAmalanRoute,
+  AdminGaleriRoute: AdminGaleriRoute,
   AdminKategoriRoute: AdminKategoriRoute,
   AdminPendaftaranRoute: AdminPendaftaranRoute,
   AdminPengaturanRoute: AdminPengaturanRoute,
@@ -541,6 +582,7 @@ const rootRouteChildren: RootRouteChildren = {
   AmalanKoleksiRoute: AmalanKoleksiRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiUploadRoute: ApiUploadRoute,
+  ApiUploadGaleriRoute: ApiUploadGaleriRoute,
   KioskSetoranRoute: KioskSetoranRoute,
   UploadsFileRoute: UploadsFileRoute,
   AmalanIndexRoute: AmalanIndexRoute,

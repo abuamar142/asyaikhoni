@@ -2,11 +2,8 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 
-import {
-  galeriSrc,
-  galeriSrcSet,
-  type GaleriFoto,
-} from '@/data/galeri'
+import { fallbackGaleri, galeriSrcSet } from '@/lib/galeri'
+import type { GaleriFoto } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 export function GaleriImage({
@@ -22,13 +19,14 @@ export function GaleriImage({
   loading?: 'eager' | 'lazy'
   fetchPriority?: 'high' | 'low' | 'auto'
 }) {
-  const fallbackWidth = foto.variants[Math.min(1, foto.variants.length - 1)] ?? foto.variants[0]
+  const fallback = fallbackGaleri(foto)
+  if (!fallback) return null
   return (
     <picture>
-      <source type="image/avif" srcSet={galeriSrcSet(foto, 'avif')} sizes={sizes} />
+      <source type="image/avif" srcSet={galeriSrcSet(foto.varian, 'avif')} sizes={sizes} />
       <img
-        src={galeriSrc(foto.slug, fallbackWidth, 'webp')}
-        srcSet={galeriSrcSet(foto, 'webp')}
+        src={fallback.webp}
+        srcSet={galeriSrcSet(foto.varian, 'webp')}
         sizes={sizes}
         alt={foto.alt}
         width={foto.width}
@@ -60,7 +58,7 @@ export function GalleryCollection({
       <div className={cn('gap-4', layout === 'teaser' ? 'columns-1 sm:columns-2' : 'columns-1 sm:columns-2 lg:columns-3')}>
         {photos.map((foto, index) => (
           <button
-            key={foto.slug}
+            key={foto.id}
             type="button"
             onClick={() => setActive(index)}
             aria-label={`Lihat foto: ${foto.caption}`}

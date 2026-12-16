@@ -19,8 +19,8 @@ import {
 import type { ComponentType } from 'react'
 
 import { GaleriImage, GalleryCollection } from '@/components/galeri/gallery'
-import { ambilFoto, galeri, galeriTeaser } from '@/data/galeri'
 import { pondok } from '@/data/pondok'
+import type { GaleriFoto } from '@/lib/types'
 
 type IconProps = { className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }
 
@@ -40,14 +40,13 @@ const FACILITY_ICONS: Record<string, ComponentType<IconProps>> = {
   restaurant: UtensilsCrossed,
 }
 
-const FOTO_GEDUNG = ambilFoto('gedung-pondok')
-const FOTO_ABOUT = [ambilFoto('karpet-mushola'), ambilFoto('mushaf-saku')] as const
-
-export function Hero() {
+export function Hero({ foto }: { foto?: GaleriFoto }) {
   return (
     <section id="home" className="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-paper to-amber-50">
       <div aria-hidden="true" className="paper-texture pointer-events-none absolute inset-0 opacity-[0.05]" />
-      <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_0.9fr]">
+      <div
+        className={`relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 py-16 sm:px-6 sm:py-24 ${foto ? 'lg:grid-cols-[1.1fr_0.9fr]' : ''}`}
+      >
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-emerald-800 uppercase">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -82,31 +81,33 @@ export function Hero() {
           </dl>
         </div>
 
-        <figure className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] border border-emerald-100/70" />
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-xl">
-            <GaleriImage
-              foto={FOTO_GEDUNG}
-              sizes="(min-width: 1280px) 540px, (min-width: 1024px) 42vw, (min-width: 640px) 76vw, 92vw"
-              loading="eager"
-              fetchPriority="high"
-              className="aspect-[4/3] w-full object-cover"
-            />
-            <figcaption className="flex items-center justify-between gap-3 px-4 py-3 text-xs text-stone-600">
-              <span className="font-medium text-stone-800">Gedung PPTQ Asy-Syaikhoni</span>
-              <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] text-emerald-700">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                Nganjuk
-              </span>
-            </figcaption>
-          </div>
-        </figure>
+        {foto ? (
+          <figure className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] border border-emerald-100/70" />
+            <div className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-xl">
+              <GaleriImage
+                foto={foto}
+                sizes="(min-width: 1280px) 540px, (min-width: 1024px) 42vw, (min-width: 640px) 76vw, 92vw"
+                loading="eager"
+                fetchPriority="high"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption className="flex items-center justify-between gap-3 px-4 py-3 text-xs text-stone-600">
+                <span className="font-medium text-stone-800">{foto.caption}</span>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] text-emerald-700">
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  Nganjuk
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+        ) : null}
       </div>
     </section>
   )
 }
 
-export function AboutSection() {
+export function AboutSection({ fotos }: { fotos: GaleriFoto[] }) {
   return (
     <section id="about" className="border-y border-line bg-white">
       <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-16 sm:px-6 lg:grid-cols-2 lg:py-20">
@@ -142,8 +143,8 @@ export function AboutSection() {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          {FOTO_ABOUT.map((foto) => (
-            <figure key={foto.slug} className="overflow-hidden rounded-2xl border border-line bg-paper shadow-sm">
+          {fotos.map((foto) => (
+            <figure key={foto.id} className="overflow-hidden rounded-2xl border border-line bg-paper shadow-sm">
               <GaleriImage
                 foto={foto}
                 sizes="(min-width: 1280px) 300px, (min-width: 1024px) 24vw, (min-width: 640px) 45vw, 92vw"
@@ -248,7 +249,8 @@ export function FacilitiesSection() {
   )
 }
 
-export function GalleryTeaser() {
+export function GalleryTeaser({ fotos, total }: { fotos: GaleriFoto[]; total: number }) {
+  if (fotos.length === 0) return null
   return (
     <section id="galeri" className="bg-paper">
       <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-6 lg:py-20">
@@ -266,12 +268,12 @@ export function GalleryTeaser() {
             to="/galeri"
             className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-stone-700 shadow-sm transition-colors hover:border-emerald-200 hover:bg-emerald-50"
           >
-            Lihat semua {galeri.length} foto
+            Lihat semua {total} foto
             <ArrowRight className="h-4 w-4 text-emerald-700" aria-hidden="true" />
           </Link>
         </div>
         <div className="mt-10">
-          <GalleryCollection photos={galeriTeaser} layout="teaser" />
+          <GalleryCollection photos={fotos} layout="teaser" />
         </div>
       </div>
     </section>

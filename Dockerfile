@@ -10,8 +10,8 @@ FROM oven/bun:1.4-slim AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# Nilai dummy: build hanya merender / dan /sejarah. Server bundle di-import
-# saat prerender, jadi modul auth butuh secret, bukan koneksi database.
+# Nilai dummy: build hanya merender /sejarah. Server bundle di-import saat
+# prerender, jadi modul auth butuh secret, bukan koneksi database.
 ENV DATABASE_URL=postgres://build:build@127.0.0.1:5432/build \
     BETTER_AUTH_SECRET=build-only-secret-0123456789abcdef \
     BETTER_AUTH_URL=http://localhost:8094 \

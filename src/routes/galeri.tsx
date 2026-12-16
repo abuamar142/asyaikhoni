@@ -1,13 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Play } from 'lucide-react'
+import { Image as ImageIcon, Play } from 'lucide-react'
 
 import { GalleryCollection } from '@/components/galeri/gallery'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { galeri } from '@/data/galeri'
+import { EmptyState } from '@/components/ui'
 import { pondok } from '@/data/pondok'
+import { listGaleriPublik } from '@/server/galeri'
 
 export const Route = createFileRoute('/galeri')({
+  loader: async () => ({ fotos: await listGaleriPublik() }),
   head: () => ({
     meta: [
       { title: 'Galeri · PPTQ Asy-Syaikhoni' },
@@ -29,6 +31,8 @@ export const Route = createFileRoute('/galeri')({
 })
 
 function GaleriPage() {
+  const { fotos } = Route.useLoaderData()
+
   return (
     <div className="min-h-dvh bg-paper">
       <SiteHeader />
@@ -42,13 +46,21 @@ function GaleriPage() {
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-base">
               Suasana belajar, ibadah, dan kebersamaan santri di PPTQ Asy-Syaikhoni, Nganjuk.
             </p>
-            <p className="mt-3 text-xs font-medium text-stone-500">{galeri.length} foto · dokumentasi pondok</p>
+            <p className="mt-3 text-xs font-medium text-stone-500">{fotos.length} foto · dokumentasi pondok</p>
           </div>
         </section>
 
         <section className="bg-white">
           <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-6 lg:py-20">
-            <GalleryCollection photos={galeri} />
+            {fotos.length === 0 ? (
+              <EmptyState
+                icon={<ImageIcon className="h-5 w-5" aria-hidden="true" />}
+                title="Belum ada foto"
+                description="Pengurus pondok belum menambahkan foto ke galeri."
+              />
+            ) : (
+              <GalleryCollection photos={fotos} />
+            )}
 
             <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-paper px-5 py-5 sm:flex-row sm:items-center sm:px-6">
               <div>
