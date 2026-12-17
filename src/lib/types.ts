@@ -21,7 +21,6 @@ export type Practice = {
   summary: string
   category: string
   categoryIds: string[]
-  iconUrl: string
   sortOrder: number
   active: boolean
   contentVersion: number

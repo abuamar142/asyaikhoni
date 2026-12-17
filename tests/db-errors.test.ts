@@ -6,9 +6,9 @@ describe('uniqueViolation', () => {
   it('menemukan 23505 di cause bersarang', () => {
     const error = {
       message: 'Failed query',
-      cause: { code: '23505', constraint_name: 'students_nik_unique' },
+      cause: { code: '23505', constraint_name: 'students_nik_key' },
     }
-    expect(uniqueViolation(error)).toBe('students_nik_unique')
+    expect(uniqueViolation(error)).toBe('students_nik_key')
   })
 
   it('mengembalikan string kosong bila nama constraint tidak ada', () => {

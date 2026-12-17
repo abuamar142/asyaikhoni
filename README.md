@@ -56,7 +56,6 @@ src/
 │  ├─ admin/{santri,amalan,kategori,pendaftaran,pengaturan,setoran,galeri}.tsx
 │  ├─ kiosk/setoran.tsx    # input setoran hafalan (admin)
 │  ├─ api/auth/$.ts        # Better Auth handler
-│  ├─ api/upload.ts        # upload ikon (admin)
 │  ├─ api/upload-gallery.ts # upload foto galeri + varian AVIF/WebP (admin)
 │  ├─ api/health.ts
 │  ├─ uploads/$file.ts     # serve file upload

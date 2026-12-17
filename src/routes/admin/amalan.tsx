@@ -233,24 +233,13 @@ function PracticeAdminPage() {
                 {items.map((practice) => (
                   <tr key={practice.id} className="transition-colors hover:bg-admin-head/70">
                     <td className="px-4 py-3">
-                      <div className="flex items-center gap-2.5">
-                        {practice.iconUrl ? (
-                          <img
-                            src={practice.iconUrl}
-                            alt=""
-                            width={28}
-                            height={28}
-                            className="h-7 w-7 shrink-0 rounded-md border border-line object-cover"
-                          />
+                      <div className="min-w-0">
+                        <p className="font-semibold text-stone-800">{practice.title}</p>
+                        {practice.summary ? (
+                          <p className="mt-0.5 max-w-[38ch] truncate text-[11px] text-stone-400">
+                            {practice.summary}
+                          </p>
                         ) : null}
-                        <div className="min-w-0">
-                          <p className="font-semibold text-stone-800">{practice.title}</p>
-                          {practice.summary ? (
-                            <p className="mt-0.5 max-w-[38ch] truncate text-[11px] text-stone-400">
-                              {practice.summary}
-                            </p>
-                          ) : null}
-                        </div>
                       </div>
                     </td>
                     <td className="hidden px-4 py-3 font-mono text-xs text-stone-500 lg:table-cell">

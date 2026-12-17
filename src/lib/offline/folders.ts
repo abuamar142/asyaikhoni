@@ -1,6 +1,6 @@
 import { db, ensureDbReady, type LocalFolder } from './db'
 
-export type Folder = Pick<LocalFolder, 'id' | 'name' | 'parent_id'>
+type Folder = Pick<LocalFolder, 'id' | 'name' | 'parent_id'>
 
 export async function createFolder(name: string, parentId: number | null): Promise<number> {
   await ensureDbReady()

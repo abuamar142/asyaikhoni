@@ -1,4 +1,4 @@
-import { ImagePlus, Plus, X } from 'lucide-react'
+import { Plus, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
 import { useToast } from '@/components/providers'
@@ -16,7 +16,6 @@ type FormState = {
   summary: string
   category: string
   categoryIds: string[]
-  iconUrl: string
   sortOrder: string
   active: boolean
   lyrics: LyricDraft[]
@@ -29,7 +28,6 @@ function initialState(practice: Practice | null): FormState {
     summary: practice?.summary ?? '',
     category: practice?.category ?? '',
     categoryIds: practice?.categoryIds ?? [],
-    iconUrl: practice?.iconUrl ?? '',
     sortOrder: String(practice?.sortOrder ?? 0),
     active: practice?.active ?? true,
     lyrics:
@@ -56,7 +54,6 @@ export function PracticeForm({
   const [values, setValues] = useState<FormState>(() => initialState(practice))
   const [slugTouched, setSlugTouched] = useState(Boolean(practice?.slug))
   const [busy, setBusy] = useState(false)
-  const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const activeCount = useMemo(
@@ -90,24 +87,6 @@ export function PracticeForm({
     }))
   }
 
-  async function handleUpload(file: File) {
-    setUploading(true)
-    setError(null)
-    try {
-      const form = new FormData()
-      form.append('file', file)
-      const response = await fetch('/api/upload', { method: 'POST', body: form })
-      const json = (await response.json()) as { url?: string; error?: string }
-      if (!response.ok || !json.url) throw new Error(json.error ?? 'Upload gagal')
-      set('iconUrl', json.url)
-      push('Ikon diunggah', 'success')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Upload gagal')
-    } finally {
-      setUploading(false)
-    }
-  }
-
   function toggleCategory(id: string) {
     setValues((prev) => {
       const active = prev.categoryIds.includes(id)
@@ -137,7 +116,6 @@ export function PracticeForm({
         summary: values.summary,
         category: values.category,
         categoryIds: values.categoryIds,
-        iconUrl: values.iconUrl,
         sortOrder: Number(values.sortOrder) || 0,
         active: values.active,
         lyrics: values.lyrics.map((row) => ({
@@ -257,42 +235,6 @@ export function PracticeForm({
       </FormSection>
 
       <div className="border-t border-line pt-5">
-        <p className="text-xs font-semibold text-stone-700">Ikon</p>
-        <div className="mt-2 flex flex-wrap items-center gap-3">
-          {values.iconUrl ? (
-            <img
-              src={values.iconUrl}
-              alt="Pratinjau ikon"
-              className="h-14 w-14 rounded-lg border border-line bg-white object-cover"
-            />
-          ) : (
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-lg border border-dashed border-stone-300 text-stone-400">
-              <ImagePlus className="h-5 w-5" aria-hidden="true" />
-            </span>
-          )}
-          <label className="inline-flex h-10 cursor-pointer items-center rounded-lg border border-line bg-white px-4 text-sm font-semibold text-stone-700 shadow-sm transition-colors hover:border-emerald-200 hover:bg-emerald-50 focus-within:ring-2 focus-within:ring-emerald-600/30">
-            {uploading ? 'Mengunggah…' : 'Pilih gambar'}
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml"
-              className="sr-only"
-              onChange={(event) => {
-                const file = event.target.files?.[0]
-                if (file) void handleUpload(file)
-                event.target.value = ''
-              }}
-            />
-          </label>
-          {values.iconUrl ? (
-            <Button variant="ghost" size="sm" onClick={() => set('iconUrl', '')}>
-              Hapus ikon
-            </Button>
-          ) : null}
-          <span className="text-[11px] text-stone-400">Maks 5 MB. PNG/JPEG/WebP/AVIF/SVG.</span>
-        </div>
-      </div>
-
-      <div className="border-t border-line pt-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold text-stone-700">Lirik</p>
@@ -350,7 +292,7 @@ export function PracticeForm({
         <Button variant="secondary" onClick={onCancel} disabled={busy}>
           Batal
         </Button>
-        <Button type="submit" disabled={busy || uploading}>
+        <Button type="submit" disabled={busy}>
           {busy ? 'Menyimpan…' : practice ? 'Simpan perubahan' : 'Buat amalan'}
         </Button>
       </div>

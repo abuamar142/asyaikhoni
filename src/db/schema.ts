@@ -11,16 +11,9 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core'
 
-import type { GalleryCategory, GalleryVariant } from '../lib/types'
+import type { GalleryCategory, GalleryVariant, Gender, LyricRow, Program } from '../lib/types'
 
-export type LyricRow = {
-  id?: string
-  arab: string
-  latin: string | null
-}
-
-export type Program = 'pptq' | 'tpq'
-export type Gender = 'M' | 'F'
+export type { Gender, Program } from '../lib/types'
 
 /** Pengelompokan amalan. */
 export const categories = pgTable(
@@ -49,7 +42,6 @@ export const practices = pgTable(
     summary: text('summary').notNull().default(''),
     category: text('category').notNull().default(''),
     categoryIds: jsonb('category_ids').$type<string[]>().notNull().default([]),
-    iconUrl: text('icon_url').notNull().default(''),
     sortOrder: integer('sort_order').notNull().default(0),
     active: boolean('active').notNull().default(true),
     contentVersion: integer('content_version').notNull().default(1),
@@ -105,7 +97,7 @@ export const students = pgTable(
     id: text('id').primaryKey(),
     program: text('program').$type<Program>().notNull(),
     name: text('name').notNull(),
-    nik: text('nik').unique(),
+    nik: text('nik'),
     birthPlace: text('birth_place').notNull().default(''),
     birthDate: text('birth_date'),
     gender: text('gender').$type<Gender>(),
@@ -123,8 +115,9 @@ export const students = pgTable(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    index('idx_students_list').on(t.program, t.active, t.name),
-    index('idx_students_deleted').on(t.deletedAt),
+    uniqueIndex('students_nik_key')
+      .on(t.nik)
+      .where(sql`${t.nik} is not null and ${t.deletedAt} is null`),
     index('idx_students_admin')
       .on(t.program, t.name)
       .where(sql`${t.deletedAt} is null`),

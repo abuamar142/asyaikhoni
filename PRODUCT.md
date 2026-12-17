@@ -47,7 +47,6 @@ memanggil server function, dan server function memakai Drizzle langsung.
 | `/admin/setoran` | SSR | daftar setoran hafalan |
 | `/kiosk/setoran` | SSR | input setoran, admin only |
 | `/api/auth/$` | server route | handler Better Auth |
-| `/api/upload` | server route | admin only, ≤5 MB |
 | `/api/upload-gallery` | server route | admin only, foto galeri + varian |
 | `/uploads/$file` | server route | serve file dengan cache immutable |
 | `/api/health` | server route | health check Docker/nginx |
@@ -75,10 +74,10 @@ Aturan: setiap fungsi yang menyentuh data admin memanggil
 
 | Tabel | Kolom penting |
 |---|---|
-| `practices` | `id`, `title`, `slug` unik, `summary`, `category`, `category_ids` jsonb, `icon_url`, `sort_order`, `active`, `content_version`, `lyrics` jsonb, `deleted_at` |
+| `practices` | `id`, `title`, `slug` unik, `summary`, `category`, `category_ids` jsonb, `sort_order`, `active`, `content_version`, `lyrics` jsonb, `deleted_at` |
 | `categories` | `id`, `name`, `slug` unik, `description` |
 | `share_bundles` | `id`, `public_share_id` unik (8 char), `title`, `items` jsonb (lirik dibekukan, key `practice_id`) |
-| `students` | `id`, `program` (pptq/tpq), `name`, `nik` unik nullable, `birth_place`, `birth_date`, `gender` (M/F), orang tua, `phone`, `entry_year`, `active`, `hide_from_public`, `notes`, `deleted_at` |
+| `students` | `id`, `program` (pptq/tpq), `name`, `nik` nullable (unik di antara santri yang belum dihapus), `birth_place`, `birth_date`, `gender` (M/F), orang tua, `phone`, `entry_year`, `active`, `hide_from_public`, `notes`, `deleted_at` |
 | `student_registrations` | `id`, `code` unik, `program`, data calon, `status` (pending/approved/rejected), `student_id`, `admin_notes`, `reviewed_by`, `reviewed_at` |
 | `settings` | `key` primer (`public_students`), `value` jsonb, `updated_at` |
 | `submissions` | `id`, `student_id`, `surah`/`surah_to`, `surah_name`/`surah_to_name`, `verse_from`/`verse_to`, `recorded_by`, `created_at` |

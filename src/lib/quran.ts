@@ -1,4 +1,4 @@
-export type Surah = {
+type Surah = {
   no: number
   name: string
   verses: number
@@ -125,7 +125,7 @@ export const SURAH: readonly Surah[] = [
   { no: 114, name: 'An-Nas', verses: 6 },
 ]
 
-export type Juz = { no: number; surah: number; verse: number }
+type Juz = { no: number; surah: number; verse: number }
 
 /**
  * Awal setiap juz pada pembagian mushaf standar. Juz tidak disimpan di database:

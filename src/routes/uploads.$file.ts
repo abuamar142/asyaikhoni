@@ -8,7 +8,6 @@ const TYPES: Record<string, string> = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.avif': 'image/avif',
-  '.svg': 'image/svg+xml',
 }
 
 export const Route = createFileRoute('/uploads/$file')({

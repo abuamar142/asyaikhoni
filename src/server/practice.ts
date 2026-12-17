@@ -12,7 +12,7 @@ import type {
   PracticeDetail,
   PracticeSummary,
 } from '@/lib/types'
-import { slugify } from '@/lib/utils'
+import { likePattern, slugify } from '@/lib/utils'
 import { requireAdminSession } from '@/server/session.server'
 
 const lyricSchema = z.array(
@@ -31,7 +31,6 @@ function present(row: typeof practices.$inferSelect): Practice {
     summary: row.summary,
     category: row.category,
     categoryIds: row.categoryIds ?? [],
-    iconUrl: row.iconUrl,
     sortOrder: row.sortOrder,
     active: row.active,
     contentVersion: row.contentVersion,
@@ -59,7 +58,6 @@ const practiceListFields = {
   summary: practices.summary,
   category: practices.category,
   categoryIds: practices.categoryIds,
-  iconUrl: practices.iconUrl,
   sortOrder: practices.sortOrder,
   active: practices.active,
   contentVersion: practices.contentVersion,
@@ -74,7 +72,6 @@ type PracticeListRow = {
   summary: string
   category: string
   categoryIds: string[]
-  iconUrl: string
   sortOrder: number
   active: boolean
   contentVersion: number
@@ -90,7 +87,6 @@ function presentSummary(row: PracticeListRow): PracticeSummary {
     summary: row.summary,
     category: row.category,
     categoryIds: row.categoryIds ?? [],
-    iconUrl: row.iconUrl,
     sortOrder: row.sortOrder,
     active: row.active,
     contentVersion: row.contentVersion,
@@ -134,7 +130,7 @@ export const listPractices = createServerFn({ method: 'GET' })
     const conditions = [eq(practices.active, true), isNull(practices.deletedAt)]
 
     if (data?.q) {
-      const pattern = `%${data.q.replace(/[%_]/g, '\\$&')}%`
+      const pattern = likePattern(data.q)
       conditions.push(or(ilike(practices.title, pattern), ilike(practices.summary, pattern))!)
     }
     if (data?.categoryIds?.length) {
@@ -211,7 +207,7 @@ export const listAdminPractices = createServerFn({ method: 'GET' })
     const conditions = [isNull(practices.deletedAt)]
 
     if (data?.q) {
-      const pattern = `%${data.q.replace(/[%_]/g, '\\$&')}%`
+      const pattern = likePattern(data.q)
       conditions.push(or(ilike(practices.title, pattern), ilike(practices.slug, pattern))!)
     }
     if (data?.active && data.active !== 'all') {
@@ -239,7 +235,6 @@ const practiceFields = {
   summary: z.string().trim().max(1000).optional(),
   category: z.string().trim().max(120).optional(),
   categoryIds: z.array(z.string()).max(20).optional(),
-  iconUrl: z.string().trim().max(500).optional(),
   sortOrder: z.number().int().min(0).max(10000).optional(),
   active: z.boolean().optional(),
   lyrics: lyricSchema.optional(),
@@ -281,7 +276,6 @@ export const savePractice = createServerFn({ method: 'POST' })
       summary: data.summary ?? '',
       category: data.category ?? '',
       categoryIds: data.categoryIds ?? [],
-      iconUrl: data.iconUrl ?? '',
       sortOrder: data.sortOrder ?? 0,
       active: data.active ?? true,
       lyrics: cleanLyrics(data.lyrics),

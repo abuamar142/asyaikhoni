@@ -33,7 +33,6 @@ async function seedPractices() {
       summary?: string
       category?: string
       categoryIds?: string[]
-      iconUrl?: string
       sortOrder?: number
       active?: boolean
       contentVersion?: number
@@ -55,7 +54,6 @@ async function seedPractices() {
     summary: p.summary ?? '',
     category: p.category ?? '',
     categoryIds: p.categoryIds ?? [],
-    iconUrl: p.iconUrl ?? '',
     sortOrder: p.sortOrder ?? 0,
     active: p.active ?? true,
     contentVersion: p.contentVersion ?? 1,

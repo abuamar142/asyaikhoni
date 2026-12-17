@@ -57,6 +57,13 @@
       "when": 1797390943945,
       "tag": "0007_rename_to_english",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797509136482,
+      "tag": "0008_cleanup_icon_nik_index",
+      "breakpoints": true
     }
   ]
 }

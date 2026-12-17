@@ -85,7 +85,6 @@ function PracticeDetailPage() {
       summary: local.summary ?? '',
       category: '',
       categoryIds: [],
-      iconUrl: '',
       sortOrder: 0,
       active: true,
       contentVersion: 1,

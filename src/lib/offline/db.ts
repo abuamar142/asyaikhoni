@@ -51,7 +51,7 @@ export async function ensureDbReady(): Promise<void> {
   if (!db.isOpen()) await db.open()
 }
 
-export type SavedSource = {
+type SavedSource = {
   id?: string
   title: string
   slug: string
@@ -103,7 +103,7 @@ export async function savePractice(
   }
 }
 
-export type PracticeBatchItem = {
+type PracticeBatchItem = {
   source: SavedSource
   lyrics: readonly unknown[] | null | undefined
   folderId: number
