@@ -92,6 +92,7 @@ Perintah lain:
 ```bash
 bun run typecheck
 bun run test                  # vitest (validasi pendaftaran, NIK/HP, logika setoran)
+TEST_DATABASE_URL=postgres://asyaikhoni:asyaikhoni@127.0.0.1:5458/asyaikhoni_test bun run test:db  # integrasi DB (database uji di-reset)
 bun run build                 # SSR + prerender /sejarah
 bun run db:generate           # setelah mengubah src/db/schema.ts
 ```
@@ -149,6 +150,21 @@ curl -fsS http://127.0.0.1:8094/api/health
 `--force-recreate` wajib: tag `:latest` tidak berubah, Compose tidak akan
 mengganti container bila hanya isi image yang berubah.
 
+### Backup
+
+`/opt/ops/bin/backup.sh` (cron 02:00) menulis ke `/home/ubuntu/backups/<tanggal>/`:
+
+- `asyaikhoni-web-prod.sql.gz`: dump database `asyaikhoni-app-db`.
+- `asyaikhoni-web-uploads-prod.tar.gz`: isi volume `asyaikhoni-uploads` (foto galeri dari admin).
+
+`backup-offsite.sh` (cron 03:00) menyalin keduanya ke R2. Uji pemulihan dari R2
+ke Postgres sementara, membandingkan jumlah baris dengan prod dan memastikan semua
+file galeri yang dirujuk database ada di arsip:
+
+```bash
+sudo /opt/ops/bin/restore-test-asyaikhoni.sh
+```
+
 Impor santri sekali (PII tidak masuk image; mount dari host):
 
 ```bash
@@ -164,6 +180,10 @@ server {
     server_name asyaikhoni.abuamar.online;
 
     client_max_body_size 6m;
+
+    # Wajib: app memakai X-Real-IP untuk pembatas laju. Tanpa ini semua
+    # pengunjung terlihat sebagai IP Cloudflare.
+    include snippets/cloudflare-real-ip.conf;
 
     location / {
         proxy_pass http://127.0.0.1:8094;
