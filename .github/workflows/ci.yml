@@ -1,0 +1,56 @@
+# CI: memeriksa typecheck, unit test, integration test database, dan build.
+# Deploy tidak dijalankan di sini — deploy tetap manual lewat script di VPS.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: asyaikhoni
+          POSTGRES_PASSWORD: asyaikhoni
+          POSTGRES_DB: asyaikhoni
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U asyaikhoni -d asyaikhoni"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Unit test
+        run: bun run test
+      - name: Integration test database
+        run: bun run test:db
+        env:
+          TEST_DATABASE_URL: postgres://asyaikhoni:asyaikhoni@localhost:5432/asyaikhoni_test
+      - name: Build
+        run: bun run build
+        env:
+          DATABASE_URL: postgres://build:build@127.0.0.1:5432/build
+          BETTER_AUTH_SECRET: build-only-secret-0123456789abcdef
+          BETTER_AUTH_URL: http://localhost:8094
+          NODE_ENV: production
