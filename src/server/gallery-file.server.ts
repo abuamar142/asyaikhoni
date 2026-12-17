@@ -3,19 +3,14 @@ import { basename, join } from 'node:path'
 
 import sharp from 'sharp'
 
-import { planVariants } from '@/lib/gallery'
+import { isGalleryUploadUrl, planVariants } from '@/lib/gallery'
 import type { GalleryVariant } from '@/lib/types'
 
 function uploadDir(): string {
   return process.env.UPLOAD_DIR ?? './uploads'
 }
 
-/** Hanya berkas di folder upload yang boleh dihapus; aset statis tidak. */
-function isUploadFile(url: string): boolean {
-  return url.startsWith('/uploads/') && !url.includes('..')
-}
-
-export type ProcessedPhotoResult = {
+type ProcessedPhotoResult = {
   width: number
   height: number
   variants: GalleryVariant[]
@@ -74,7 +69,7 @@ export async function deleteGalleryFiles(variants: GalleryVariant[]): Promise<vo
   const names = new Set<string>()
   for (const item of variants) {
     for (const url of [item.avif, item.webp]) {
-      if (isUploadFile(url)) names.add(basename(url))
+      if (isGalleryUploadUrl(url)) names.add(basename(url))
     }
   }
   await Promise.all(

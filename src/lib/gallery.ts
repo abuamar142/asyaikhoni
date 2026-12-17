@@ -17,7 +17,7 @@ export const GALLERY_CATEGORY_LABELS: Record<GalleryCategory, string> = {
 
 export const GALLERY_MAX_BYTES = 5 * 1024 * 1024
 
-export const GALLERY_MIME = [
+const GALLERY_MIME = [
   'image/jpeg',
   'image/png',
   'image/webp',
@@ -37,6 +37,38 @@ export function planVariants(width: number): number[] {
   }
   result.add(Math.min(width, 1600))
   return [...result].sort((a, b) => a - b)
+}
+
+/** Path unggahan yang aman dihapus: hanya di bawah /uploads/, tanpa traversal. */
+export function isGalleryUploadUrl(url: string): boolean {
+  return url.startsWith('/uploads/') && !url.includes('..')
+}
+
+/**
+ * URL unggahan dari `candidates` yang tidak direferensikan baris galeri mana
+ * pun. Aset statis `/galeri/` tidak pernah dikembalikan.
+ */
+export function unreferencedUploadUrls(
+  candidates: GalleryVariant[],
+  rows: { variants: GalleryVariant[] }[],
+): string[] {
+  const referenced = new Set<string>()
+  for (const row of rows) {
+    for (const item of row.variants) {
+      referenced.add(item.avif)
+      referenced.add(item.webp)
+    }
+  }
+  const result: string[] = []
+  const seen = new Set<string>()
+  for (const item of candidates) {
+    for (const url of [item.avif, item.webp]) {
+      if (!isGalleryUploadUrl(url) || referenced.has(url) || seen.has(url)) continue
+      seen.add(url)
+      result.push(url)
+    }
+  }
+  return result
 }
 
 /** Validasi ringan file sebelum diproses sharp. Null berarti lolos. */

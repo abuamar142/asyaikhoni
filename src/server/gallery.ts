@@ -5,7 +5,7 @@ import { createServerFn } from '@tanstack/react-start'
 
 import { db } from '@/db/client'
 import { galleries, type Gallery } from '@/db/schema'
-import { GALLERY_CATEGORIES } from '@/lib/gallery'
+import { GALLERY_CATEGORIES, unreferencedUploadUrls } from '@/lib/gallery'
 import type { GalleryPhoto, GalleryVariant } from '@/lib/types'
 import { deleteGalleryFiles } from '@/server/gallery-file.server'
 import { requireAdminSession } from '@/server/session.server'
@@ -131,6 +131,18 @@ export const saveGallery = createServerFn({ method: 'POST' })
     const row = inserted[0]
     if (!row) throw new Error('Gagal menyimpan foto.')
     return present(row)
+  })
+
+export const discardGalleryUpload = createServerFn({ method: 'POST' })
+  .validator(z.object({ variants: z.array(variantSchema).min(1).max(8) }))
+  .handler(async ({ data }): Promise<{ ok: true }> => {
+    await requireAdminSession()
+    const rows = await db.select({ variants: galleries.variants }).from(galleries)
+    const urls = unreferencedUploadUrls(data.variants, rows)
+    await deleteGalleryFiles(
+      urls.map((url) => ({ width: 0, avif: url, webp: url })),
+    )
+    return { ok: true }
   })
 
 export const deleteGallery = createServerFn({ method: 'POST' })

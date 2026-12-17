@@ -1,6 +1,6 @@
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { ChevronDown, ChevronUp, Image as ImageIcon, Pencil, Plus, Trash2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { FormSection, PageHeader, Panel, RowAction, Switch } from '@/components/admin/kit'
 import { useToast } from '@/components/providers'
@@ -16,7 +16,13 @@ import {
 } from '@/components/ui'
 import { GALLERY_CATEGORIES, GALLERY_CATEGORY_LABELS, fallbackGallery } from '@/lib/gallery'
 import type { GalleryCategory, GalleryPhoto, GalleryVariant } from '@/lib/types'
-import { deleteGallery, listAdminGalleries, moveGallery, saveGallery } from '@/server/gallery'
+import {
+  deleteGallery,
+  discardGalleryUpload,
+  listAdminGalleries,
+  moveGallery,
+  saveGallery,
+} from '@/server/gallery'
 
 export const Route = createFileRoute('/admin/galeri')({
   loader: async () => listAdminGalleries(),
@@ -268,6 +274,17 @@ function GalleryForm({
   const [preview, setPreview] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const pendingVariants = useRef<GalleryVariant[] | null>(null)
+
+  function discardPending() {
+    const variants = pendingVariants.current
+    if (!variants) return
+    pendingVariants.current = null
+    void discardGalleryUpload({ data: { variants } }).catch(() => undefined)
+  }
+
+  // Form ditutup tanpa simpan (Batal, Escape, klik luar): buang unggahan yatim.
+  useEffect(() => discardPending, [])
 
   useEffect(() => {
     if (!file) {
@@ -301,6 +318,10 @@ function GalleryForm({
     setError(null)
     try {
       const image = file ? await uploadGalleryImage(file) : undefined
+      if (image) {
+        discardPending()
+        pendingVariants.current = image.variants
+      }
       await saveGallery({
         data: {
           id: photo?.id,
@@ -313,6 +334,7 @@ function GalleryForm({
           image,
         },
       })
+      pendingVariants.current = null
       push(photo ? 'Foto diperbarui' : 'Foto ditambahkan', 'success')
       onDone()
     } catch (err) {
@@ -353,7 +375,10 @@ function GalleryForm({
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/avif"
                 disabled={busy}
-                onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+                onChange={(event) => {
+                  discardPending()
+                  setFile(event.target.files?.[0] ?? null)
+                }}
                 className="block w-full text-sm text-stone-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-emerald-700 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-emerald-800"
               />
             </Field>

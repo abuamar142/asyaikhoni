@@ -5,6 +5,7 @@ import {
   gallerySrcSet,
   GALLERY_MAX_BYTES,
   planVariants,
+  unreferencedUploadUrls,
   validateGalleryFile,
 } from '../src/lib/gallery'
 
@@ -65,5 +66,24 @@ describe('helper varian', () => {
     expect(fallbackGallery({ variants })?.webp).toBe('/uploads/a-1024.webp')
     expect(fallbackGallery({ variants: [variants[0]!] })?.webp).toBe('/uploads/a-640.webp')
     expect(fallbackGallery({ variants: [] })).toBeUndefined()
+  })
+})
+
+describe('unreferencedUploadUrls', () => {
+  it('hanya mengembalikan unggahan yang tidak dipakai baris galeri', () => {
+    const saved = [
+      { width: 640, avif: '/uploads/saved-640.avif', webp: '/uploads/saved-640.webp' },
+    ]
+    const candidates = [
+      { width: 640, avif: '/uploads/saved-640.avif', webp: '/uploads/saved-640.webp' },
+      { width: 640, avif: '/uploads/orphan-640.avif', webp: '/uploads/orphan-640.webp' },
+      { width: 640, avif: '/galeri/static.avif', webp: '/galeri/static.webp' },
+    ]
+    expect(unreferencedUploadUrls(candidates, [{ variants: saved }])).toEqual([
+      '/uploads/orphan-640.avif',
+      '/uploads/orphan-640.webp',
+    ])
+    expect(unreferencedUploadUrls(candidates, [])).not.toContain('/galeri/static.avif')
+    expect(unreferencedUploadUrls(candidates, [])).not.toContain('/galeri/static.webp')
   })
 })
