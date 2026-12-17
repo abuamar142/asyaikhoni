@@ -36,6 +36,11 @@ export function formatPhone(raw: string): string {
   return `${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8)}`
 }
 
+/** Pola `ILIKE` "mengandung", dengan `%`, `_`, dan `\` di input di-escape. */
+export function likePattern(query: string): string {
+  return `%${query.replace(/[%_\\]/g, '\\$&')}%`
+}
+
 export function slugify(value: string): string {
   return value
     .toLowerCase()

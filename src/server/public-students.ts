@@ -5,9 +5,10 @@ import { createServerFn } from '@tanstack/react-start'
 
 import { db } from '@/db/client'
 import { students } from '@/db/schema'
-import { hitWithinLimit } from '@/lib/registration-validation'
+import { takeRateLimit } from '@/lib/rate-limit'
 import { normalizeNik } from '@/lib/student-validation'
 import type { PublicStudentDetailResult, PublicStudentListResult } from '@/lib/types'
+import { likePattern } from '@/lib/utils'
 import { isPublicStudentsEnabled } from '@/server/settings.server'
 import { assertSameOrigin, getClientIp } from '@/server/request.server'
 
@@ -37,8 +38,7 @@ export const listPublicStudents = createServerFn({ method: 'GET' })
     const conditions = [isNull(students.deletedAt), eq(students.hideFromPublic, false)]
 
     if (data.q) {
-      const pattern = `%${data.q.replace(/[%_\\]/g, '\\$&')}%`
-      conditions.push(ilike(students.name, pattern))
+      conditions.push(ilike(students.name, likePattern(data.q)))
     }
     if (data.status === 'active') conditions.push(eq(students.active, true))
     if (data.status === 'inactive') conditions.push(eq(students.active, false))
@@ -85,21 +85,7 @@ export const getPublicStudentDetail = createServerFn({ method: 'POST' })
     if (!(await isPublicStudentsEnabled())) return { enabled: false }
     assertSameOrigin()
 
-    const ip = getClientIp()
-    const now = Date.now()
-    const limited = hitWithinLimit(
-      nikHitsByIp.get(ip) ?? [],
-      now,
-      NIK_WINDOW_MS,
-      MAX_NIK_PER_IP,
-    )
-    nikHitsByIp.set(ip, limited.hits)
-    if (nikHitsByIp.size > 1000) {
-      for (const [key, hits] of nikHitsByIp) {
-        if (hits.every((at) => now - at >= NIK_WINDOW_MS)) nikHitsByIp.delete(key)
-      }
-    }
-    if (!limited.allowed) {
+    if (!takeRateLimit(nikHitsByIp, getClientIp(), NIK_WINDOW_MS, MAX_NIK_PER_IP)) {
       throw new Error('Terlalu banyak pencarian NIK. Coba lagi beberapa menit lagi.')
     }
 

@@ -7,6 +7,7 @@ import { db } from '@/db/client'
 import { students, submissions } from '@/db/schema'
 import { findSurah, matchSurah, validateSubmissionRange } from '@/lib/quran'
 import type { KioskStudent, LastSubmission, ListResult, Submission } from '@/lib/types'
+import { likePattern } from '@/lib/utils'
 import { requireAdminSession } from '@/server/session.server'
 
 const createSchema = z.object({
@@ -48,8 +49,7 @@ function present(
 function searchFilter(q?: string) {
   const term = q?.trim()
   if (!term) return undefined
-  const like = `%${term.replace(/[%_\\]/g, '\\$&')}%`
-  const parts = [ilike(students.name, like)]
+  const parts = [ilike(students.name, likePattern(term))]
   const matches = matchSurah(term).map((surah) => surah.no)
   if (matches.length) {
     parts.push(inArray(submissions.surah, matches), inArray(submissions.surahTo, matches))
@@ -184,19 +184,7 @@ export const listSubmissions = createServerFn({ method: 'GET' })
     ])
 
     return {
-      items: rows.map((row) => ({
-        id: row.id,
-        studentId: row.studentId,
-        studentName: row.studentName,
-        program: row.program,
-        surah: row.surah,
-        surahName: row.surahName,
-        verseFrom: row.verseFrom,
-        surahTo: row.surahTo,
-        surahToName: row.surahToName,
-        verseTo: row.verseTo,
-        createdAt: row.createdAt.toISOString(),
-      })),
+      items: rows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() })),
       total: totals[0]?.count ?? 0,
       limit,
       offset,

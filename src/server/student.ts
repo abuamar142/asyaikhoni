@@ -6,6 +6,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { db } from '@/db/client'
 import { students, type Gender, type Program } from '@/db/schema'
 import type { ListResult, Student } from '@/lib/types'
+import { likePattern } from '@/lib/utils'
 import { uniqueViolation } from '@/server/db-errors.server'
 import { normalizeDate, normalizeNik, normalizePhone } from '@/lib/student-validation'
 import { requireAdminSession } from '@/server/session.server'
@@ -33,24 +34,7 @@ const studentFields = {
 }
 
 const createSchema = z.object(studentFields)
-const updateSchema = z.object({
-  id: z.string().min(1),
-  program: z.enum(PROGRAMS).optional(),
-  name: z.string().trim().min(1, 'Nama wajib diisi').max(160).optional(),
-  nik: z.string().trim().max(32).optional(),
-  birthPlace: optionalText,
-  birthDate: z.string().trim().optional(),
-  gender: z.enum(GENDERS).optional().nullable(),
-  fatherName: optionalText,
-  fatherStatus: optionalText,
-  motherName: optionalText,
-  motherStatus: optionalText,
-  phone: z.string().trim().max(24).optional(),
-  entryYear: z.number().int().min(1900).max(2100).optional().nullable(),
-  active: z.boolean().optional(),
-  hideFromPublic: z.boolean().optional(),
-  notes: z.string().trim().max(1000).optional(),
-})
+const updateSchema = createSchema.partial().extend({ id: z.string().min(1) })
 
 function present(row: typeof students.$inferSelect): Student {
   return {
@@ -93,7 +77,7 @@ export const listStudents = createServerFn({ method: 'GET' })
     const conditions = [isNull(students.deletedAt)]
 
     if (data.q) {
-      const pattern = `%${data.q.replace(/[%_]/g, '\\$&')}%`
+      const pattern = likePattern(data.q)
       conditions.push(
         or(
           ilike(students.name, pattern),

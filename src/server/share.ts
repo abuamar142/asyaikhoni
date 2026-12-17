@@ -1,11 +1,12 @@
 import { eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { createServerFn } from '@tanstack/react-start'
-import { getRequestHeaders } from '@tanstack/react-start/server'
 
 import { db } from '@/db/client'
 import { shareBundles } from '@/db/schema'
+import { takeRateLimit } from '@/lib/rate-limit'
 import type { LyricRow, ShareBundleView } from '@/lib/types'
+import { assertSameOrigin, getClientIp } from '@/server/request.server'
 
 const itemSchema = z.object({
   practice_id: z.string().min(1).max(64),
@@ -53,39 +54,14 @@ function present(row: typeof shareBundles.$inferSelect): ShareBundleView {
 
 // Rate limit per instance: cukup untuk satu container. Kalau app di-scale,
 // pindahkan hitungan ke Postgres/Redis.
-const buckets = new Map<string, { count: number; resetAt: number }>()
-const WINDOW_MS = 60_000
-const MAX_PER_WINDOW = 12
+const shareHitsByIp = new Map<string, number[]>()
 const MAX_PAYLOAD_BYTES = 2_000_000
-
-function clientIp(): string {
-  const headers = getRequestHeaders()
-  const forwarded = headers.get('x-forwarded-for')
-  return forwarded?.split(',')[0]?.trim() || headers.get('x-real-ip') || 'unknown'
-}
-
-function allowShare(): boolean {
-  const ip = clientIp()
-  const now = Date.now()
-  if (buckets.size > 1_000) {
-    for (const [key, item] of buckets) {
-      if (item.resetAt <= now) buckets.delete(key)
-    }
-  }
-  const bucket = buckets.get(ip)
-  if (!bucket || bucket.resetAt <= now) {
-    buckets.set(ip, { count: 1, resetAt: now + WINDOW_MS })
-    return true
-  }
-  if (bucket.count >= MAX_PER_WINDOW) return false
-  bucket.count += 1
-  return true
-}
 
 export const createShare = createServerFn({ method: 'POST' })
   .validator(createSchema)
   .handler(async ({ data }): Promise<ShareBundleView> => {
-    if (!allowShare()) {
+    assertSameOrigin()
+    if (!takeRateLimit(shareHitsByIp, getClientIp(), 60_000, 12)) {
       throw new Error('Terlalu banyak membuat link. Coba lagi sebentar.')
     }
     if (JSON.stringify(data).length > MAX_PAYLOAD_BYTES) {

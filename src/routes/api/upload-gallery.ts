@@ -3,14 +3,14 @@ import { createFileRoute } from '@tanstack/react-router'
 import { validateGalleryFile } from '@/lib/gallery'
 import { auth } from '@/server/auth'
 import { processGalleryPhoto } from '@/server/gallery-file.server'
+import { isAdminSession } from '@/server/session.server'
 
 export const Route = createFileRoute('/api/upload-gallery')({
   server: {
     handlers: {
       POST: async ({ request }: { request: Request }) => {
         const session = await auth.api.getSession({ headers: request.headers })
-        const role = session?.user.role ?? ''
-        if (!session || !role.split(',').map((part) => part.trim()).includes('admin')) {
+        if (!isAdminSession(session)) {
           return Response.json({ error: 'UNAUTHORIZED' }, { status: 401 })
         }
 

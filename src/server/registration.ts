@@ -10,9 +10,11 @@ import {
   type Gender,
   type RegistrationStatus,
 } from '@/db/schema'
-import { birthDateError, generateCode, hitWithinLimit } from '@/lib/registration-validation'
+import { takeRateLimit } from '@/lib/rate-limit'
+import { birthDateError, generateCode } from '@/lib/registration-validation'
 import { normalizeDate, normalizeNik, normalizePhone } from '@/lib/student-validation'
 import type { ListResult, Registration } from '@/lib/types'
+import { likePattern } from '@/lib/utils'
 import { uniqueViolation } from '@/server/db-errors.server'
 import { assertSameOrigin, getClientIp } from '@/server/request.server'
 import { requireAdminSession } from '@/server/session.server'
@@ -26,6 +28,7 @@ const HOUR_MS = 60 * 60 * 1000
 const DAY_MS = 24 * HOUR_MS
 const MAX_PER_IP_HOUR = 5
 const MAX_PER_HP_DAY = 3
+const ALREADY_PROCESSED_MESSAGE = 'Pendaftaran ini sudah diproses.'
 
 /** Jendela pembatas laju per IP, cukup untuk satu container app. */
 const hitsByIp = new Map<string, number[]>()
@@ -80,16 +83,7 @@ export const submitRegistration = createServerFn({ method: 'POST' })
       return { code: generateCode(), name: data.name }
     }
 
-    const ip = getClientIp()
-    const now = Date.now()
-    const limited = hitWithinLimit(hitsByIp.get(ip) ?? [], now, HOUR_MS, MAX_PER_IP_HOUR)
-    hitsByIp.set(ip, limited.hits)
-    if (hitsByIp.size > 1000) {
-      for (const [key, hits] of hitsByIp) {
-        if (hits.every((at) => now - at >= HOUR_MS)) hitsByIp.delete(key)
-      }
-    }
-    if (!limited.allowed) {
+    if (!takeRateLimit(hitsByIp, getClientIp(), HOUR_MS, MAX_PER_IP_HOUR)) {
       throw new Error('Terlalu banyak pengiriman dari perangkat ini. Coba lagi dalam satu jam.')
     }
 
@@ -171,7 +165,7 @@ export const listRegistrations = createServerFn({ method: 'GET' })
     const conditions: SQL[] = []
 
     if (data.q) {
-      const pattern = `%${data.q.replace(/[%_]/g, '\\$&')}%`
+      const pattern = likePattern(data.q)
       conditions.push(
         or(
           ilike(studentRegistrations.name, pattern),
@@ -238,7 +232,7 @@ export const approveRegistration = createServerFn({ method: 'POST' })
           )
           .returning()
         const row = rows[0]
-        if (!row) throw new Error('Pendaftaran ini sudah diproses.')
+        if (!row) throw new Error(ALREADY_PROCESSED_MESSAGE)
 
         const inserted = await tx
           .insert(students)
@@ -272,6 +266,7 @@ export const approveRegistration = createServerFn({ method: 'POST' })
       })
       return { studentId }
     } catch (error) {
+      if (error instanceof Error && error.message === ALREADY_PROCESSED_MESSAGE) throw error
       if (uniqueViolation(error)?.includes('nik')) {
         throw new Error(
           'NIK ini sudah terdaftar sebagai santri. Periksa Data santri sebelum menyetujui.',
@@ -307,6 +302,6 @@ export const rejectRegistration = createServerFn({ method: 'POST' })
         ),
       )
       .returning({ id: studentRegistrations.id })
-    if (!rows[0]) throw new Error('Pendaftaran ini sudah diproses.')
+    if (!rows[0]) throw new Error(ALREADY_PROCESSED_MESSAGE)
     return { ok: true }
   })

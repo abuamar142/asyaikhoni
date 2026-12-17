@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  birthDateError,
-  generateCode,
-  hitWithinLimit,
-} from '../src/lib/registration-validation'
+import { birthDateError, generateCode } from '../src/lib/registration-validation'
 
 const TODAY = new Date(Date.UTC(2026, 0, 15))
 
@@ -49,34 +45,5 @@ describe('birthDateError', () => {
 
   it('menerima usia wajar', () => {
     expect(birthDateError('2016-01-15', TODAY)).toBeNull()
-  })
-})
-
-describe('hitWithinLimit', () => {
-  const WINDOW = 60_000
-  const NOW = 1_700_000_000_000
-
-  it('mengizinkan sampai kuota penuh', () => {
-    let hits: number[] = []
-    for (let index = 0; index < 5; index += 1) {
-      const result = hitWithinLimit(hits, NOW + index, WINDOW, 5)
-      expect(result.allowed).toBe(true)
-      hits = result.hits
-    }
-    const blocked = hitWithinLimit(hits, NOW + 10, WINDOW, 5)
-    expect(blocked.allowed).toBe(false)
-    expect(blocked.hits).toHaveLength(5)
-  })
-
-  it('mengizinkan lagi setelah jendela lewat', () => {
-    const hits = [NOW - 3_000_000, NOW - 2_000_000]
-    const result = hitWithinLimit(hits, NOW, WINDOW, 1)
-    expect(result.allowed).toBe(true)
-    expect(result.hits).toEqual([NOW])
-  })
-
-  it('tidak menyimpan kiriman dari masa depan', () => {
-    const result = hitWithinLimit([NOW + 1_000_000], NOW, WINDOW, 5)
-    expect(result.hits).toEqual([NOW])
   })
 })

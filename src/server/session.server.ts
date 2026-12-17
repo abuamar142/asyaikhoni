@@ -3,7 +3,7 @@ import { getRequestHeaders } from '@tanstack/react-start/server'
 import { auth } from './auth'
 
 /** Bagian sesi Better Auth yang dipakai guard dan layout admin. */
-export type AdminSession = {
+type AdminSession = {
   user: {
     id: string
     name: string

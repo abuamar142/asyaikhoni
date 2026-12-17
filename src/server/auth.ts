@@ -49,4 +49,9 @@ export const auth = betterAuth({
     window: 60,
     max: 20,
   },
+  advanced: {
+    ipAddress: {
+      ipAddressHeaders: ['x-real-ip'],
+    },
+  },
 })

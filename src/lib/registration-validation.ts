@@ -32,19 +32,3 @@ export function birthDateError(value: string, today: Date = new Date()): string 
   if (age > MAX_AGE_YEARS) return `Usia maksimal ${MAX_AGE_YEARS} tahun.`
   return null
 }
-
-/**
- * Pembatas laju sederhana dengan jendela geser. Pemanggil menyimpan daftar
- * waktu kiriman per kunci; fungsi ini membuang yang kedaluwarsa dan menolak
- * bila kuota jendela sudah penuh.
- */
-export function hitWithinLimit(
-  hits: readonly number[],
-  now: number,
-  windowMs: number,
-  max: number,
-): { hits: number[]; allowed: boolean } {
-  const fresh = hits.filter((at) => now - at < windowMs && at <= now)
-  if (fresh.length >= max) return { hits: fresh, allowed: false }
-  return { hits: [...fresh, now], allowed: true }
-}
