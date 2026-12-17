@@ -6,7 +6,6 @@ import { createServerFn } from '@tanstack/react-start'
 import { db } from '@/db/client'
 import {
   studentRegistrations,
-  students,
   type Gender,
   type RegistrationStatus,
 } from '@/db/schema'
@@ -16,6 +15,7 @@ import { normalizeDate, normalizeNik, normalizePhone } from '@/lib/student-valid
 import type { ListResult, Registration } from '@/lib/types'
 import { likePattern } from '@/lib/utils'
 import { uniqueViolation } from '@/server/db-errors.server'
+import { ALREADY_PROCESSED_MESSAGE, approveRegistrationRecord } from '@/server/registration.server'
 import { assertSameOrigin, getClientIp } from '@/server/request.server'
 import { requireAdminSession } from '@/server/session.server'
 
@@ -28,7 +28,6 @@ const HOUR_MS = 60 * 60 * 1000
 const DAY_MS = 24 * HOUR_MS
 const MAX_PER_IP_HOUR = 5
 const MAX_PER_HP_DAY = 3
-const ALREADY_PROCESSED_MESSAGE = 'Pendaftaran ini sudah diproses.'
 
 /** Jendela pembatas laju per IP, cukup untuk satu container app. */
 const hitsByIp = new Map<string, number[]>()
@@ -213,68 +212,7 @@ export const approveRegistration = createServerFn({ method: 'POST' })
   .validator(z.object({ id: z.string().min(1) }))
   .handler(async ({ data }): Promise<{ studentId: string }> => {
     const session = await requireAdminSession()
-
-    try {
-      const studentId = await db.transaction(async (tx) => {
-        const rows = await tx
-          .update(studentRegistrations)
-          .set({
-            status: 'approved',
-            reviewedBy: session.user.id,
-            reviewedAt: new Date(),
-            updatedAt: new Date(),
-          })
-          .where(
-            and(
-              eq(studentRegistrations.id, data.id),
-              eq(studentRegistrations.status, 'pending'),
-            ),
-          )
-          .returning()
-        const row = rows[0]
-        if (!row) throw new Error(ALREADY_PROCESSED_MESSAGE)
-
-        const inserted = await tx
-          .insert(students)
-          .values({
-            id: crypto.randomUUID(),
-            program: row.program,
-            name: row.name,
-            nik: row.nik,
-            birthPlace: row.birthPlace,
-            birthDate: row.birthDate,
-            gender: row.gender,
-            fatherName: row.fatherName,
-            fatherStatus: row.fatherStatus,
-            motherName: row.motherName,
-            motherStatus: row.motherStatus,
-            phone: row.phone,
-            entryYear: new Date().getFullYear(),
-            active: true,
-            notes: row.notes ? `Pendaftaran ${row.code}: ${row.notes}` : `Pendaftaran ${row.code}`,
-          })
-          .returning({ id: students.id })
-        const newId = inserted[0]?.id
-        if (!newId) throw new Error('Gagal menyimpan santri.')
-
-        await tx
-          .update(studentRegistrations)
-          .set({ studentId: newId, updatedAt: new Date() })
-          .where(eq(studentRegistrations.id, row.id))
-
-        return newId
-      })
-      return { studentId }
-    } catch (error) {
-      if (error instanceof Error && error.message === ALREADY_PROCESSED_MESSAGE) throw error
-      if (uniqueViolation(error)?.includes('nik')) {
-        throw new Error(
-          'NIK ini sudah terdaftar sebagai santri. Periksa Data santri sebelum menyetujui.',
-        )
-      }
-      console.error('pendaftaran: gagal menyetujui', error)
-      throw new Error('Gagal menyetujui pendaftaran. Coba lagi.')
-    }
+    return { studentId: await approveRegistrationRecord(data.id, session.user.id) }
   })
 
 export const rejectRegistration = createServerFn({ method: 'POST' })

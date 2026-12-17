@@ -6,9 +6,9 @@ import { createServerFn } from '@tanstack/react-start'
 import { db } from '@/db/client'
 import { students } from '@/db/schema'
 import { takeRateLimit } from '@/lib/rate-limit'
-import { normalizeNik } from '@/lib/student-validation'
 import type { PublicStudentDetailResult, PublicStudentListResult } from '@/lib/types'
 import { likePattern } from '@/lib/utils'
+import { findPublicStudent } from '@/server/public-students.server'
 import { isPublicStudentsEnabled } from '@/server/settings.server'
 import { assertSameOrigin, getClientIp } from '@/server/request.server'
 
@@ -89,36 +89,5 @@ export const getPublicStudentDetail = createServerFn({ method: 'POST' })
       throw new Error('Terlalu banyak pencarian NIK. Coba lagi beberapa menit lagi.')
     }
 
-    let nik: string | null
-    try {
-      nik = normalizeNik(data.nik)
-    } catch {
-      return { found: false }
-    }
-    if (!nik) return { found: false }
-
-    const rows = await db
-      .select({
-        name: students.name,
-        program: students.program,
-        entryYear: students.entryYear,
-        active: students.active,
-        gender: students.gender,
-        birthPlace: students.birthPlace,
-        birthDate: students.birthDate,
-      })
-      .from(students)
-      .where(
-        and(
-          eq(students.id, data.id),
-          eq(students.nik, nik),
-          isNull(students.deletedAt),
-          eq(students.hideFromPublic, false),
-        ),
-      )
-      .limit(1)
-
-    const row = rows[0]
-    if (!row) return { found: false }
-    return { found: true, student: row }
+    return findPublicStudent(data.id, data.nik)
   })

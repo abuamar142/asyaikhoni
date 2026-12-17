@@ -34,6 +34,7 @@
     "tests",
     "vite.config.ts",
     "drizzle.config.ts",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "vitest.db.config.ts"
   ]
 }
